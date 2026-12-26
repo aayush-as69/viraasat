@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+.env.local
+apps/web/test-results/
+apps/web/playwright-report/
+artifacts/tmp/
+var/
+*.log
