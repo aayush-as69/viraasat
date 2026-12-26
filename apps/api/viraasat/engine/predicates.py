@@ -119,6 +119,16 @@ class Context:
     people: dict
 
 
+def _merge(into: Trace, src: Trace, decided: bool) -> None:
+    into.matched.extend(src.matched)
+    into.failed.extend(src.failed)
+    if not decided:
+        for m in src.missing:
+            into.add_missing(m)
+        for c in src.conflicts:
+            into.add_conflict(c)
+
+
 def _fact(ctx: Context, name: str) -> dict:
     return ctx.asset.get(name) or {"state": "unknown"}
 
@@ -140,18 +150,31 @@ def _value_check(ctx, cond, trace, check):
 
 def evaluate(cond: dict, ctx: Context, trace: Trace) -> bool | None:
     op = cond["op"]
-    if op == "all":
-        results = [evaluate(c, ctx, trace) for c in cond["of"]]
-        if any(r is False for r in results):
-            return False
-        return None if any(r is None for r in results) else True
-    if op == "any":
-        results = [evaluate(c, ctx, trace) for c in cond["of"]]
-        if any(r is True for r in results):
-            return True
-        return None if any(r is None for r in results) else False
+    if op in ("all", "any"):
+        subs = []
+        for c in cond["of"]:
+            t = Trace()
+            subs.append((evaluate(c, ctx, t), t))
+        decisive = False if op == "all" else True
+        hits = [(r, t) for r, t in subs if r is decisive]
+        if hits:
+            for _, t in hits:
+                _merge(trace, t, decided=True)
+            return decisive
+        undecided = [(r, t) for r, t in subs if r is None]
+        for r, t in subs:
+            _merge(trace, t, decided=r is not None)
+        return None if undecided else (not decisive)
     if op == "not":
-        r = evaluate(cond["of"], ctx, trace)
+        t = Trace()
+        r = evaluate(cond["of"], ctx, t)
+        # A negated condition's matched and failed lists swap.
+        trace.matched.extend(t.failed)
+        trace.failed.extend(t.matched)
+        for m in t.missing:
+            trace.add_missing(m)
+        for c in t.conflicts:
+            trace.add_conflict(c)
         return None if r is None else not r
 
     result = _evaluate_leaf(cond, ctx, trace)
