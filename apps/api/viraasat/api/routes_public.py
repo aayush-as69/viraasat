@@ -325,6 +325,15 @@ async def documents_extract_text(
     return {"kind": "ocr", **out, "sha256": checked.sha256, "note": "OCR cannot confirm that a document is genuine."}
 
 
+@router.get("/claims/transitions", tags=["claims"])
+def claim_transitions():
+    """The one table of claim stages and valid moves, used by guest tracking and saved workspaces alike."""
+    from ..services.claims import AUTHORITY_REVIEW, INSTITUTION_STAGES, READINESS, TRANSITIONS
+
+    return {"stages": list(TRANSITIONS), "transitions": {k: sorted(v) for k, v in TRANSITIONS.items()}, "readiness": list(READINESS),
+            "authority_review": list(AUTHORITY_REVIEW), "institution_stages": sorted(INSTITUTION_STAGES)}
+
+
 @router.get("/time", tags=["meta"])
 def server_date(settings: Settings = Depends(get_settings)):
     return {"today": today(settings).isoformat(), "utc": dt.datetime.now(dt.timezone.utc).isoformat()}

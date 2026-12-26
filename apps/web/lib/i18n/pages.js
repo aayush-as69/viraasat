@@ -1,0 +1,41 @@
+// Strings for the "pages" area. Keys are namespaced "pages.*". Keep en, hi and hi-Latn complete; mr (pilot) may be partial.
+const strings = {
+  en: {
+    'pages.entry.title': 'What would you like help with?',
+    'pages.entry.lead': 'Viraasat helps a family list what someone left, prepare each claim and keep track of replies. You choose what to share.',
+    'pages.entry.start': 'Start a new list',
+    'pages.entry.start_hint': 'Answer simple questions or describe it in your own words. No account needed.',
+    'pages.entry.resume': 'Continue where I left off',
+    'pages.entry.resume_hint': 'Open what you saved on this device or in your family workspace.',
+    'pages.entry.sample': 'Explore a sample family',
+    'pages.entry.sample_hint': 'See how it works with invented banks. Nothing real is used.',
+    'pages.entry.private_title': 'What you can do without signing in',
+    'pages.entry.private_body': 'You can answer, review, get a plan and print it without giving your name or any account number. Your answers stay in this tab until you close it.',
+  },
+  hi: {
+    'pages.entry.title': 'आपको किस बात में मदद चाहिए?',
+    'pages.entry.lead': 'विरासत परिवार को यह सूची बनाने में मदद करता है कि व्यक्ति क्या छोड़ गए, हर दावा तैयार करने में, और जवाबों का हिसाब रखने में। क्या साझा करना है, यह आप तय करते हैं।',
+    'pages.entry.start': 'नई सूची शुरू करें',
+    'pages.entry.start_hint': 'आसान सवालों के जवाब दें या अपने शब्दों में बताएँ। खाते की ज़रूरत नहीं।',
+    'pages.entry.resume': 'जहाँ छोड़ा था वहीं से जारी रखें',
+    'pages.entry.resume_hint': 'इस डिवाइस पर या अपने परिवार के वर्कस्पेस में सहेजा हुआ खोलें।',
+    'pages.entry.sample': 'एक नमूना परिवार देखें',
+    'pages.entry.sample_hint': 'काल्पनिक बैंकों के साथ देखें कि यह कैसे काम करता है। कुछ भी असली इस्तेमाल नहीं होता।',
+    'pages.entry.private_title': 'बिना साइन इन किए आप क्या कर सकते हैं',
+    'pages.entry.private_body': 'आप अपना नाम या कोई खाता संख्या दिए बिना जवाब दे सकते हैं, जाँच सकते हैं, योजना पा सकते हैं और उसे छाप सकते हैं। टैब बंद करने तक आपके जवाब इसी टैब में रहते हैं।',
+  },
+  'hi-Latn': {
+    'pages.entry.title': 'Aapko kis baat mein madad chahiye?',
+    'pages.entry.lead': 'Viraasat family ko list banane mein madad karta hai ki vyakti kya chhod gaye, har claim taiyaar karne mein, aur jawaabon ka hisaab rakhne mein. Kya share karna hai, aap tay karte hain.',
+    'pages.entry.start': 'Nayi list shuru karein',
+    'pages.entry.start_hint': 'Aasaan sawaalon ke jawaab dein ya apne shabdon mein batayein. Account ki zaroorat nahi.',
+    'pages.entry.resume': 'Jahan chhoda tha wahin se jaari rakhein',
+    'pages.entry.resume_hint': 'Is device par ya family workspace mein saved kholein.',
+    'pages.entry.sample': 'Ek sample family dekhein',
+    'pages.entry.sample_hint': 'Fictional banks ke saath dekhein ki yeh kaise kaam karta hai. Kuch bhi asli use nahi hota.',
+    'pages.entry.private_title': 'Bina sign in kiye aap kya kar sakte hain',
+    'pages.entry.private_body': 'Aap apna naam ya koi account number diye bina jawaab de sakte hain, check kar sakte hain, plan pa sakte hain aur print kar sakte hain. Tab band karne tak aapke jawaab isi tab mein rehte hain.',
+  },
+  mr: {},
+};
+export default strings;
