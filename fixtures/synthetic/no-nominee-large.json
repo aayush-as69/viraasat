@@ -1,0 +1,60 @@
+{
+ "description": "Synthetic: no nominee, balance above the bank threshold.",
+ "facts": {
+  "people": [
+   {
+    "id": "p_father",
+    "relation_to_user": "father",
+    "is_deceased": true
+   },
+   {
+    "id": "p_user",
+    "relation_to_user": "self",
+    "is_app_user": true,
+    "is_minor": false
+   },
+   {
+    "id": "p_mother",
+    "relation_to_user": "mother",
+    "is_minor": false
+   },
+   {
+    "id": "p_brother",
+    "relation_to_user": "brother",
+    "is_minor": false
+   },
+   {
+    "id": "p_child",
+    "relation_to_user": "son",
+    "is_minor": true
+   }
+  ],
+  "assets": [
+   {
+    "id": "a1",
+    "category": "bank_savings",
+    "product": "savings",
+    "institution": {
+     "id": "neelgiri"
+    },
+    "holding": {
+     "state": "present",
+     "value": "sole"
+    },
+    "nomination": {
+     "state": "absent"
+    },
+    "will": {
+     "state": "absent"
+    },
+    "amount": {
+     "state": "present",
+     "value": {
+      "kind": "exact",
+      "paise": 250000000
+     }
+    }
+   }
+  ]
+ }
+}

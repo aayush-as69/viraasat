@@ -72,9 +72,17 @@ class ReleaseStore:
         for rid in ids:
             a = self.active(rid)
             if a:
-                out.append({"release_id": rid, "version": a["version"], "mode": a["mode"], "status": a["status"], "title": a["title"],
-                            "institutions": [{"id": i["id"], "name": i["name"], "research_status": i.get("research_status")} for i in a["institutions"]],
-                            "versions": [v["version"] for v in self.all_versions(rid)]})
+                out.append(
+                    {
+                        "release_id": rid,
+                        "version": a["version"],
+                        "mode": a["mode"],
+                        "status": a["status"],
+                        "title": a["title"],
+                        "institutions": [{"id": i["id"], "name": i["name"], "research_status": i.get("research_status")} for i in a["institutions"]],
+                        "versions": [v["version"] for v in self.all_versions(rid)],
+                    }
+                )
         return out
 
 

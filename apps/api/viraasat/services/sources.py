@@ -41,11 +41,27 @@ def registry_with_checks(db) -> dict:
     reg = load_registry()
     out = []
     for s in reg["sources"]:
-        checks = (db.query(m.SourceCheck).filter(m.SourceCheck.source_id == s["id"]).order_by(m.SourceCheck.created_at.desc()).limit(5).all()
-                  if db is not None else [])
+        checks = (
+            db.query(m.SourceCheck).filter(m.SourceCheck.source_id == s["id"]).order_by(m.SourceCheck.created_at.desc()).limit(5).all()
+            if db is not None
+            else []
+        )
         last_success = next((c for c in checks if c.outcome.startswith("fetched")), None)
-        out.append({**s, "recent_checks": [
-            {"at": c.created_at.isoformat(), "method": c.method, "outcome": c.outcome, "http_status": c.http_status,
-             "content_hash": c.content_hash, "error": c.error} for c in checks],
-            "last_successful_fetch": last_success.created_at.isoformat() if last_success else None})
+        out.append(
+            {
+                **s,
+                "recent_checks": [
+                    {
+                        "at": c.created_at.isoformat(),
+                        "method": c.method,
+                        "outcome": c.outcome,
+                        "http_status": c.http_status,
+                        "content_hash": c.content_hash,
+                        "error": c.error,
+                    }
+                    for c in checks
+                ],
+                "last_successful_fetch": last_success.created_at.isoformat() if last_success else None,
+            }
+        )
     return {"sources": out, "legend": reg.get("legend", {})}

@@ -2,9 +2,9 @@ import copy
 import datetime as dt
 
 import pytest
-
 from conftest import AS_OF
 from factories import P, asset, case, nominees
+
 from viraasat.engine import evaluate, usability, validate_release
 from viraasat.engine.policy import PolicyError
 
@@ -20,15 +20,18 @@ def test_releases_validate(sample, draft):
     assert validate_release(copy.deepcopy(draft))
 
 
-@pytest.mark.parametrize("bad", [
-    {"op": "python", "code": "__import__('os').system('true')"},
-    {"op": "eval", "expr": "amount < 1"},
-    {"op": "eq", "fact": "__class__", "value": "x"},
-    {"op": "eq", "fact": "holding", "value": {"$gt": 1}},
-    {"op": "amount_lte", "figure": "not-defined"},
-    {"op": "all", "of": []},
-    {"op": "present", "fact": "nomination", "extra": 1},
-])
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"op": "python", "code": "__import__('os').system('true')"},
+        {"op": "eval", "expr": "amount < 1"},
+        {"op": "eq", "fact": "__class__", "value": "x"},
+        {"op": "eq", "fact": "holding", "value": {"$gt": 1}},
+        {"op": "amount_lte", "figure": "not-defined"},
+        {"op": "all", "of": []},
+        {"op": "present", "fact": "nomination", "extra": 1},
+    ],
+)
 def test_unknown_or_unsafe_conditions_rejected(sample, bad):
     rel = mutate(sample, lambda r: r["rules"][0].__setitem__("conditions", bad))
     with pytest.raises(PolicyError):
@@ -89,6 +92,7 @@ def test_suspended_rule_is_skipped_not_replaced(sample):
         for rule in r["rules"]:
             if rule["id"] == "kaveri-bank_savings-savings-nominee":
                 rule["review_state"] = "suspended"
+
     rel = mutate(sample, suspend)
     facts = case(asset("a1", "kaveri", holding=P("sole"), nomination=nominees("p_mother")))
     r = evaluate(facts, rel, AS_OF)["results"][0]

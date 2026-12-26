@@ -16,8 +16,17 @@ class ReviewError(ValueError):
         self.undecided = undecided or []
 
 
-def build_facts(extraction: dict, decisions: dict, *, asset_edits: list | None = None, people_edits: list | None = None,
-                new_assets: list | None = None, deceased_id: str | None = None, revision: int = 1, intake_source: str = "description") -> dict:
+def build_facts(
+    extraction: dict,
+    decisions: dict,
+    *,
+    asset_edits: list | None = None,
+    people_edits: list | None = None,
+    new_assets: list | None = None,
+    deceased_id: str | None = None,
+    revision: int = 1,
+    intake_source: str = "description",
+) -> dict:
     ex = copy.deepcopy(extraction)
     undecided = [p["id"] for p in ex.get("proposals", []) if p["id"] not in decisions]
     if undecided:

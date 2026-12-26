@@ -86,8 +86,10 @@ def login(body: Login, response: Response, db: DbSession = Depends(get_db), sett
     if u.is_demo and not settings.demo_users_enabled:
         raise ApiError(403, "forbidden", "Demo accounts are turned off on this server.")
     sess = new_session(db, u, settings, response)
-    return {"user": {"id": u.id, "display_name": u.display_name, "is_policy_editor": u.is_policy_editor, "is_policy_reviewer": u.is_policy_reviewer},
-            "csrf_token": sess.csrf_token}
+    return {
+        "user": {"id": u.id, "display_name": u.display_name, "is_policy_editor": u.is_policy_editor, "is_policy_reviewer": u.is_policy_reviewer},
+        "csrf_token": sess.csrf_token,
+    }
 
 
 @router.post("/auth/logout", tags=["auth"])
@@ -193,8 +195,15 @@ def members(wid: str, p: Principal = Depends(require_user), db: DbSession = Depe
     out = []
     for r in rows:
         u = db.get(m.User, r.user_id)
-        out.append({"id": r.id, "display_name": u.display_name if u else "", "role": r.role, "revoked": r.revoked_at is not None,
-                    "grants": [{"id": g.id, "scope": g.scope, "resource_id": g.resource_id} for g in r.grants if g.revoked_at is None]})
+        out.append(
+            {
+                "id": r.id,
+                "display_name": u.display_name if u else "",
+                "role": r.role,
+                "revoked": r.revoked_at is not None,
+                "grants": [{"id": g.id, "scope": g.scope, "resource_id": g.resource_id} for g in r.grants if g.revoked_at is None],
+            }
+        )
     return {"members": out}
 
 
@@ -267,14 +276,22 @@ def invite(wid: str, body: InviteReq, p: Principal = Depends(require_user), db: 
         if not t or db.get(m.Case, t.case_id).workspace_id != wid:
             raise ApiError(404, "not_found", "Task not found.")
     token = secrets.token_urlsafe(24)
-    inv = m.Invitation(workspace_id=wid, token_hash=token_hash(token), role=body.role, task_id=body.task_id, created_by=p.user.id,
-                       expires_at=m.now() + dt.timedelta(hours=settings.invite_hours))
+    inv = m.Invitation(
+        workspace_id=wid,
+        token_hash=token_hash(token),
+        role=body.role,
+        task_id=body.task_id,
+        created_by=p.user.id,
+        expires_at=m.now() + dt.timedelta(hours=settings.invite_hours),
+    )
     db.add(inv)
     log(db, wid, p.user.id, "invitation_created", "invitation", inv.id)
     db.commit()
-    return {"invitation": {"id": inv.id, "role": inv.role, "expires_at": inv.expires_at.isoformat(), "single_use": True},
-            "link": f"{settings.public_base_url}/join#{token}",
-            "note": "Share this link yourself. It works once and expires. Viraasat does not send it."}
+    return {
+        "invitation": {"id": inv.id, "role": inv.role, "expires_at": inv.expires_at.isoformat(), "single_use": True},
+        "link": f"{settings.public_base_url}/join#{token}",
+        "note": "Share this link yourself. It works once and expires. Viraasat does not send it.",
+    }
 
 
 @router.delete("/workspaces/{wid}/invitations/{iid}", tags=["sharing"])
@@ -327,7 +344,9 @@ def activity(wid: str, p: Principal = Depends(require_user), db: DbSession = Dep
     require(acc, "see_activity")
     rows = db.query(m.ActivityLog).filter(m.ActivityLog.workspace_id == wid).order_by(m.ActivityLog.id.desc()).limit(200).all()
     names = {u.id: u.display_name for u in db.query(m.User).filter(m.User.id.in_({r.actor_user_id for r in rows if r.actor_user_id})).all()} if rows else {}
-    return {"activity": [{"at": r.created_at.isoformat(), "actor": names.get(r.actor_user_id, ""), "action": r.action, "target_type": r.target_type} for r in rows]}
+    return {
+        "activity": [{"at": r.created_at.isoformat(), "actor": names.get(r.actor_user_id, ""), "action": r.action, "target_type": r.target_type} for r in rows]
+    }
 
 
 # ------------------------------------------------------------------ cases
@@ -356,9 +375,20 @@ def _project_facts(db, case: m.Case, facts: dict):
         if a.key not in keys:
             db.delete(a)
     for pr in facts["people"]:
-        db.add(m.CasePerson(case_id=case.id, key=pr["id"], relation_to_user=pr["relation_to_user"], label=pr["label"], is_deceased=pr["is_deceased"], is_app_user=pr["is_app_user"]))
+        db.add(
+            m.CasePerson(
+                case_id=case.id,
+                key=pr["id"],
+                relation_to_user=pr["relation_to_user"],
+                label=pr["label"],
+                is_deceased=pr["is_deceased"],
+                is_app_user=pr["is_app_user"],
+            )
+        )
     for a in facts["assets"]:
-        row = db.query(m.CaseAsset).filter(m.CaseAsset.case_id == case.id, m.CaseAsset.key == a["id"]).one_or_none() or m.CaseAsset(case_id=case.id, key=a["id"])
+        row = db.query(m.CaseAsset).filter(m.CaseAsset.case_id == case.id, m.CaseAsset.key == a["id"]).one_or_none() or m.CaseAsset(
+            case_id=case.id, key=a["id"]
+        )
         row.category, row.product = a["category"], a["product"]
         row.institution_id, row.institution_name = a["institution"]["id"], a["institution"]["name"]
         row.lead_status, row.linked_asset_key = a["lead_status"], a.get("linked_asset_id")
@@ -380,8 +410,15 @@ def _evaluate_and_snapshot(db, case: m.Case, facts: dict, settings: Settings) ->
     rel = store().active(case.release_id)
     as_of = today(settings)
     plan = evaluate(facts, rel, as_of)
-    snap = m.PlanSnapshot(case_id=case.id, revision=facts["revision"], release_id=rel["release_id"], release_version=rel["version"], as_of=as_of,
-                          plan=plan, fingerprint=plan["fingerprint"])
+    snap = m.PlanSnapshot(
+        case_id=case.id,
+        revision=facts["revision"],
+        release_id=rel["release_id"],
+        release_version=rel["version"],
+        as_of=as_of,
+        plan=plan,
+        fingerprint=plan["fingerprint"],
+    )
     db.add(snap)
     db.flush()
     # Older snapshots are kept unchanged but marked, so they are never shown as current.
@@ -391,14 +428,26 @@ def _evaluate_and_snapshot(db, case: m.Case, facts: dict, settings: Settings) ->
     existing = {c.asset_key: c for c in db.query(m.Claim).filter(m.Claim.case_id == case.id).all()}
     for r in plan["results"]:
         if r["asset_id"] not in existing:
-            db.add(m.Claim(case_id=case.id, asset_key=r["asset_id"], plan_snapshot_id=snap.id,
-                           authority_review="recommended" if r["status"] == "professional_review" else "not_needed"))
+            db.add(
+                m.Claim(
+                    case_id=case.id,
+                    asset_key=r["asset_id"],
+                    plan_snapshot_id=snap.id,
+                    authority_review="recommended" if r["status"] == "professional_review" else "not_needed",
+                )
+            )
     return snap
 
 
 @router.post("/workspaces/{wid}/cases", tags=["cases"])
-def create_case(wid: str, body: NewCase, p: Principal = Depends(require_user), db: DbSession = Depends(get_db), settings: Settings = Depends(get_settings),
-                idem: str | None = Header(None, alias="Idempotency-Key")):
+def create_case(
+    wid: str,
+    body: NewCase,
+    p: Principal = Depends(require_user),
+    db: DbSession = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+    idem: str | None = Header(None, alias="Idempotency-Key"),
+):
     """Moves a guest case into a saved workspace. The client shows exactly what will move first."""
     acc = access_for(db, wid, p.user.id)
     if acc.role not in ("owner", "coordinator"):
@@ -419,7 +468,15 @@ def create_case(wid: str, body: NewCase, p: Principal = Depends(require_user), d
     for key, st in body.document_statuses.items():
         doc_type, _, who = key.partition("|")
         if st.get("state") in ("have_paper", "missing", "needs_checking", "expired", "not_applicable"):
-            db.add(m.Document(case_id=case.id, doc_type=doc_type[:64], concerns_person_key=who[:64], status=st["state"], file_location="device" if st.get("on_device") else "none"))
+            db.add(
+                m.Document(
+                    case_id=case.id,
+                    doc_type=doc_type[:64],
+                    concerns_person_key=who[:64],
+                    status=st["state"],
+                    file_location="device" if st.get("on_device") else "none",
+                )
+            )
     log(db, wid, p.user.id, "case_created", "case", case.id)
     out = {"case": {"id": case.id, "revision": 1, "plan_snapshot_id": snap.id}}
     remember(db, idem, p.user.id, "create_case", out)
@@ -443,10 +500,20 @@ def get_case(cid: str, p: Principal = Depends(require_user), db: DbSession = Dep
     snap = db.query(m.PlanSnapshot).filter(m.PlanSnapshot.case_id == cid).order_by(m.PlanSnapshot.created_at.desc()).first()
     if acc.role == "helper" and not acc.has_grant("claims"):
         return {"case": {"id": case.id, "title": case.title}, "facts": None, "plan": None, "note": "Your access covers the tasks assigned to you."}
-    return {"case": {"id": case.id, "title": case.title, "revision": case.current_revision, "version": case.version, "sample": case.sample, "release_id": case.release_id},
-            "facts": redact_facts(rev.facts, acc), "plan": redact_plan(snap.plan, acc) if snap else None,
-            "plan_snapshot": {"id": snap.id, "as_of": snap.as_of.isoformat(), "stale_reason": snap.stale_reason} if snap else None,
-            "can": {k: acc.can(k) for k in ("see_balances", "export", "edit_facts", "edit_claims", "manage_tasks", "edit_documents")}}
+    return {
+        "case": {
+            "id": case.id,
+            "title": case.title,
+            "revision": case.current_revision,
+            "version": case.version,
+            "sample": case.sample,
+            "release_id": case.release_id,
+        },
+        "facts": redact_facts(rev.facts, acc),
+        "plan": redact_plan(snap.plan, acc) if snap else None,
+        "plan_snapshot": {"id": snap.id, "as_of": snap.as_of.isoformat(), "stale_reason": snap.stale_reason} if snap else None,
+        "can": {k: acc.can(k) for k in ("see_balances", "export", "edit_facts", "edit_claims", "manage_tasks", "edit_documents")},
+    }
 
 
 class FactsUpdate(S.Strict):
@@ -455,8 +522,14 @@ class FactsUpdate(S.Strict):
 
 
 @router.post("/cases/{cid}/facts", tags=["cases"])
-def update_facts(cid: str, body: FactsUpdate, p: Principal = Depends(require_user), db: DbSession = Depends(get_db), settings: Settings = Depends(get_settings),
-                 if_match: str | None = Header(None, alias="If-Match")):
+def update_facts(
+    cid: str,
+    body: FactsUpdate,
+    p: Principal = Depends(require_user),
+    db: DbSession = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+    if_match: str | None = Header(None, alias="If-Match"),
+):
     """A correction makes a new revision and a new plan. Earlier plans and submissions are kept as they were."""
     case, acc = _case_access(db, cid, p.user.id)
     require(acc, "edit_facts")
@@ -480,8 +553,7 @@ def update_facts(cid: str, body: FactsUpdate, p: Principal = Depends(require_use
     log(db, case.workspace_id, p.user.id, "facts_corrected", "case", cid)
     db.commit()
     diff = diff_plans(before.plan, snap.plan) if before else None
-    return {"revision": facts["revision"], "version": case.version, "plan_snapshot_id": snap.id, "diff": diff,
-            "plan": redact_plan(snap.plan, acc)}
+    return {"revision": facts["revision"], "version": case.version, "plan_snapshot_id": snap.id, "diff": diff, "plan": redact_plan(snap.plan, acc)}
 
 
 @router.get("/cases/{cid}/revisions", tags=["cases"])
@@ -490,8 +562,13 @@ def revisions(cid: str, p: Principal = Depends(require_user), db: DbSession = De
     require(acc, "see_claims")
     revs = db.query(m.FactRevision).filter(m.FactRevision.case_id == cid).order_by(m.FactRevision.revision).all()
     snaps = db.query(m.PlanSnapshot).filter(m.PlanSnapshot.case_id == cid).order_by(m.PlanSnapshot.created_at).all()
-    return {"revisions": [{"revision": r.revision, "at": r.created_at.isoformat(), "note": r.note, "fingerprint": r.fingerprint} for r in revs],
-            "plans": [{"id": s.id, "revision": s.revision, "release": f"{s.release_id}@{s.release_version}", "as_of": s.as_of.isoformat(), "stale_reason": s.stale_reason} for s in snaps]}
+    return {
+        "revisions": [{"revision": r.revision, "at": r.created_at.isoformat(), "note": r.note, "fingerprint": r.fingerprint} for r in revs],
+        "plans": [
+            {"id": s.id, "revision": s.revision, "release": f"{s.release_id}@{s.release_version}", "as_of": s.as_of.isoformat(), "stale_reason": s.stale_reason}
+            for s in snaps
+        ],
+    }
 
 
 @router.get("/cases/{cid}/plans/{sid}", tags=["cases"])
@@ -501,8 +578,14 @@ def plan_snapshot(cid: str, sid: str, p: Principal = Depends(require_user), db: 
     s = db.get(m.PlanSnapshot, sid)
     if not s or s.case_id != cid:
         raise ApiError(404, "not_found", "Plan not found.")
-    return {"plan": redact_plan(s.plan, acc), "as_of": s.as_of.isoformat(), "stale_reason": s.stale_reason,
-            "warning": None if not s.stale_reason else {"en": f"This is the plan as it was on {s.as_of.isoformat()}. It is kept for your records and is not current guidance."}}
+    return {
+        "plan": redact_plan(s.plan, acc),
+        "as_of": s.as_of.isoformat(),
+        "stale_reason": s.stale_reason,
+        "warning": None
+        if not s.stale_reason
+        else {"en": f"This is the plan as it was on {s.as_of.isoformat()}. It is kept for your records and is not current guidance."},
+    }
 
 
 @router.post("/cases/{cid}/re-evaluate", tags=["cases"])
@@ -514,8 +597,11 @@ def re_evaluate(cid: str, p: Principal = Depends(require_user), db: DbSession = 
     before = db.query(m.PlanSnapshot).filter(m.PlanSnapshot.case_id == cid).order_by(m.PlanSnapshot.created_at.desc()).first()
     snap = _evaluate_and_snapshot(db, case, rev.facts, settings)
     db.commit()
-    return {"original": redact_plan(before.plan, acc) if before else None, "current": redact_plan(snap.plan, acc),
-            "diff": diff_plans(before.plan, snap.plan) if before else None}
+    return {
+        "original": redact_plan(before.plan, acc) if before else None,
+        "current": redact_plan(snap.plan, acc),
+        "diff": diff_plans(before.plan, snap.plan) if before else None,
+    }
 
 
 @router.get("/cases/{cid}/export", tags=["cases"])
@@ -528,12 +614,20 @@ def export_case(cid: str, p: Principal = Depends(require_user), db: DbSession = 
     docs = db.query(m.Document).filter(m.Document.case_id == cid).all()
     log(db, case.workspace_id, p.user.id, "case_exported", "case", cid)
     db.commit()
-    return {"export": {"schema": "viraasat.export/1", "case": {"title": case.title, "sample": case.sample, "release_id": case.release_id},
-                       "revisions": [r.facts for r in revs],
-                       "claims": [{"asset": c.asset_key, "stage": c.stage, "notes": c.private_notes, "reference": c.redacted_reference} for c in claims],
-                       "events": [{"claim": e.claim_id, "seq": e.seq, "to": e.to_stage, "date": e.event_date.isoformat(), "verification": e.verification, "note": e.note} for e in events],
-                       "documents": [{"type": d.doc_type, "concerns": d.concerns_person_key, "status": d.status, "file_location": d.file_location} for d in docs],
-                       "note": "Files are not included. Files on your device stay there."}}
+    return {
+        "export": {
+            "schema": "viraasat.export/1",
+            "case": {"title": case.title, "sample": case.sample, "release_id": case.release_id},
+            "revisions": [r.facts for r in revs],
+            "claims": [{"asset": c.asset_key, "stage": c.stage, "notes": c.private_notes, "reference": c.redacted_reference} for c in claims],
+            "events": [
+                {"claim": e.claim_id, "seq": e.seq, "to": e.to_stage, "date": e.event_date.isoformat(), "verification": e.verification, "note": e.note}
+                for e in events
+            ],
+            "documents": [{"type": d.doc_type, "concerns": d.concerns_person_key, "status": d.status, "file_location": d.file_location} for d in docs],
+            "note": "Files are not included. Files on your device stay there.",
+        }
+    }
 
 
 @router.delete("/cases/{cid}", tags=["cases"])
@@ -563,11 +657,33 @@ def _claim_access(db, claim_id, user_id) -> tuple[m.Claim, m.Case, Access]:
 
 def _claim_view(db, c: m.Claim):
     events = db.query(m.ClaimEvent).filter(m.ClaimEvent.claim_id == c.id).order_by(m.ClaimEvent.seq).all()
-    return {"id": c.id, "asset_id": c.asset_key, "stage": c.stage, "readiness": c.readiness, "authority_review": c.authority_review,
-            "responsible_member_id": c.responsible_member_id, "private_notes": c.private_notes, "redacted_reference": c.redacted_reference,
-            "plan_snapshot_id": c.plan_snapshot_id, "version": c.version, "allowed_next": claim_rules.allowed_next(c.stage),
-            "events": [{"id": e.id, "seq": e.seq, "from": e.from_stage, "to": e.to_stage, "event_date": e.event_date.isoformat(),
-                        "verification": e.verification, "note": e.note, "corrects_event_id": e.corrects_event_id, "recorded_at": e.created_at.isoformat()} for e in events]}
+    return {
+        "id": c.id,
+        "asset_id": c.asset_key,
+        "stage": c.stage,
+        "readiness": c.readiness,
+        "authority_review": c.authority_review,
+        "responsible_member_id": c.responsible_member_id,
+        "private_notes": c.private_notes,
+        "redacted_reference": c.redacted_reference,
+        "plan_snapshot_id": c.plan_snapshot_id,
+        "version": c.version,
+        "allowed_next": claim_rules.allowed_next(c.stage),
+        "events": [
+            {
+                "id": e.id,
+                "seq": e.seq,
+                "from": e.from_stage,
+                "to": e.to_stage,
+                "event_date": e.event_date.isoformat(),
+                "verification": e.verification,
+                "note": e.note,
+                "corrects_event_id": e.corrects_event_id,
+                "recorded_at": e.created_at.isoformat(),
+            }
+            for e in events
+        ],
+    }
 
 
 @router.get("/cases/{cid}/claims", tags=["claims"])
@@ -586,8 +702,13 @@ class ClaimPatch(S.Strict):
 
 
 @router.patch("/claims/{claim_id}", tags=["claims"])
-def patch_claim(claim_id: str, body: ClaimPatch, p: Principal = Depends(require_user), db: DbSession = Depends(get_db),
-                if_match: str | None = Header(None, alias="If-Match")):
+def patch_claim(
+    claim_id: str,
+    body: ClaimPatch,
+    p: Principal = Depends(require_user),
+    db: DbSession = Depends(get_db),
+    if_match: str | None = Header(None, alias="If-Match"),
+):
     c, case, acc = _claim_access(db, claim_id, p.user.id)
     require(acc, "edit_claims")
     check_version(c.version, if_match)
@@ -609,8 +730,15 @@ class EventReq(S.Strict):
 
 
 @router.post("/claims/{claim_id}/events", tags=["claims"])
-def add_event(claim_id: str, body: EventReq, p: Principal = Depends(require_user), db: DbSession = Depends(get_db), settings: Settings = Depends(get_settings),
-              idem: str | None = Header(None, alias="Idempotency-Key"), if_match: str | None = Header(None, alias="If-Match")):
+def add_event(
+    claim_id: str,
+    body: EventReq,
+    p: Principal = Depends(require_user),
+    db: DbSession = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+    idem: str | None = Header(None, alias="Idempotency-Key"),
+    if_match: str | None = Header(None, alias="If-Match"),
+):
     c, case, acc = _claim_access(db, claim_id, p.user.id)
     require(acc, "edit_claims")
     if (done := idempotent(db, idem, p.user.id, f"event:{claim_id}")) is not None:
@@ -638,8 +766,18 @@ def add_event(claim_id: str, body: EventReq, p: Principal = Depends(require_user
     elif not claim_rules.can_move(src, body.to_stage):
         raise ApiError(422, "transition_invalid", "That change of stage is not allowed from the current stage.", allowed=claim_rules.allowed_next(src))
     seq = (db.query(m.ClaimEvent).filter(m.ClaimEvent.claim_id == c.id).count()) + 1
-    ev = m.ClaimEvent(claim_id=c.id, seq=seq, from_stage=c.stage, to_stage=body.to_stage, event_date=body.event_date, reported_by=p.user.id,
-                      verification=body.verification, evidence_document_id=body.evidence_document_id, note=body.note, corrects_event_id=body.corrects_event_id)
+    ev = m.ClaimEvent(
+        claim_id=c.id,
+        seq=seq,
+        from_stage=c.stage,
+        to_stage=body.to_stage,
+        event_date=body.event_date,
+        reported_by=p.user.id,
+        verification=body.verification,
+        evidence_document_id=body.evidence_document_id,
+        note=body.note,
+        corrects_event_id=body.corrects_event_id,
+    )
     db.add(ev)
     c.stage = body.to_stage
     c.version += 1
@@ -668,9 +806,17 @@ class TaskReq(S.Strict):
 
 
 def _task_view(t: m.Task, acc: Access):
-    v = {"id": t.id, "title": t.title, "detail": t.detail, "status": t.status, "due_on": t.due_on.isoformat() if t.due_on else None,
-         "assignee_member_id": t.assignee_member_id, "document_key": t.document_key, "version": t.version,
-         "due_note": "A date your family chose, not an official deadline." if t.due_on else None}
+    v = {
+        "id": t.id,
+        "title": t.title,
+        "detail": t.detail,
+        "status": t.status,
+        "due_on": t.due_on.isoformat() if t.due_on else None,
+        "assignee_member_id": t.assignee_member_id,
+        "document_key": t.document_key,
+        "version": t.version,
+        "due_note": "A date your family chose, not an official deadline." if t.due_on else None,
+    }
     if acc.can("see_claims"):
         v["claim_id"] = t.claim_id
     return v
@@ -718,8 +864,12 @@ def get_task(tid: str, p: Principal = Depends(require_user), db: DbSession = Dep
     view = _task_view(t, acc)
     if t.document_key:
         doc_type, _, who = t.document_key.partition("|")
-        view["document"] = {"type": doc_type, "about": "the person who died" if who and db.query(m.CasePerson).filter(
-            m.CasePerson.case_id == case.id, m.CasePerson.key == who, m.CasePerson.is_deceased.is_(True)).first() else "family member"}
+        view["document"] = {
+            "type": doc_type,
+            "about": "the person who died"
+            if who and db.query(m.CasePerson).filter(m.CasePerson.case_id == case.id, m.CasePerson.key == who, m.CasePerson.is_deceased.is_(True)).first()
+            else "family member",
+        }
     return {"task": view}
 
 
@@ -732,8 +882,9 @@ class TaskPatch(S.Strict):
 
 
 @router.patch("/tasks/{tid}", tags=["tasks"])
-def patch_task(tid: str, body: TaskPatch, p: Principal = Depends(require_user), db: DbSession = Depends(get_db),
-               if_match: str | None = Header(None, alias="If-Match")):
+def patch_task(
+    tid: str, body: TaskPatch, p: Principal = Depends(require_user), db: DbSession = Depends(get_db), if_match: str | None = Header(None, alias="If-Match")
+):
     t, case, acc = _task_access(db, tid, p.user.id)
     is_assignee = t.assignee_member_id == acc.member.id
     data = body.model_dump(exclude_none=True)
@@ -806,19 +957,33 @@ def list_documents(cid: str, p: Principal = Depends(require_user), db: DbSession
     for d in docs:
         files = db.query(m.DocumentFile).filter(m.DocumentFile.document_id == d.id, m.DocumentFile.deleted_at.is_(None)).all()
         links = db.query(m.DocumentRequirementLink).filter(m.DocumentRequirementLink.document_id == d.id).all()
-        out.append({"id": d.id, "doc_type": d.doc_type, "concerns_person_key": d.concerns_person_key, "status": d.status, "label": d.label,
-                    "file_location": d.file_location, "version": d.version,
-                    "server_files": [{"id": f.id, "mime": f.mime, "size": f.size, "downloadable": acc.can("download_file", d.id)} for f in files],
-                    "links": [{"claim_id": link.claim_id, "requirement_key": link.requirement_key} for link in links]})
+        out.append(
+            {
+                "id": d.id,
+                "doc_type": d.doc_type,
+                "concerns_person_key": d.concerns_person_key,
+                "status": d.status,
+                "label": d.label,
+                "file_location": d.file_location,
+                "version": d.version,
+                "server_files": [{"id": f.id, "mime": f.mime, "size": f.size, "downloadable": acc.can("download_file", d.id)} for f in files],
+                "links": [{"claim_id": link.claim_id, "requirement_key": link.requirement_key} for link in links],
+            }
+        )
     return {"documents": out}
 
 
 @router.put("/cases/{cid}/documents", tags=["documents"])
-def put_document(cid: str, body: DocStatus, p: Principal = Depends(require_user), db: DbSession = Depends(get_db),
-                 if_match: str | None = Header(None, alias="If-Match")):
+def put_document(
+    cid: str, body: DocStatus, p: Principal = Depends(require_user), db: DbSession = Depends(get_db), if_match: str | None = Header(None, alias="If-Match")
+):
     case, acc = _case_access(db, cid, p.user.id)
     require(acc, "edit_documents")
-    d = db.query(m.Document).filter(m.Document.case_id == cid, m.Document.doc_type == body.doc_type, m.Document.concerns_person_key == body.concerns_person_key).one_or_none()
+    d = (
+        db.query(m.Document)
+        .filter(m.Document.case_id == cid, m.Document.doc_type == body.doc_type, m.Document.concerns_person_key == body.concerns_person_key)
+        .one_or_none()
+    )
     if d:
         check_version(d.version, if_match)
     else:
@@ -839,17 +1004,22 @@ def put_document(cid: str, body: DocStatus, p: Principal = Depends(require_user)
                 for s in g["sets"]:
                     for it in s:
                         if it["key"] == key and r["asset_id"] in claims:
-                            exists = db.query(m.DocumentRequirementLink).filter_by(document_id=d.id, claim_id=claims[r["asset_id"]].id, requirement_key=key).first()
+                            exists = (
+                                db.query(m.DocumentRequirementLink).filter_by(document_id=d.id, claim_id=claims[r["asset_id"]].id, requirement_key=key).first()
+                            )
                             if not exists:
-                                db.add(m.DocumentRequirementLink(document_id=d.id, claim_id=claims[r["asset_id"]].id, requirement_key=key, group_id=g["group_id"]))
+                                db.add(
+                                    m.DocumentRequirementLink(document_id=d.id, claim_id=claims[r["asset_id"]].id, requirement_key=key, group_id=g["group_id"])
+                                )
     log(db, case.workspace_id, p.user.id, "document_status", "document", d.id)
     db.commit()
     return {"document": {"id": d.id, "status": d.status, "version": d.version}}
 
 
 @router.post("/documents/{did}/file", tags=["documents"])
-async def share_file(did: str, file: UploadFile = File(...), p: Principal = Depends(require_user), db: DbSession = Depends(get_db),
-                     settings: Settings = Depends(get_settings)):
+async def share_file(
+    did: str, file: UploadFile = File(...), p: Principal = Depends(require_user), db: DbSession = Depends(get_db), settings: Settings = Depends(get_settings)
+):
     """Only the owner can put a file on the server, for a specific document, to share it. Files otherwise stay on the device."""
     d = db.get(m.Document, did)
     if not d:
@@ -881,8 +1051,11 @@ def download_file(fid: str, p: Principal = Depends(require_user), db: DbSession 
     data = FileVault(settings).get(f.storage_key)
     log(db, case.workspace_id, p.user.id, "file_downloaded", "document", d.id)
     db.commit()
-    return Response(data, media_type=f.mime, headers={"Cache-Control": "private, no-store", "Content-Disposition": "attachment; filename=document",
-                                                       "X-Content-Type-Options": "nosniff"})
+    return Response(
+        data,
+        media_type=f.mime,
+        headers={"Cache-Control": "private, no-store", "Content-Disposition": "attachment; filename=document", "X-Content-Type-Options": "nosniff"},
+    )
 
 
 @router.delete("/files/{fid}", tags=["documents"])
@@ -933,9 +1106,15 @@ def add_reminder(cid: str, body: ReminderReq, p: Principal = Depends(require_use
 
 
 def _rem_view(r):
-    return {"id": r.id, "title": r.title, "remind_on": r.remind_on.isoformat(), "kind": r.kind, "snoozed_until": r.snoozed_until.isoformat() if r.snoozed_until else None,
-            "done": r.done_at is not None,
-            "label": "Family reminder (not an official deadline)" if r.kind == "family_reminder" else "Date stated in an institution's letter"}
+    return {
+        "id": r.id,
+        "title": r.title,
+        "remind_on": r.remind_on.isoformat(),
+        "kind": r.kind,
+        "snoozed_until": r.snoozed_until.isoformat() if r.snoozed_until else None,
+        "done": r.done_at is not None,
+        "label": "Family reminder (not an official deadline)" if r.kind == "family_reminder" else "Date stated in an institution's letter",
+    }
 
 
 @router.get("/cases/{cid}/reminders", tags=["reminders"])
@@ -952,7 +1131,9 @@ class ReminderPatch(S.Strict):
 
 
 @router.patch("/reminders/{rid}", tags=["reminders"])
-def patch_reminder(rid: str, body: ReminderPatch, p: Principal = Depends(require_user), db: DbSession = Depends(get_db), settings: Settings = Depends(get_settings)):
+def patch_reminder(
+    rid: str, body: ReminderPatch, p: Principal = Depends(require_user), db: DbSession = Depends(get_db), settings: Settings = Depends(get_settings)
+):
     r = db.get(m.Reminder, rid)
     if not r:
         raise ApiError(404, "not_found", "Reminder not found.")
@@ -974,10 +1155,21 @@ def reminders_ics(cid: str, p: Principal = Depends(require_user), db: DbSession 
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Viraasat//Reminders//EN"]
     for r in db.query(m.Reminder).filter(m.Reminder.case_id == cid, m.Reminder.done_at.is_(None)).all():
         day = (r.snoozed_until or r.remind_on).strftime("%Y%m%d")
-        lines += ["BEGIN:VEVENT", f"UID:{hashlib.sha256(r.id.encode()).hexdigest()[:24]}@viraasat", f"DTSTAMP:{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
-                  f"DTSTART;VALUE=DATE:{day}", "SUMMARY:Viraasat reminder", "DESCRIPTION:Open Viraasat to see this reminder.", "END:VEVENT"]
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:{hashlib.sha256(r.id.encode()).hexdigest()[:24]}@viraasat",
+            f"DTSTAMP:{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
+            f"DTSTART;VALUE=DATE:{day}",
+            "SUMMARY:Viraasat reminder",
+            "DESCRIPTION:Open Viraasat to see this reminder.",
+            "END:VEVENT",
+        ]
     lines.append("END:VCALENDAR")
-    return Response("\r\n".join(lines) + "\r\n", media_type="text/calendar", headers={"Cache-Control": "no-store", "Content-Disposition": "attachment; filename=viraasat.ics"})
+    return Response(
+        "\r\n".join(lines) + "\r\n",
+        media_type="text/calendar",
+        headers={"Cache-Control": "no-store", "Content-Disposition": "attachment; filename=viraasat.ics"},
+    )
 
 
 # ------------------------------------------------------------------ consented helpers for saved cases
@@ -987,5 +1179,12 @@ def reminders_ics(cid: str, p: Principal = Depends(require_user), db: DbSession 
 def me(p: Principal = Depends(principal)):
     if not p.user:
         return {"user": None}
-    return {"user": {"id": p.user.id, "display_name": p.user.display_name, "is_policy_editor": p.user.is_policy_editor, "is_policy_reviewer": p.user.is_policy_reviewer},
-            "csrf_token": p.session.csrf_token}
+    return {
+        "user": {
+            "id": p.user.id,
+            "display_name": p.user.display_name,
+            "is_policy_editor": p.user.is_policy_editor,
+            "is_policy_reviewer": p.user.is_policy_reviewer,
+        },
+        "csrf_token": p.session.csrf_token,
+    }

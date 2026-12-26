@@ -83,7 +83,13 @@ class Fetcher:
                         body += chunk
                         if len(body) > self.s.monitor_max_bytes:
                             return {"outcome": "fetch_error", "http_status": 200, "final_url": current, "error": "download exceeded the size cap"}
-                    return {"outcome": "fetched", "http_status": 200, "final_url": current, "content": bytes(body), "content_type": r.headers.get("content-type", "")}
+                    return {
+                        "outcome": "fetched",
+                        "http_status": 200,
+                        "final_url": current,
+                        "content": bytes(body),
+                        "content_type": r.headers.get("content-type", ""),
+                    }
             except httpx.HTTPError as exc:
                 return {"outcome": "fetch_error", "final_url": current, "error": type(exc).__name__}
         return {"outcome": "fetch_error", "final_url": current, "error": "too many redirects"}
@@ -111,8 +117,14 @@ def run_once(db, settings: Settings, transport: httpx.BaseTransport | None = Non
             continue
         res = fetcher.fetch(s["url"])
         src = db.get(m.Source, s["id"])
-        check = m.SourceCheck(source_id=s["id"], method="automated", outcome=res["outcome"], http_status=res.get("http_status"),
-                              final_url=res.get("final_url"), error=res.get("error"))
+        check = m.SourceCheck(
+            source_id=s["id"],
+            method="automated",
+            outcome=res["outcome"],
+            http_status=res.get("http_status"),
+            final_url=res.get("final_url"),
+            error=res.get("error"),
+        )
         if res["outcome"] == "fetched":
             digest = hashlib.sha256(res["content"]).hexdigest()
             text, links = extract(res["content"], res.get("content_type", ""), settings)
@@ -121,8 +133,11 @@ def run_once(db, settings: Settings, transport: httpx.BaseTransport | None = Non
             changed = src.last_hash is not None and src.last_hash != digest
             check.outcome = "fetched_changed" if changed else "fetched_unchanged"
             if src.last_hash != digest:
-                db.add(m.SourceSnapshot(source_id=s["id"], content_hash=digest, text=text[:500_000],
-                                        links=[urljoin(res["final_url"], href) for href in links][:300]))
+                db.add(
+                    m.SourceSnapshot(
+                        source_id=s["id"], content_hash=digest, text=text[:500_000], links=[urljoin(res["final_url"], href) for href in links][:300]
+                    )
+                )
             src.last_hash = digest
             src.last_success_at = m.now()  # the source's fetch time only; policy verification dates are untouched
         db.add(check)
@@ -137,8 +152,14 @@ def manual_check(db, source_id: str, text: str, actor: str) -> m.SourceCheck:
     src = db.get(m.Source, source_id)
     changed = src.last_hash is not None and src.last_hash != digest
     db.add(m.SourceSnapshot(source_id=source_id, content_hash=digest, text=text[:500_000], links=[]))
-    check = m.SourceCheck(source_id=source_id, method="manual_upload", outcome="manual_changed" if changed else "manual", content_hash=digest,
-                          form_references=sorted(set(FORM_REF.findall(text)))[:100], error=None)
+    check = m.SourceCheck(
+        source_id=source_id,
+        method="manual_upload",
+        outcome="manual_changed" if changed else "manual",
+        content_hash=digest,
+        form_references=sorted(set(FORM_REF.findall(text)))[:100],
+        error=None,
+    )
     src.last_hash = digest
     db.add(check)
     db.commit()

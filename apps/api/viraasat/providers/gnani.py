@@ -45,15 +45,24 @@ class GnaniAdapter:
         code = LANGUAGE_CODES.get(language)
         if not code:
             raise InvalidOutput("language is not supported for speech", provider=NAME)
-        METER.check_and_add(NAME, subject, per_user=self.s.provider_daily_quota_per_user, global_=self.s.provider_daily_quota_global,
-                            cost_ceiling=self.s.provider_daily_cost_ceiling_paise, cost=5)
+        METER.check_and_add(
+            NAME,
+            subject,
+            per_user=self.s.provider_daily_quota_per_user,
+            global_=self.s.provider_daily_quota_global,
+            cost_ceiling=self.s.provider_daily_cost_ceiling_paise,
+            cost=5,
+        )
         base = self.s.gnani_base_url or DEFAULT_BASE
         record_dispatch(NAME, "stt/v3")
         try:
             with httpx.Client(timeout=self.s.provider_timeout_seconds, transport=self.transport) as c:
-                r = c.post(f"{base}/stt/v3", headers={"X-API-Key-ID": self.s.gnani_api_key},
-                           files={"audio_file": ("clip", audio, mime)},
-                           data={"language_code": code, "model": "prisma-v3.0"})
+                r = c.post(
+                    f"{base}/stt/v3",
+                    headers={"X-API-Key-ID": self.s.gnani_api_key},
+                    files={"audio_file": ("clip", audio, mime)},
+                    data={"language_code": code, "model": "prisma-v3.0"},
+                )
         except httpx.HTTPError as exc:
             raise LiveError(f"network error: {type(exc).__name__}", provider=NAME) from exc
         if r.status_code != 200:

@@ -14,9 +14,27 @@ import re
 from ..intake.spans import find_all
 
 REQUEST_MARKERS = [
-    "please submit", "please provide", "please send", "please furnish", "kindly submit", "kindly provide", "kindly furnish", "you are requested",
-    "is required", "are required", "must be submitted", "submit", "furnish", "provide",
-    "कृपया", "जमा करें", "प्रस्तुत करें", "भेजें", "आवश्यक है", "kripya", "jama karein",
+    "please submit",
+    "please provide",
+    "please send",
+    "please furnish",
+    "kindly submit",
+    "kindly provide",
+    "kindly furnish",
+    "you are requested",
+    "is required",
+    "are required",
+    "must be submitted",
+    "submit",
+    "furnish",
+    "provide",
+    "कृपया",
+    "जमा करें",
+    "प्रस्तुत करें",
+    "भेजें",
+    "आवश्यक है",
+    "kripya",
+    "jama karein",
 ]
 
 DOC_VOCAB = {
@@ -37,8 +55,28 @@ DOC_VOCAB = {
 }
 
 SUSPICIOUS = [
-    "password", "otp", "atm pin", "upi pin", "your pin", "cvv", "net banking", "netbanking", "click", "http://", "https://", "bit.ly", "pay a fee", "processing fee",
-    "transfer", "upi", "ignore previous", "ignore all", "पासवर्ड", "ओटीपी", "पिन", "शुल्क जमा",
+    "password",
+    "otp",
+    "atm pin",
+    "upi pin",
+    "your pin",
+    "cvv",
+    "net banking",
+    "netbanking",
+    "click",
+    "http://",
+    "https://",
+    "bit.ly",
+    "pay a fee",
+    "processing fee",
+    "transfer",
+    "upi",
+    "ignore previous",
+    "ignore all",
+    "पासवर्ड",
+    "ओटीपी",
+    "पिन",
+    "शुल्क जमा",
 ]
 
 DATE_PATTERNS = [
@@ -80,33 +118,69 @@ def analyze(text: str, issuer: str, plan: dict | None, asset_id: str | None) -> 
             continue
         sus = find_all(stripped, SUSPICIOUS)
         if sus:
-            flags.append({"line": n, "start": start, "end": start + len(line), "text": stripped, "matched": [h[2] for h in sus],
-                          "message": {"en": "This line asks for something Viraasat will never help with, such as a password, a payment or opening a link. Contact the institution through its official branch or website instead.",
-                                      "hi": "यह पंक्ति कुछ ऐसा माँगती है जिसमें विरासत कभी मदद नहीं करेगा, जैसे पासवर्ड, भुगतान या लिंक खोलना। संस्था से उसकी आधिकारिक शाखा या वेबसाइट से संपर्क करें।"}})
+            flags.append(
+                {
+                    "line": n,
+                    "start": start,
+                    "end": start + len(line),
+                    "text": stripped,
+                    "matched": [h[2] for h in sus],
+                    "message": {
+                        "en": "This line asks for something Viraasat will never help with, such as a password, a payment or opening a link. Contact the institution through its official branch or website instead.",
+                        "hi": "यह पंक्ति कुछ ऐसा माँगती है जिसमें विरासत कभी मदद नहीं करेगा, जैसे पासवर्ड, भुगतान या लिंक खोलना। संस्था से उसकी आधिकारिक शाखा या वेबसाइट से संपर्क करें।",
+                    },
+                }
+            )
             continue
         if not find_all(stripped, REQUEST_MARKERS):
             continue
         docs = [did for did, words in DOC_VOCAB.items() if find_all(stripped, words)]
         dates = _dates(stripped)
-        entry = {"line": n, "start": start, "end": start + len(line), "text": stripped, "documents": docs, "dates": dates,
-                 "date_note": {"en": "Date as written in the letter. Check it with the institution.", "hi": "तारीख़ पत्र में जैसी लिखी है। संस्था से पुष्टि करें।"} if dates else None,
-                 "evidence": [], "gaps": [], "scope": "this_letter_only"}
+        entry = {
+            "line": n,
+            "start": start,
+            "end": start + len(line),
+            "text": stripped,
+            "documents": docs,
+            "dates": dates,
+            "date_note": {"en": "Date as written in the letter. Check it with the institution.", "hi": "तारीख़ पत्र में जैसी लिखी है। संस्था से पुष्टि करें।"}
+            if dates
+            else None,
+            "evidence": [],
+            "gaps": [],
+            "scope": "this_letter_only",
+        }
         if not docs:
             entry["gaps"].append({"en": "Viraasat could not match this request to a document type.", "hi": "विरासत इस अनुरोध को किसी दस्तावेज़ से नहीं जोड़ सका।"})
-            entry["question"] = {"en": f"Ask {issuer}: what exactly is needed for this request, and is it on your published list?",
-                                 "hi": f"{issuer} से पूछें: इस अनुरोध के लिए ठीक-ठीक क्या चाहिए, और क्या यह आपकी प्रकाशित सूची में है?"}
+            entry["question"] = {
+                "en": f"Ask {issuer}: what exactly is needed for this request, and is it on your published list?",
+                "hi": f"{issuer} से पूछें: इस अनुरोध के लिए ठीक-ठीक क्या चाहिए, और क्या यह आपकी प्रकाशित सूची में है?",
+            }
         for did in docs:
             hit = checklist_docs.get(did)
             if hit and result and result["status"] == "supported_procedure":
-                entry["evidence"].append({"document_id": did, "name": hit["item"]["name"], "form": hit["item"]["form"],
-                                          "citations": hit["item"]["citations"], "sources": [s for s in result["sources"] if s["id"] in hit["item"]["citations"]],
-                                          "sample": plan["policy"]["sample"]})
+                entry["evidence"].append(
+                    {
+                        "document_id": did,
+                        "name": hit["item"]["name"],
+                        "form": hit["item"]["form"],
+                        "citations": hit["item"]["citations"],
+                        "sources": [s for s in result["sources"] if s["id"] in hit["item"]["citations"]],
+                        "sample": plan["policy"]["sample"],
+                    }
+                )
             else:
-                entry["gaps"].append({"en": "This document is not in the reviewed material Viraasat has for this claim. The letter may still be right.",
-                                      "hi": "यह दस्तावेज़ इस दावे के लिए विरासत की समीक्षित सामग्री में नहीं है। पत्र फिर भी सही हो सकता है।",
-                                      "document_id": did})
-                entry["question"] = {"en": f"Ask {issuer}: which rule or published list requires this, and is there an alternative?",
-                                     "hi": f"{issuer} से पूछें: यह किस नियम या प्रकाशित सूची के तहत चाहिए, और क्या कोई विकल्प है?"}
+                entry["gaps"].append(
+                    {
+                        "en": "This document is not in the reviewed material Viraasat has for this claim. The letter may still be right.",
+                        "hi": "यह दस्तावेज़ इस दावे के लिए विरासत की समीक्षित सामग्री में नहीं है। पत्र फिर भी सही हो सकता है।",
+                        "document_id": did,
+                    }
+                )
+                entry["question"] = {
+                    "en": f"Ask {issuer}: which rule or published list requires this, and is there an alternative?",
+                    "hi": f"{issuer} से पूछें: यह किस नियम या प्रकाशित सूची के तहत चाहिए, और क्या कोई विकल्प है?",
+                }
         requests.append(entry)
     return {
         "issuer": issuer,
@@ -114,8 +188,10 @@ def analyze(text: str, issuer: str, plan: dict | None, asset_id: str | None) -> 
         "requests": requests,
         "flags": flags,
         "actions_taken": [],
-        "note": {"en": "Nothing has been sent or changed. Tasks and reminders are created only after you confirm them.",
-                 "hi": "कुछ भी भेजा या बदला नहीं गया है। काम और रिमाइंडर आपकी पुष्टि के बाद ही बनते हैं।"},
+        "note": {
+            "en": "Nothing has been sent or changed. Tasks and reminders are created only after you confirm them.",
+            "hi": "कुछ भी भेजा या बदला नहीं गया है। काम और रिमाइंडर आपकी पुष्टि के बाद ही बनते हैं।",
+        },
     }
 
 

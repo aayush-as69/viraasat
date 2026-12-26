@@ -44,8 +44,7 @@ def token_hash(token: str) -> str:
 
 def new_session(db: DbSession, user: m.User, settings: Settings, response: Response) -> m.Session:
     token = secrets.token_urlsafe(32)
-    sess = m.Session(id=token_hash(token), user_id=user.id, csrf_token=secrets.token_urlsafe(24),
-                     expires_at=m.now() + dt.timedelta(days=settings.session_days))
+    sess = m.Session(id=token_hash(token), user_id=user.id, csrf_token=secrets.token_urlsafe(24), expires_at=m.now() + dt.timedelta(days=settings.session_days))
     db.add(sess)
     db.commit()
     response.set_cookie(SESSION_COOKIE, token, httponly=True, secure=settings.cookie_secure, samesite="lax", max_age=settings.session_days * 86400, path="/")

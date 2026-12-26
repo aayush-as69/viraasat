@@ -74,9 +74,19 @@ def review_releases(p: Principal = Depends(require_user), db: DbSession = Depend
         for v in store().all_versions(summary["release_id"]):
             row = db.query(m.PolicyRelease).filter_by(release_id=v["release_id"], version=v["version"]).one_or_none()
             events = db.query(m.PolicyReleaseEvent).filter_by(policy_release_id=row.id).order_by(m.PolicyReleaseEvent.created_at).all() if row else []
-            versions.append({"version": v["version"], "status": v["status"], "mode": v["mode"], "rules": len(v["rules"]),
-                             "approvals": v.get("approvals", []), "history": [{"from": e.from_status, "to": e.to_status, "at": e.created_at.isoformat(),
-                                                                                "test_environment": e.test_environment, "note": e.note} for e in events]})
+            versions.append(
+                {
+                    "version": v["version"],
+                    "status": v["status"],
+                    "mode": v["mode"],
+                    "rules": len(v["rules"]),
+                    "approvals": v.get("approvals", []),
+                    "history": [
+                        {"from": e.from_status, "to": e.to_status, "at": e.created_at.isoformat(), "test_environment": e.test_environment, "note": e.note}
+                        for e in events
+                    ],
+                }
+            )
         cases_using = db.query(func.count(m.Case.id)).filter(m.Case.release_id == summary["release_id"]).scalar()
         out.append({**summary, "versions_detail": versions, "cases_using": cases_using})
     return {"releases": out}
@@ -112,8 +122,14 @@ class TransitionReq(S.Strict):
 
 
 @router.post("/releases/{release_id}/{version}/transition")
-def transition(release_id: str, version: str, body: TransitionReq, p: Principal = Depends(require_user), db: DbSession = Depends(get_db),
-               settings: Settings = Depends(get_settings)):
+def transition(
+    release_id: str,
+    version: str,
+    body: TransitionReq,
+    p: Principal = Depends(require_user),
+    db: DbSession = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+):
     _editor(p)
     row = _row(db, release_id, version)
     doc = store().version(release_id, version)
@@ -150,8 +166,16 @@ def transition(release_id: str, version: str, body: TransitionReq, p: Principal 
                 other["status"] = "superseded"
                 orow.document = {**orow.document, "status": "superseded"}
                 store().put(other)
-                db.add(m.PolicyReleaseEvent(policy_release_id=orow.id, from_status="approved", to_status="superseded", actor_user_id=p.user.id,
-                                            note=f"replaced by {version}", test_environment=settings.env == "test"))
+                db.add(
+                    m.PolicyReleaseEvent(
+                        policy_release_id=orow.id,
+                        from_status="approved",
+                        to_status="superseded",
+                        actor_user_id=p.user.id,
+                        note=f"replaced by {version}",
+                        test_environment=settings.env == "test",
+                    )
+                )
     if body.to == "rolled_back":
         # Restore the most recent superseded version as the approved one.
         prior = [v for v in store().all_versions(release_id) if v["status"] == "superseded"]
@@ -161,15 +185,26 @@ def transition(release_id: str, version: str, body: TransitionReq, p: Principal 
             brow.status, back["status"] = "approved", "approved"
             brow.document = {**brow.document, "status": "approved"}
             store().put(back)
-            db.add(m.PolicyReleaseEvent(policy_release_id=brow.id, from_status="superseded", to_status="approved", actor_user_id=p.user.id,
-                                        note=f"restored by rollback of {version}", test_environment=settings.env == "test"))
+            db.add(
+                m.PolicyReleaseEvent(
+                    policy_release_id=brow.id,
+                    from_status="superseded",
+                    to_status="approved",
+                    actor_user_id=p.user.id,
+                    note=f"restored by rollback of {version}",
+                    test_environment=settings.env == "test",
+                )
+            )
     doc["status"] = body.to
     row.status = body.to
     row.document = doc
     validate_release(copy.deepcopy(doc))
     store().put(doc)
-    db.add(m.PolicyReleaseEvent(policy_release_id=row.id, from_status=src, to_status=body.to, actor_user_id=p.user.id, note=body.note,
-                                test_environment=settings.env == "test"))
+    db.add(
+        m.PolicyReleaseEvent(
+            policy_release_id=row.id, from_status=src, to_status=body.to, actor_user_id=p.user.id, note=body.note, test_environment=settings.env == "test"
+        )
+    )
     db.commit()
     return {"release_id": release_id, "version": version, "status": body.to, "active": (store().active(release_id) or {}).get("version")}
 
@@ -180,7 +215,13 @@ def queue(p: Principal = Depends(require_user), db: DbSession = Depends(get_db),
     _editor(p)
     reg = {s["id"]: s for s in monitor.load_registry()["sources"]}
     items = []
-    changed = db.query(m.SourceCheck).filter(m.SourceCheck.outcome.in_(["fetched_changed", "manual_changed"])).order_by(m.SourceCheck.created_at.desc()).limit(20).all()
+    changed = (
+        db.query(m.SourceCheck)
+        .filter(m.SourceCheck.outcome.in_(["fetched_changed", "manual_changed"]))
+        .order_by(m.SourceCheck.created_at.desc())
+        .limit(20)
+        .all()
+    )
     for chk in changed:
         snaps = db.query(m.SourceSnapshot).filter_by(source_id=chk.source_id).order_by(m.SourceSnapshot.created_at.desc()).limit(2).all()
         url = reg.get(chk.source_id, {}).get("url")
@@ -191,13 +232,33 @@ def queue(p: Principal = Depends(require_user), db: DbSession = Depends(get_db),
             for r in rel["rules"]:
                 if cids & set(r["citations"]):
                     affected.append({"release_id": rel["release_id"], "rule_id": r["id"]})
-        items.append({"source_id": chk.source_id, "checked_at": chk.created_at.isoformat(), "method": chk.method, "outcome": chk.outcome,
-                      "new_text": snaps[0].text[:4000] if snaps else None, "old_text": snaps[1].text[:4000] if len(snaps) > 1 else None,
-                      "form_references": chk.form_references, "affected_rules": affected,
-                      "impacted_cases": db.query(func.count(m.Case.id)).filter(m.Case.release_id.in_({a["release_id"] for a in affected})).scalar() if affected else 0})
-    errors = db.query(m.SourceCheck).filter(m.SourceCheck.outcome.in_(["fetch_error", "blocked", "not_allowlisted"])).order_by(m.SourceCheck.created_at.desc()).limit(20).all()
-    return {"changes": items, "failed_checks": [{"source_id": e.source_id, "outcome": e.outcome, "error": e.error, "at": e.created_at.isoformat()} for e in errors],
-            "legend": monitor.load_registry().get("legend")}
+        items.append(
+            {
+                "source_id": chk.source_id,
+                "checked_at": chk.created_at.isoformat(),
+                "method": chk.method,
+                "outcome": chk.outcome,
+                "new_text": snaps[0].text[:4000] if snaps else None,
+                "old_text": snaps[1].text[:4000] if len(snaps) > 1 else None,
+                "form_references": chk.form_references,
+                "affected_rules": affected,
+                "impacted_cases": db.query(func.count(m.Case.id)).filter(m.Case.release_id.in_({a["release_id"] for a in affected})).scalar()
+                if affected
+                else 0,
+            }
+        )
+    errors = (
+        db.query(m.SourceCheck)
+        .filter(m.SourceCheck.outcome.in_(["fetch_error", "blocked", "not_allowlisted"]))
+        .order_by(m.SourceCheck.created_at.desc())
+        .limit(20)
+        .all()
+    )
+    return {
+        "changes": items,
+        "failed_checks": [{"source_id": e.source_id, "outcome": e.outcome, "error": e.error, "at": e.created_at.isoformat()} for e in errors],
+        "legend": monitor.load_registry().get("legend"),
+    }
 
 
 class SyntheticReq(S.Strict):
@@ -220,7 +281,11 @@ def synthetic_evaluate(body: SyntheticReq, p: Principal = Depends(require_user),
     out = []
     for name, case in synthetic_cases().items():
         new = evaluate(case["facts"], preview, today(settings))
-        row = {"case": name, "description": case.get("description"), "results": [{"asset_id": r["asset_id"], "status": r["status"], "rule_id": r["rule_id"]} for r in new["results"]]}
+        row = {
+            "case": name,
+            "description": case.get("description"),
+            "results": [{"asset_id": r["asset_id"], "status": r["status"], "rule_id": r["rule_id"]} for r in new["results"]],
+        }
         if other:
             o = copy.deepcopy(other)
             o["status"] = "approved"
@@ -242,7 +307,10 @@ def manual_source(source_id: str, body: ManualReq, p: Principal = Depends(requir
     if not db.get(m.Source, source_id):
         raise ApiError(404, "not_found", "No such source.")
     chk = monitor.manual_check(db, source_id, body.text, p.user.id)
-    return {"check": {"id": chk.id, "outcome": chk.outcome, "method": chk.method}, "note": "Recorded as a manual check. It does not change any verification date or approval."}
+    return {
+        "check": {"id": chk.id, "outcome": chk.outcome, "method": chk.method},
+        "note": "Recorded as a manual check. It does not change any verification date or approval.",
+    }
 
 
 @router.post("/monitor/run")

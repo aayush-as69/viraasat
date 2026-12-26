@@ -118,8 +118,7 @@ def _validate_fact(name: str, f, path: str, person_ids: set[str]) -> dict:
         if not isinstance(cands, list) or len(cands) < 2:
             raise FactsError(f"{name} is conflicting but lists fewer than two candidates", path)
         out["candidates"] = [
-            _validate_fact(name, c, path, person_ids) if isinstance(c, dict) and "state" in c else _validate_value(name, c, path, person_ids)
-            for c in cands
+            _validate_fact(name, c, path, person_ids) if isinstance(c, dict) and "state" in c else _validate_value(name, c, path, person_ids) for c in cands
         ]
         return out
     if state == "present":

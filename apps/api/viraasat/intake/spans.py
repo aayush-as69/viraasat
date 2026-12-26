@@ -56,7 +56,7 @@ def verify_span(text: str, sp: dict) -> bool:
 
 def supported_by(text: str, spans: list[dict], required_terms: list[list[str]]) -> bool:
     """Each group in ``required_terms`` needs at least one term inside the cited spans."""
-    joined = " ".join(norm(text[int(sp["start"]):int(sp["end"])]) for sp in spans)
+    joined = " ".join(norm(text[int(sp["start"]) : int(sp["end"])]) for sp in spans)
     for group in required_terms:
         if not any(find_all(joined, [t]) for t in group):
             return False

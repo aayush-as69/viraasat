@@ -131,8 +131,13 @@ class TesseractAdapter:
         if not checked.mime.startswith("image/"):
             raise UploadRejected("OCR accepts images; PDFs use text extraction", provider=self.NAME)
         langs = "+".join(lang for lang in languages.split("+") if lang in st.languages) or "eng"
-        METER.check_and_add(self.NAME, subject, per_user=self.s.provider_daily_quota_per_user, global_=self.s.provider_daily_quota_global,
-                            cost_ceiling=self.s.provider_daily_cost_ceiling_paise)
+        METER.check_and_add(
+            self.NAME,
+            subject,
+            per_user=self.s.provider_daily_quota_per_user,
+            global_=self.s.provider_daily_quota_global,
+            cost_ceiling=self.s.provider_daily_cost_ceiling_paise,
+        )
         tmp = tempfile.mkdtemp(prefix="vr-ocr-")
         try:
             path = os.path.join(tmp, "in")
@@ -161,8 +166,15 @@ def parse_tsv(tsv: str) -> dict:
             conf = float(cols[10])
         except ValueError:
             conf = -1
-        w = {"text": cols[11], "left": int(cols[6]), "top": int(cols[7]), "width": int(cols[8]), "height": int(cols[9]), "conf": conf,
-             "line": f"{cols[2]}.{cols[3]}.{cols[4]}"}
+        w = {
+            "text": cols[11],
+            "left": int(cols[6]),
+            "top": int(cols[7]),
+            "width": int(cols[8]),
+            "height": int(cols[9]),
+            "conf": conf,
+            "line": f"{cols[2]}.{cols[3]}.{cols[4]}",
+        }
         words.append(w)
         lines.setdefault(w["line"], []).append(w["text"])
     text = "\n".join(" ".join(v) for v in lines.values())

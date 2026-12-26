@@ -61,8 +61,16 @@ def diff_plans(before: dict, after: dict) -> dict:
     lead_b = {lead["asset_id"] for lead in before.get("leads", [])}
     lead_a = {lead["asset_id"] for lead in after.get("leads", [])}
     return {
-        "before": {"fingerprint": before["fingerprint"], "facts_revision": before["facts_revision"], "policy": before["policy"]["release_id"] + "@" + before["policy"]["version"]},
-        "after": {"fingerprint": after["fingerprint"], "facts_revision": after["facts_revision"], "policy": after["policy"]["release_id"] + "@" + after["policy"]["version"]},
+        "before": {
+            "fingerprint": before["fingerprint"],
+            "facts_revision": before["facts_revision"],
+            "policy": before["policy"]["release_id"] + "@" + before["policy"]["version"],
+        },
+        "after": {
+            "fingerprint": after["fingerprint"],
+            "facts_revision": after["facts_revision"],
+            "policy": after["policy"]["release_id"] + "@" + after["policy"]["version"],
+        },
         "identical": before["fingerprint"] == after["fingerprint"],
         "changes": changes,
         "leads_added": sorted(lead_a - lead_b),
@@ -92,5 +100,10 @@ def compare(facts: dict, changes: list[dict], release: dict, as_of) -> dict:
     hypo_facts = apply_changes(facts, changes)
     hypo = evaluate(hypo_facts, release, as_of, hypothetical=True)
     assert facts == original_snapshot, "what-if must not modify confirmed facts"
-    return {"real": real, "hypothetical": hypo, "diff": diff_plans(real, hypo), "changes": changes,
-            "label": {"en": "Hypothetical · not your confirmed facts", "hi": "काल्पनिक · आपके पक्के तथ्य नहीं", "hi-Latn": "Hypothetical · aapke confirmed facts nahi"}}
+    return {
+        "real": real,
+        "hypothetical": hypo,
+        "diff": diff_plans(real, hypo),
+        "changes": changes,
+        "label": {"en": "Hypothetical · not your confirmed facts", "hi": "काल्पनिक · आपके पक्के तथ्य नहीं", "hi-Latn": "Hypothetical · aapke confirmed facts nahi"},
+    }

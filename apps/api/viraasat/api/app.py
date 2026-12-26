@@ -48,7 +48,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         client = request.client.host if request.client else "unknown"
         group = request.url.path.split("/")[2] if request.url.path.count("/") >= 2 else "root"
         if not LIMITER.allow(f"{client}:{group}", settings.rate_limit_per_minute):
-            return JSONResponse(status_code=429, content={"error": {"code": "rate_limited", "message": "Too many requests.", "hint": errors.HINTS["rate_limited"]}})
+            return JSONResponse(
+                status_code=429, content={"error": {"code": "rate_limited", "message": "Too many requests.", "hint": errors.HINTS["rate_limited"]}}
+            )
         response = await call_next(request)
         # Private data must never sit in a shared cache.
         if request.url.path.startswith("/v1/") and not request.url.path.startswith(("/v1/openapi", "/v1/docs", "/v1/health")):
@@ -62,7 +64,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         log.info("%s %s %s %dms", request.method, getattr(route, "path", "?"), response.status_code, int((time.monotonic() - started) * 1000))
         return response
 
-    from . import routes_public, routes_workspace, routes_review, routes_assist
+    from . import routes_assist, routes_public, routes_review, routes_workspace
 
     app.include_router(routes_public.router)
     app.include_router(routes_workspace.router)

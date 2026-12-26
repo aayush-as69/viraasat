@@ -245,8 +245,19 @@ class PlanSnapshot(Base, Timestamped):
 
 
 CLAIM_STAGES = (
-    "preparing", "ready_for_review", "submitted", "acknowledged", "more_information_requested", "resubmitted",
-    "under_review", "rejected", "escalated", "partially_settled", "settled", "closed", "reopened",
+    "preparing",
+    "ready_for_review",
+    "submitted",
+    "acknowledged",
+    "more_information_requested",
+    "resubmitted",
+    "under_review",
+    "rejected",
+    "escalated",
+    "partially_settled",
+    "settled",
+    "closed",
+    "reopened",
 )
 
 

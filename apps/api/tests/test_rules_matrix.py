@@ -1,9 +1,9 @@
 """Bank × product × claimant matrix on the fictional sample release."""
 
 import pytest
-
 from conftest import AS_OF
 from factories import A, P, U, amount, asset, case, nominees
+
 from viraasat.engine import evaluate
 
 BANKS = ["kaveri", "neelgiri", "saptarishi"]
@@ -22,7 +22,11 @@ SCENARIOS = {
     "nominated": (dict(holding=SOLE, nomination=nominees("p_mother")), "supported_procedure", "nominee"),
     "multiple_nominees": (dict(holding=SOLE, nomination=nominees("p_mother", "p_brother")), "supported_procedure", "multiple-nominees"),
     "minor_nominee": (dict(holding=SOLE, nomination=nominees("p_child")), "supported_procedure", "minor-nominee"),
-    "joint_survivor": (dict(holding=JOINT, joint_holders=P(["p_mother"]), surviving_holders=P(["p_mother"]), operating_mandate=P("either_or_survivor")), "supported_procedure", "joint-survivor"),
+    "joint_survivor": (
+        dict(holding=JOINT, joint_holders=P(["p_mother"]), surviving_holders=P(["p_mother"]), operating_mandate=P("either_or_survivor")),
+        "supported_procedure",
+        "joint-survivor",
+    ),
     "joint_jointly": (dict(holding=JOINT, joint_holders=P(["p_mother"]), operating_mandate=P("jointly")), "supported_procedure", "joint-jointly"),
     "joint_mandate_unknown": (dict(holding=JOINT, joint_holders=P(["p_mother"])), "needs_information", None),
     "will_no_nominee": (dict(holding=SOLE, nomination=A, will=P()), "professional_review", "will"),
@@ -31,7 +35,14 @@ SCENARIOS = {
     "holding_unknown": (dict(nomination=nominees("p_mother")), "needs_information", None),
     "disputed": (dict(holding=SOLE, nomination=nominees("p_mother"), dispute=P()), "professional_review", None),
     "restrained": (dict(holding=SOLE, nomination=nominees("p_mother"), court_restriction=P()), "professional_review", None),
-    "conflicting_nomination": (dict(holding=SOLE, nomination={"state": "conflicting", "candidates": [{"nominees": [{"person_id": "p_mother"}]}, {"nominees": [{"person_id": "p_brother"}]}]}), "conflicting_evidence", None),
+    "conflicting_nomination": (
+        dict(
+            holding=SOLE,
+            nomination={"state": "conflicting", "candidates": [{"nominees": [{"person_id": "p_mother"}]}, {"nominees": [{"person_id": "p_brother"}]}]},
+        ),
+        "conflicting_evidence",
+        None,
+    ),
 }
 
 
@@ -81,10 +92,12 @@ def test_aggregate_across_multiple_deposits_at_one_bank(sample):
     """Two deposits each under the threshold but together above it."""
     half = THRESHOLD["kaveri"] // 2 + 1
     base = dict(holding=SOLE, nomination=A, will=A)
-    plan = run(sample,
-               asset("a1", "kaveri", amount=amount(half), **base),
-               asset("a2", "kaveri", "deposit", "fixed_deposit", amount=amount(half), **base),
-               asset("a3", "neelgiri", amount=amount(1_00_000_00), **base))
+    plan = run(
+        sample,
+        asset("a1", "kaveri", amount=amount(half), **base),
+        asset("a2", "kaveri", "deposit", "fixed_deposit", amount=amount(half), **base),
+        asset("a3", "neelgiri", amount=amount(1_00_000_00), **base),
+    )
     r1, r2, r3 = plan["results"]
     assert r1["rule_id"].endswith("court-document") and r2["rule_id"].endswith("court-document")
     assert r3["rule_id"].endswith("simplified"), "another bank's deposits are not counted"
@@ -100,15 +113,21 @@ def test_aggregate_with_unknown_member_stays_open(sample):
 def test_ruled_out_lead_is_excluded_from_aggregate(sample):
     half = THRESHOLD["kaveri"] // 2 + 1
     base = dict(holding=SOLE, nomination=A, will=A)
-    plan = run(sample, asset("a1", "kaveri", amount=amount(half), **base),
-               asset("a2", "kaveri", "deposit", "fixed_deposit", amount=amount(half), lead_status="ruled_out", **base))
+    plan = run(
+        sample,
+        asset("a1", "kaveri", amount=amount(half), **base),
+        asset("a2", "kaveri", "deposit", "fixed_deposit", amount=amount(half), lead_status="ruled_out", **base),
+    )
     assert plan["results"][0]["rule_id"].endswith("simplified")
     assert plan["excluded"] == [{"asset_id": "a2", "reason": "ruled_out_by_family"}]
 
 
 def test_blocked_account_leaves_others_usable(sample):
-    plan = run(sample, asset("a1", "kaveri", holding=SOLE, nomination=nominees("p_mother"), dispute=P()),
-               asset("a2", "neelgiri", holding=SOLE, nomination=nominees("p_mother")))
+    plan = run(
+        sample,
+        asset("a1", "kaveri", holding=SOLE, nomination=nominees("p_mother"), dispute=P()),
+        asset("a2", "neelgiri", holding=SOLE, nomination=nominees("p_mother")),
+    )
     assert plan["results"][0]["status"] == "professional_review"
     assert plan["results"][1]["status"] == "supported_procedure"
 

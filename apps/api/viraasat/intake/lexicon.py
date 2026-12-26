@@ -20,9 +20,24 @@ INSTITUTIONS = {
     "epfo": {"name": "Employees' Provident Fund Organisation", "aliases": ["epfo"], "kind": "epf"},
     "indiapost": {"name": "India Post", "aliases": ["post office", "india post", "dak ghar", "डाकघर", "पोस्ट ऑफिस", "पोस्ट ऑफ़िस"], "kind": "post"},
     # Fictional institutions used in sample mode.
-    "kaveri": {"name": "Kaveri Gramin Bank (fictional)", "aliases": ["kaveri gramin bank", "kaveri bank", "kaveri", "कावेरी बैंक", "कावेरी"], "kind": "bank", "fictional": True},
-    "neelgiri": {"name": "Neelgiri National Bank (fictional)", "aliases": ["neelgiri national bank", "neelgiri bank", "neelgiri", "नीलगिरी बैंक", "नीलगिरी"], "kind": "bank", "fictional": True},
-    "saptarishi": {"name": "Saptarishi Bank (fictional)", "aliases": ["saptarishi bank", "saptarishi", "सप्तऋषि बैंक", "सप्तऋषि"], "kind": "bank", "fictional": True},
+    "kaveri": {
+        "name": "Kaveri Gramin Bank (fictional)",
+        "aliases": ["kaveri gramin bank", "kaveri bank", "kaveri", "कावेरी बैंक", "कावेरी"],
+        "kind": "bank",
+        "fictional": True,
+    },
+    "neelgiri": {
+        "name": "Neelgiri National Bank (fictional)",
+        "aliases": ["neelgiri national bank", "neelgiri bank", "neelgiri", "नीलगिरी बैंक", "नीलगिरी"],
+        "kind": "bank",
+        "fictional": True,
+    },
+    "saptarishi": {
+        "name": "Saptarishi Bank (fictional)",
+        "aliases": ["saptarishi bank", "saptarishi", "सप्तऋषि बैंक", "सप्तऋषि"],
+        "kind": "bank",
+        "fictional": True,
+    },
 }
 
 PRODUCTS = {
@@ -58,13 +73,52 @@ ADULT_RELATIONS = {"father", "mother", "spouse", "grandmother"}
 NOMINEE = ["nominee", "nominees", "nomination", "नॉमिनी", "नामिनी", "नोमिनी", "नामांकित", "नामांकन"]
 JOINT = ["joint", "jointly", "jointholder", "जॉइंट", "ज्वाइंट", "संयुक्त"]
 WITH = ["ke saath", "ke sath", "ke saat", "with", "के साथ", "संग"]
-SOLE = ["sole", "single name", "only in his name", "only in her name", "akele naam", "ek hi naam", "sirf unke naam", "अकेले नाम", "सिर्फ़ उनके नाम", "सिर्फ उनके नाम", "एक ही नाम"]
-UNKNOWN = [
-    "nahi pata", "nahin pata", "nahi pta", "pata nahi", "pata nahin", "pta nahi", "maloom nahi", "malum nahi", "idea nahi",
-    "not sure", "don't know", "dont know", "do not know", "no idea", "unsure", "not known",
-    "नहीं पता", "पता नहीं", "मालूम नहीं", "पक्का नहीं",
+SOLE = [
+    "sole",
+    "single name",
+    "only in his name",
+    "only in her name",
+    "akele naam",
+    "ek hi naam",
+    "sirf unke naam",
+    "अकेले नाम",
+    "सिर्फ़ उनके नाम",
+    "सिर्फ उनके नाम",
+    "एक ही नाम",
 ]
-NEGATIVE = ["koi nominee nahi", "nominee nahi hai", "nominee nahi tha", "no nominee", "without nominee", "not nominated", "कोई नॉमिनी नहीं", "नॉमिनी नहीं है", "नॉमिनी नहीं था"]
+UNKNOWN = [
+    "nahi pata",
+    "nahin pata",
+    "nahi pta",
+    "pata nahi",
+    "pata nahin",
+    "pta nahi",
+    "maloom nahi",
+    "malum nahi",
+    "idea nahi",
+    "not sure",
+    "don't know",
+    "dont know",
+    "do not know",
+    "no idea",
+    "unsure",
+    "not known",
+    "नहीं पता",
+    "पता नहीं",
+    "मालूम नहीं",
+    "पक्का नहीं",
+]
+NEGATIVE = [
+    "koi nominee nahi",
+    "nominee nahi hai",
+    "nominee nahi tha",
+    "no nominee",
+    "without nominee",
+    "not nominated",
+    "कोई नॉमिनी नहीं",
+    "नॉमिनी नहीं है",
+    "नॉमिनी नहीं था",
+]
 MANDATES = {
     "either_or_survivor": ["either or survivor", "either-or-survivor", "e or s", "e/s"],
     "former_or_survivor": ["former or survivor", "former-or-survivor", "f or s"],

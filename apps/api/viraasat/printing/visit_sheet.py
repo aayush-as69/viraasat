@@ -31,7 +31,13 @@ L = {
         "forms": "Forms",
         "no_forms": "No form is named in the reviewed material.",
         "receipt": "Receipt and notes from this visit",
-        "receipt_fields": ["Date of visit", "Name or desk of the officer", "Reference or acknowledgement number", "What they asked for", "Next date they mentioned (write who said it)"],
+        "receipt_fields": [
+            "Date of visit",
+            "Name or desk of the officer",
+            "Reference or acknowledgement number",
+            "What they asked for",
+            "Next date they mentioned (write who said it)",
+        ],
         "appendix": "Evidence appendix",
         "publisher": "Publisher",
         "locator": "Where in the source",
@@ -45,7 +51,13 @@ L = {
         "alt_sets": "One complete set from these options",
         "optional": "Optional",
         "may_be_needed": "May be needed",
-        "form_words": {"original": "original", "copy": "copy", "self_attested_copy": "self-attested copy", "original_and_copy": "original and a copy", "not_specified": "form not specified"},
+        "form_words": {
+            "original": "original",
+            "copy": "copy",
+            "self_attested_copy": "self-attested copy",
+            "original_and_copy": "original and a copy",
+            "not_specified": "form not specified",
+        },
         "status_words": {
             "supported_procedure": "Procedure found in reviewed material",
             "needs_information": "More information needed",
@@ -86,7 +98,13 @@ L = {
         "alt_sets": "इन विकल्पों में से एक पूरा सेट",
         "optional": "वैकल्पिक",
         "may_be_needed": "शायद ज़रूरत पड़े",
-        "form_words": {"original": "मूल", "copy": "प्रति", "self_attested_copy": "स्व-सत्यापित प्रति", "original_and_copy": "मूल और एक प्रति", "not_specified": "प्रकार नहीं बताया"},
+        "form_words": {
+            "original": "मूल",
+            "copy": "प्रति",
+            "self_attested_copy": "स्व-सत्यापित प्रति",
+            "original_and_copy": "मूल और एक प्रति",
+            "not_specified": "प्रकार नहीं बताया",
+        },
         "status_words": {
             "supported_procedure": "समीक्षित सामग्री में प्रक्रिया मिली",
             "needs_information": "और जानकारी चाहिए",
@@ -145,19 +163,36 @@ a { color: #111; }
 """
 
 
-def render_html(plan: dict, gathering: dict, institution_id: str, lang: str = "en", redacted: bool = True,
-                include_appendix: bool = True, receipt_space: bool = True, printed_on: str = "", asset_ids=None) -> str:
+def render_html(
+    plan: dict,
+    gathering: dict,
+    institution_id: str,
+    lang: str = "en",
+    redacted: bool = True,
+    include_appendix: bool = True,
+    receipt_space: bool = True,
+    printed_on: str = "",
+    asset_ids=None,
+) -> str:
     S = L[lang]
     results = [r for r in plan["results"] if r["institution_id"] == institution_id and (asset_ids is None or r["asset_id"] in asset_ids)]
     statuses = {i["key"]: i["status"] for i in gathering["items"]}
     sample = plan["policy"]["sample"]
-    inst_name = t(results[0]["title"], lang).rsplit(" ", 2)[0] if results else institution_id
-    parts = ["<!doctype html><html lang='", "hi" if lang == "hi" else "en", "'><head><meta charset='utf-8'><title>", e(S["title"]), "</title><style>",
-             CSS.replace("{fonts}", FONT_DIR.as_uri()).replace("{footer}", S["footer"].replace('"', "'")), "</style></head><body>"]
+    parts = [
+        "<!doctype html><html lang='",
+        "hi" if lang == "hi" else "en",
+        "'><head><meta charset='utf-8'><title>",
+        e(S["title"]),
+        "</title><style>",
+        CSS.replace("{fonts}", FONT_DIR.as_uri()).replace("{footer}", S["footer"].replace('"', "'")),
+        "</style></head><body>",
+    ]
     if sample:
         parts.append(f"<div class='watermark'>{e(t(plan['policy']['watermark'], lang))}</div>")
     parts.append(f"<div class='mark'>Viraasat · विरासत</div><h1>{e(S['title'])}</h1>")
-    parts.append(f"<div class='meta'>{e(S['printed'])}: {e(printed_on)} · {e(S['policy'])}: {e(plan['policy']['release_id'])} {e(plan['policy']['version'])} ({e(plan['policy']['status'])}) · {e(S['evaluated'])}: {e(plan['evaluated_on'])}</div>")
+    parts.append(
+        f"<div class='meta'>{e(S['printed'])}: {e(printed_on)} · {e(S['policy'])}: {e(plan['policy']['release_id'])} {e(plan['policy']['version'])} ({e(plan['policy']['status'])}) · {e(S['evaluated'])}: {e(plan['evaluated_on'])}</div>"
+    )
     if sample:
         parts.append(f"<div class='banner'>{e(t(plan['policy']['watermark'], lang))}</div>")
     if redacted:
@@ -165,7 +200,9 @@ def render_html(plan: dict, gathering: dict, institution_id: str, lang: str = "e
     for r in results:
         parts.append("<section class='claim'>")
         parts.append(f"<h2>{e(t(r['title'], lang))}</h2>")
-        parts.append(f"<div class='box'><b>{e(S['status'])}:</b> {e(S['status_words'][r['status']])}<br><b>{e(S['next'])}:</b> {e(t(r['next_action'], lang))}<br><b>{e(S['why'])}:</b> {e(t(r['reason'], lang))}</div>")
+        parts.append(
+            f"<div class='box'><b>{e(S['status'])}:</b> {e(S['status_words'][r['status']])}<br><b>{e(S['next'])}:</b> {e(t(r['next_action'], lang))}<br><b>{e(S['why'])}:</b> {e(t(r['reason'], lang))}</div>"
+        )
         if r["checklist"]:
             parts.append(f"<h3>{e(S['carry'])}</h3><div class='small'>{e(S['carry_note'])}</div>")
             for g in r["checklist"]:
@@ -183,7 +220,9 @@ def render_html(plan: dict, gathering: dict, institution_id: str, lang: str = "e
                     for it in s:
                         done = statuses.get(it["key"]) in ("have_paper", "attached", "checked")
                         prefix = f"[{si + 1}] " if g["type"] == "alternative_sets" else ""
-                        parts.append(f"<li class='{'done' if done else ''}'>{e(prefix)}{e(t(it['name'], lang))} <span class='small'>({e(S['form_words'].get(it['form'], it['form']))})</span></li>")
+                        parts.append(
+                            f"<li class='{'done' if done else ''}'>{e(prefix)}{e(t(it['name'], lang))} <span class='small'>({e(S['form_words'].get(it['form'], it['form']))})</span></li>"
+                        )
                 parts.append("</ul>")
         unknown = r.get("questions_for_family") or []
         if unknown:
@@ -218,7 +257,9 @@ def render_html(plan: dict, gathering: dict, institution_id: str, lang: str = "e
             parts.append("</div>")
         parts.append("</section>")
     if include_appendix:
-        parts.append(f"<section class='appendix'><h2>{e(S['appendix'])}</h2><table><tr><th>{e(S['publisher'])}</th><th>{e(S['locator'])}</th><th>{e(S['checked'])}</th><th>{e(S['review'])}</th><th>{e(S['link'])}</th></tr>")
+        parts.append(
+            f"<section class='appendix'><h2>{e(S['appendix'])}</h2><table><tr><th>{e(S['publisher'])}</th><th>{e(S['locator'])}</th><th>{e(S['checked'])}</th><th>{e(S['review'])}</th><th>{e(S['link'])}</th></tr>"
+        )
         seen = set()
         for r in results:
             for s in r["sources"]:
@@ -226,8 +267,10 @@ def render_html(plan: dict, gathering: dict, institution_id: str, lang: str = "e
                     continue
                 seen.add(s["id"])
                 expl = t(s.get("explanation"), lang)
-                parts.append(f"<tr><td><b>{e(s['publisher'])}</b><br>{e(s['title'])}<br><span class='small'>{e(expl)}</span></td><td>{e(s.get('locator'))}</td>"
-                             f"<td>{e(s.get('last_checked') or S['not_checked'])}</td><td>{e(s['review_state'])}</td><td>{e(s.get('url') or '—')}</td></tr>")
+                parts.append(
+                    f"<tr><td><b>{e(s['publisher'])}</b><br>{e(s['title'])}<br><span class='small'>{e(expl)}</span></td><td>{e(s.get('locator'))}</td>"
+                    f"<td>{e(s.get('last_checked') or S['not_checked'])}</td><td>{e(s['review_state'])}</td><td>{e(s.get('url') or '—')}</td></tr>"
+                )
         parts.append("</table></section>")
     parts.append("</body></html>")
     return "".join(parts)

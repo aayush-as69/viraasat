@@ -157,9 +157,7 @@ def parse_rupees(text: str) -> int | None:
     return int(paise)
 
 
-_RANGE_RE = re.compile(
-    rf"({_NUMBER}\s*(?:{_UNIT})?)\s*(?:-|–|to|se|से)\s*({_NUMBER}\s*(?:{_UNIT})?)", re.IGNORECASE
-)
+_RANGE_RE = re.compile(rf"({_NUMBER}\s*(?:{_UNIT})?)\s*(?:-|–|to|se|से)\s*({_NUMBER}\s*(?:{_UNIT})?)", re.IGNORECASE)
 _ABOVE_RE = re.compile(r"\b(?:above|over|more than|zyada|se zyada|से ज़्यादा|से अधिक|से ऊपर)\b", re.IGNORECASE)
 _BELOW_RE = re.compile(r"\b(?:below|under|less than|kam|se kam|से कम|तक)\b", re.IGNORECASE)
 

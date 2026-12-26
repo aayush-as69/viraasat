@@ -52,8 +52,16 @@ def prioritize(plan: dict, gathering: dict, deadlines: list[dict] | None = None,
         if item["status"] in ("have_paper", "attached", "checked"):
             continue
         if item["claim_count"] >= 2 and item["required_somewhere"]:
-            actions.append({"kind": "document", "rank": 2, "key": item["key"], "label": item["name"],
-                            "assets": sorted({u["asset_id"] for u in item["uses"]}), "why": _fill(WHY["unblocks"], n=item["claim_count"])})
+            actions.append(
+                {
+                    "kind": "document",
+                    "rank": 2,
+                    "key": item["key"],
+                    "label": item["name"],
+                    "assets": sorted({u["asset_id"] for u in item["uses"]}),
+                    "why": _fill(WHY["unblocks"], n=item["claim_count"]),
+                }
+            )
     for r in plan["results"]:
         if r["status"] in ("needs_information", "coverage_unavailable", "conflicting_evidence") and r.get("questions_for_family"):
             actions.append({"kind": "question", "rank": 3, "asset_id": r["asset_id"], "label": r["questions_for_family"][0]["text"], "why": WHY["question"]})
@@ -61,8 +69,16 @@ def prioritize(plan: dict, gathering: dict, deadlines: list[dict] | None = None,
         if item["status"] in ("have_paper", "attached", "checked"):
             continue
         if item["claim_count"] == 1 and item["required_somewhere"]:
-            actions.append({"kind": "document", "rank": 4, "key": item["key"], "label": item["name"],
-                            "assets": sorted({u["asset_id"] for u in item["uses"]}), "why": WHY["simple"]})
+            actions.append(
+                {
+                    "kind": "document",
+                    "rank": 4,
+                    "key": item["key"],
+                    "label": item["name"],
+                    "assets": sorted({u["asset_id"] for u in item["uses"]}),
+                    "why": WHY["simple"],
+                }
+            )
     for lead in plan.get("leads", []):
         actions.append({"kind": "lead", "rank": 5, "asset_id": lead["asset_id"], "label": lead["next_action"], "why": WHY["simple"]})
     actions.sort(key=lambda a: (a["rank"], a.get("date") or "", str(a.get("asset_id") or a.get("key"))))

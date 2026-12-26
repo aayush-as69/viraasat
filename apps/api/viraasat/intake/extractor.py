@@ -268,7 +268,7 @@ def extract(text: str) -> dict:
         if st.deceased_id is None and rels:
             r0 = rels[0]
             rel = _relation_of(r0[2])
-            after = text[r0[1]:r0[1] + 8].lower()
+            after = text[r0[1] : r0[1] + 8].lower()
             if re.match(r"\s*(ka|ki|ke|had|'s|का|की|के)\b", after) or re.match(r"\s*(का|की|के)", after):
                 pid = st.person(rel, span(text, r0[0], r0[1]))
                 st.people[pid]["is_deceased"] = True
@@ -280,19 +280,21 @@ def extract(text: str) -> dict:
         if employment and not insts and not prods:
             ev = [span(text, h[0], h[1]) for h in employment + employer]
             lead = _create_lead(st, "epf_pension", "employment_lead", clause.strip(), [clause_span])
-            st.proposals.append({
-                "id": st.next_id("pr"),
-                "asset_id": lead["id"],
-                "fact": "lead_status",
-                "proposed": {"state": "present", "value": "unresolved"},
-                "evidence": ev,
-                "kind": "lead",
-                "interpretation": {
-                    "en": "A question to ask about an employment benefit (PF). This does not show that a balance exists.",
-                    "hi": "नौकरी से जुड़े लाभ (PF) के बारे में पूछने का सवाल। इससे यह नहीं पता चलता कि कोई राशि है।",
-                    "hi-Latn": "Naukri se jude benefit (PF) ke baare mein poochhne ka sawaal. Isse yeh nahi pata chalta ki koi balance hai.",
-                },
-            })
+            st.proposals.append(
+                {
+                    "id": st.next_id("pr"),
+                    "asset_id": lead["id"],
+                    "fact": "lead_status",
+                    "proposed": {"state": "present", "value": "unresolved"},
+                    "evidence": ev,
+                    "kind": "lead",
+                    "interpretation": {
+                        "en": "A question to ask about an employment benefit (PF). This does not show that a balance exists.",
+                        "hi": "नौकरी से जुड़े लाभ (PF) के बारे में पूछने का सवाल। इससे यह नहीं पता चलता कि कोई राशि है।",
+                        "hi-Latn": "Naukri se jude benefit (PF) ke baare mein poochhne ka sawaal. Isse yeh nahi pata chalta ki koi balance hai.",
+                    },
+                }
+            )
             st.last_topic = None
             continue
 
@@ -346,12 +348,28 @@ def extract(text: str) -> dict:
             # Nomination
             if negative_nominee:
                 h = negative_nominee[0]
-                st.propose(a, "nomination", {"state": "absent"}, [span(text, h[0], h[1])], "explicit",
-                           {"en": f"No nominee on {title['en']}.", "hi": f"{title['hi']} पर कोई नॉमिनी नहीं।", "hi-Latn": f"{title['hi-Latn']} par koi nominee nahi."})
+                st.propose(
+                    a,
+                    "nomination",
+                    {"state": "absent"},
+                    [span(text, h[0], h[1])],
+                    "explicit",
+                    {"en": f"No nominee on {title['en']}.", "hi": f"{title['hi']} पर कोई नॉमिनी नहीं।", "hi-Latn": f"{title['hi-Latn']} par koi nominee nahi."},
+                )
                 st.last_topic = "nomination"
             elif nominee and unknown:
-                st.propose(a, "nomination", {"state": "unknown"}, [span(text, nominee[0][0], nominee[0][1]), span(text, unknown[0][0], unknown[0][1])], "unknown",
-                           {"en": f"Nomination on {title['en']}: not known yet.", "hi": f"{title['hi']} पर नॉमिनी: अभी पता नहीं।", "hi-Latn": f"{title['hi-Latn']} par nominee: abhi pata nahi."})
+                st.propose(
+                    a,
+                    "nomination",
+                    {"state": "unknown"},
+                    [span(text, nominee[0][0], nominee[0][1]), span(text, unknown[0][0], unknown[0][1])],
+                    "unknown",
+                    {
+                        "en": f"Nomination on {title['en']}: not known yet.",
+                        "hi": f"{title['hi']} पर नॉमिनी: अभी पता नहीं।",
+                        "hi-Latn": f"{title['hi-Latn']} par nominee: abhi pata nahi.",
+                    },
+                )
                 st.last_topic = "nomination"
             elif nominee:
                 nominee_rels = [r for r in rels if st.deceased_id is None or st.pid(_relation_of(r[2])) != st.deceased_id]
@@ -363,61 +381,151 @@ def extract(text: str) -> dict:
                         ev.append(span(text, r[0], r[1]))
                     ev.append(span(text, nominee[0][0], nominee[0][1]))
                     who = {k: " / ".join(RELATION_TEXT[_relation_of(r[2])][k] for r in nominee_rels) for k in ("en", "hi", "hi-Latn")}
-                    st.propose(a, "nomination", {"state": "present", "value": {"nominees": [{"person_id": i} for i in dict.fromkeys(ids)]}}, ev, "explicit",
-                               {"en": f"{who['en'].capitalize()} is the nominee on {title['en']} only.",
-                                "hi": f"{who['hi']} केवल {title['hi']} पर नॉमिनी हैं।",
-                                "hi-Latn": f"{who['hi-Latn'].capitalize()} sirf {title['hi-Latn']} par nominee hain."})
+                    st.propose(
+                        a,
+                        "nomination",
+                        {"state": "present", "value": {"nominees": [{"person_id": i} for i in dict.fromkeys(ids)]}},
+                        ev,
+                        "explicit",
+                        {
+                            "en": f"{who['en'].capitalize()} is the nominee on {title['en']} only.",
+                            "hi": f"{who['hi']} केवल {title['hi']} पर नॉमिनी हैं।",
+                            "hi-Latn": f"{who['hi-Latn'].capitalize()} sirf {title['hi-Latn']} par nominee hain.",
+                        },
+                    )
                 else:
-                    st.propose(a, "nomination", {"state": "present", "value": {"nominees": []}}, [span(text, nominee[0][0], nominee[0][1])], "incomplete",
-                               {"en": "A nominee is mentioned but not who it is.", "hi": "नॉमिनी का ज़िक्र है पर यह नहीं कि कौन।", "hi-Latn": "Nominee ka zikr hai par yeh nahi ki kaun."})
+                    st.propose(
+                        a,
+                        "nomination",
+                        {"state": "present", "value": {"nominees": []}},
+                        [span(text, nominee[0][0], nominee[0][1])],
+                        "incomplete",
+                        {
+                            "en": "A nominee is mentioned but not who it is.",
+                            "hi": "नॉमिनी का ज़िक्र है पर यह नहीं कि कौन।",
+                            "hi-Latn": "Nominee ka zikr hai par yeh nahi ki kaun.",
+                        },
+                    )
                 st.last_topic = "nomination"
             elif unknown and not joint:
                 if st.last_topic == "nomination":
                     ref = [span(text, h[0], h[1]) for h in prods + insts]
-                    st.propose(a, st.last_topic, {"state": "unknown"}, ref + [span(text, unknown[0][0], unknown[0][1])], "unknown_from_context",
-                               {"en": f"Nomination on {title['en']}: not known (read from the sentence before).",
-                                "hi": f"{title['hi']} पर नॉमिनी: पता नहीं (पिछले वाक्य के संदर्भ से)।",
-                                "hi-Latn": f"{title['hi-Latn']} par nominee: pata nahi (pichhle sentence se samjha)."})
+                    st.propose(
+                        a,
+                        st.last_topic,
+                        {"state": "unknown"},
+                        ref + [span(text, unknown[0][0], unknown[0][1])],
+                        "unknown_from_context",
+                        {
+                            "en": f"Nomination on {title['en']}: not known (read from the sentence before).",
+                            "hi": f"{title['hi']} पर नॉमिनी: पता नहीं (पिछले वाक्य के संदर्भ से)।",
+                            "hi-Latn": f"{title['hi-Latn']} par nominee: pata nahi (pichhle sentence se samjha).",
+                        },
+                    )
             # Holding
             if joint:
                 ev = [span(text, joint[0][0], joint[0][1])]
                 holders = [r for r in rels if st.deceased_id is None or st.pid(_relation_of(r[2])) != st.deceased_id]
-                st.propose(a, "holding", {"state": "present", "value": "joint"}, ev, "explicit",
-                           {"en": f"{title['en']} is joint.", "hi": f"{title['hi']} जॉइंट है।", "hi-Latn": f"{title['hi-Latn']} joint hai."})
+                st.propose(
+                    a,
+                    "holding",
+                    {"state": "present", "value": "joint"},
+                    ev,
+                    "explicit",
+                    {"en": f"{title['en']} is joint.", "hi": f"{title['hi']} जॉइंट है।", "hi-Latn": f"{title['hi-Latn']} joint hai."},
+                )
                 if holders and (with_ or True):
                     ids = [st.person(_relation_of(r[2]), span(text, r[0], r[1])) for r in holders]
                     hev = [span(text, r[0], r[1]) for r in holders] + ([span(text, with_[0][0], with_[0][1])] if with_ else [])
                     who = {k: " / ".join(RELATION_TEXT[_relation_of(r[2])][k] for r in holders) for k in ("en", "hi", "hi-Latn")}
-                    st.propose(a, "joint_holders", {"state": "present", "value": list(dict.fromkeys(ids))}, hev, "explicit",
-                               {"en": f"The other holder on {title['en']} is {who['en']}.", "hi": f"{title['hi']} में दूसरे धारक {who['hi']} हैं।",
-                                "hi-Latn": f"{title['hi-Latn']} mein doosre holder {who['hi-Latn']} hain."})
+                    st.propose(
+                        a,
+                        "joint_holders",
+                        {"state": "present", "value": list(dict.fromkeys(ids))},
+                        hev,
+                        "explicit",
+                        {
+                            "en": f"The other holder on {title['en']} is {who['en']}.",
+                            "hi": f"{title['hi']} में दूसरे धारक {who['hi']} हैं।",
+                            "hi-Latn": f"{title['hi-Latn']} mein doosre holder {who['hi-Latn']} hain.",
+                        },
+                    )
                 st.last_topic = "holding"
             elif sole:
-                st.propose(a, "holding", {"state": "present", "value": "sole"}, [span(text, sole[0][0], sole[0][1])], "explicit",
-                           {"en": f"{title['en']} was in one name.", "hi": f"{title['hi']} एक ही नाम में था।", "hi-Latn": f"{title['hi-Latn']} ek hi naam mein tha."})
+                st.propose(
+                    a,
+                    "holding",
+                    {"state": "present", "value": "sole"},
+                    [span(text, sole[0][0], sole[0][1])],
+                    "explicit",
+                    {"en": f"{title['en']} was in one name.", "hi": f"{title['hi']} एक ही नाम में था।", "hi-Latn": f"{title['hi-Latn']} ek hi naam mein tha."},
+                )
             for mid, aliases in L.MANDATES.items():
                 hits = find_all(text, aliases, cs, ce)
                 if hits:
-                    st.propose(a, "operating_mandate", {"state": "present", "value": mid}, [span(text, hits[0][0], hits[0][1])], "explicit",
-                               {"en": f"Operating instruction: {mid.replace('_', ' ')}.", "hi": f"संचालन निर्देश: {mid.replace('_', ' ')}।", "hi-Latn": f"Operating instruction: {mid.replace('_', ' ')}."})
+                    st.propose(
+                        a,
+                        "operating_mandate",
+                        {"state": "present", "value": mid},
+                        [span(text, hits[0][0], hits[0][1])],
+                        "explicit",
+                        {
+                            "en": f"Operating instruction: {mid.replace('_', ' ')}.",
+                            "hi": f"संचालन निर्देश: {mid.replace('_', ' ')}।",
+                            "hi-Latn": f"Operating instruction: {mid.replace('_', ' ')}.",
+                        },
+                    )
             if will_neg:
-                st.propose(a, "will", {"state": "absent"}, [span(text, will_neg[0][0], will_neg[0][1])], "explicit",
-                           {"en": "No will.", "hi": "कोई वसीयत नहीं।", "hi-Latn": "Koi will nahi."})
+                st.propose(
+                    a,
+                    "will",
+                    {"state": "absent"},
+                    [span(text, will_neg[0][0], will_neg[0][1])],
+                    "explicit",
+                    {"en": "No will.", "hi": "कोई वसीयत नहीं।", "hi-Latn": "Koi will nahi."},
+                )
             elif will:
-                st.propose(a, "will", {"state": "unknown"} if unknown else {"state": "present", "value": True}, [span(text, will[0][0], will[0][1])], "explicit",
-                           {"en": "A will is mentioned.", "hi": "वसीयत का ज़िक्र है।", "hi-Latn": "Will ka zikr hai."})
+                st.propose(
+                    a,
+                    "will",
+                    {"state": "unknown"} if unknown else {"state": "present", "value": True},
+                    [span(text, will[0][0], will[0][1])],
+                    "explicit",
+                    {"en": "A will is mentioned.", "hi": "वसीयत का ज़िक्र है।", "hi-Latn": "Will ka zikr hai."},
+                )
             if dispute:
-                st.propose(a, "dispute", {"state": "present", "value": True}, [span(text, dispute[0][0], dispute[0][1])], "explicit",
-                           {"en": "A disagreement is mentioned.", "hi": "असहमति का ज़िक्र है।", "hi-Latn": "Disagreement ka zikr hai."})
+                st.propose(
+                    a,
+                    "dispute",
+                    {"state": "present", "value": True},
+                    [span(text, dispute[0][0], dispute[0][1])],
+                    "explicit",
+                    {"en": "A disagreement is mentioned.", "hi": "असहमति का ज़िक्र है।", "hi-Latn": "Disagreement ka zikr hai."},
+                )
             if court:
-                st.propose(a, "court_restriction", {"state": "present", "value": True}, [span(text, court[0][0], court[0][1])], "explicit",
-                           {"en": "A court or authority hold is mentioned.", "hi": "अदालत या प्राधिकरण की रोक का ज़िक्र है।", "hi-Latn": "Court ya authority ki rok ka zikr hai."})
+                st.propose(
+                    a,
+                    "court_restriction",
+                    {"state": "present", "value": True},
+                    [span(text, court[0][0], court[0][1])],
+                    "explicit",
+                    {
+                        "en": "A court or authority hold is mentioned.",
+                        "hi": "अदालत या प्राधिकरण की रोक का ज़िक्र है।",
+                        "hi-Latn": "Court ya authority ki rok ka zikr hai.",
+                    },
+                )
             amt = _amount_in(text, cs, ce)
             if amt:
                 value, sp = amt
-                st.propose(a, "amount", {"state": "present", "value": value, **({"estimate": True} if estimate else {})}, [sp],
-                           "estimate" if estimate or value["kind"] == "range" else "explicit",
-                           {"en": "An amount you mentioned.", "hi": "आपकी बताई राशि।", "hi-Latn": "Aapki batayi rakam."})
+                st.propose(
+                    a,
+                    "amount",
+                    {"state": "present", "value": value, **({"estimate": True} if estimate else {})},
+                    [sp],
+                    "estimate" if estimate or value["kind"] == "range" else "explicit",
+                    {"en": "An amount you mentioned.", "hi": "आपकी बताई राशि।", "hi-Latn": "Aapki batayi rakam."},
+                )
             st.last_asset = a
 
     people = list(st.people.values())
@@ -434,7 +542,9 @@ def extract(text: str) -> dict:
     }
 
 
-_AMOUNT_HINT = re.compile(r"(₹|rs\.?\s*|inr\s*|रु\.?\s*)?[0-9०-९][0-9०-९,]*(\.[0-9०-९]+)?\s*(lakhs?|lacs?|लाख|crores?|करोड़|करोड|thousand|hazaa?r|हज़ार|हजार|k)?", re.IGNORECASE)
+_AMOUNT_HINT = re.compile(
+    r"(₹|rs\.?\s*|inr\s*|रु\.?\s*)?[0-9०-९][0-9०-९,]*(\.[0-9०-९]+)?\s*(lakhs?|lacs?|लाख|crores?|करोड़|करोड|thousand|hazaa?r|हज़ार|हजार|k)?", re.IGNORECASE
+)
 
 
 def _amount_in(text, cs, ce):
@@ -447,7 +557,7 @@ def _amount_in(text, cs, ce):
         s = m.start() + (len(m.group(0)) - len(m.group(0).lstrip()))
         e = s + len(token)
         # include a range like "3-4 lakh"
-        window = text[max(cs, s - 12):e]
+        window = text[max(cs, s - 12) : e]
         value = money.parse_amount(window)
         if value["kind"] == "unknown":
             continue

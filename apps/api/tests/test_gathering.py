@@ -1,13 +1,18 @@
 from conftest import AS_OF
 from factories import A, P, amount, asset, case, nominees
+
 from viraasat.engine import build_gathering, evaluate, prioritize
 
 
 def plan_two_claims(sample):
-    return evaluate(case(
-        asset("a1", "kaveri", holding=P("sole"), nomination=nominees("p_mother")),
-        asset("a2", "neelgiri", "deposit", "fixed_deposit", holding=P("sole"), nomination=nominees("p_mother")),
-    ), sample, AS_OF)
+    return evaluate(
+        case(
+            asset("a1", "kaveri", holding=P("sole"), nomination=nominees("p_mother")),
+            asset("a2", "neelgiri", "deposit", "fixed_deposit", holding=P("sole"), nomination=nominees("p_mother")),
+        ),
+        sample,
+        AS_OF,
+    )
 
 
 def test_one_document_counts_for_several_claims(sample):
@@ -62,10 +67,14 @@ def test_print_for_one_institution_only(sample):
 def test_today_ordering_explains_itself(sample):
     plan = plan_two_claims(sample)
     g = build_gathering(plan)
-    actions = prioritize(plan, g, deadlines=[
-        {"asset_id": "a2", "date": "2027-01-10", "label": {"en": "Reply to bank letter"}, "verified": True},
-        {"asset_id": "a1", "date": "2027-01-02", "label": {"en": "Family reminder"}, "verified": False},
-    ])
+    actions = prioritize(
+        plan,
+        g,
+        deadlines=[
+            {"asset_id": "a2", "date": "2027-01-10", "label": {"en": "Reply to bank letter"}, "verified": True},
+            {"asset_id": "a1", "date": "2027-01-02", "label": {"en": "Family reminder"}, "verified": False},
+        ],
+    )
     assert actions[0]["kind"] == "deadline" and actions[0]["asset_id"] == "a2"
     assert all(a.get("label", {}).get("en") != "Family reminder" for a in actions), "family reminders are never deadlines"
     assert actions[1]["kind"] == "document" and "2 claims" in actions[1]["why"]["en"]

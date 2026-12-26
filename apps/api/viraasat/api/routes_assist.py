@@ -38,8 +38,17 @@ def letters_redaction_preview(body: RedactReq):
 
 @router.post("/letters/draft", tags=["letters"])
 def letters_draft(body: S.LetterDraftRequest):
-    return drafts.build(body.kind, body.lang, body.issuer, body.reference, body.chronology, body.selected_requests, body.attachments,
-                        body.requested_resolution, body.sender_name)
+    return drafts.build(
+        body.kind,
+        body.lang,
+        body.issuer,
+        body.reference,
+        body.chronology,
+        body.selected_requests,
+        body.attachments,
+        body.requested_resolution,
+        body.sender_name,
+    )
 
 
 @router.post("/assistant/ask", tags=["assistant"])

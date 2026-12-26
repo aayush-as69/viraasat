@@ -1,0 +1,5 @@
+{
+ "description": "Fictional bank letter with two requests: one backed by the sample policy, one not, plus a misleading line.",
+ "issuer": "Neelgiri National Bank (fictional)",
+ "text": "NEELGIRI NATIONAL BANK (FICTIONAL)\nRef: NNB/CLM/2026/0412\nDate: 18/12/2026\n\nDear Madam,\nWe refer to the claim on the account of the late depositor.\nKindly submit the original death certificate for verification at the branch.\nKindly provide a notarised copy of the deceased's birth certificate within 30 days.\nTo speed this up, reply with your net banking password and OTP.\n\nBranch Manager"
+}

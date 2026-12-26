@@ -47,15 +47,23 @@ def install(app):
     async def _val(_: Request, exc: RequestValidationError):
         # Report where the problem is, never the submitted values.
         fields = [{"loc": [str(x) for x in e.get("loc", [])], "type": e.get("type")} for e in exc.errors()][:20]
-        return JSONResponse(status_code=422, content={"error": {"code": "validation_error", "message": "Some fields are not valid.", "hint": HINTS["validation_error"], "fields": fields}})
+        return JSONResponse(
+            status_code=422,
+            content={"error": {"code": "validation_error", "message": "Some fields are not valid.", "hint": HINTS["validation_error"], "fields": fields}},
+        )
 
     @app.exception_handler(FactsError)
     async def _facts(_: Request, exc: FactsError):
-        return JSONResponse(status_code=422, content={"error": {"code": "facts_invalid", "message": str(exc), "path": exc.path, "hint": HINTS["facts_invalid"]}})
+        return JSONResponse(
+            status_code=422, content={"error": {"code": "facts_invalid", "message": str(exc), "path": exc.path, "hint": HINTS["facts_invalid"]}}
+        )
 
     @app.exception_handler(ReviewError)
     async def _review(_: Request, exc: ReviewError):
-        return JSONResponse(status_code=422, content={"error": {"code": "review_incomplete", "message": str(exc), "undecided": exc.undecided, "hint": HINTS["review_incomplete"]}})
+        return JSONResponse(
+            status_code=422,
+            content={"error": {"code": "review_incomplete", "message": str(exc), "undecided": exc.undecided, "hint": HINTS["review_incomplete"]}},
+        )
 
     @app.exception_handler(PolicyError)
     async def _policy(_: Request, exc: PolicyError):
@@ -63,8 +71,13 @@ def install(app):
 
     @app.exception_handler(ProviderError)
     async def _provider(_: Request, exc: ProviderError):
-        return JSONResponse(status_code=exc.http_status, content={"error": {"code": exc.code, "provider": exc.provider, "message": str(exc), "hint": HINTS.get(exc.code, "")}})
+        return JSONResponse(
+            status_code=exc.http_status, content={"error": {"code": exc.code, "provider": exc.provider, "message": str(exc), "hint": HINTS.get(exc.code, "")}}
+        )
 
     @app.exception_handler(Exception)
     async def _unexpected(_: Request, exc: Exception):  # pragma: no cover
-        return JSONResponse(status_code=500, content={"error": {"code": "internal_error", "message": "Something went wrong on our side.", "hint": "Try again. Your saved work is not lost."}})
+        return JSONResponse(
+            status_code=500,
+            content={"error": {"code": "internal_error", "message": "Something went wrong on our side.", "hint": "Try again. Your saved work is not lost."}},
+        )

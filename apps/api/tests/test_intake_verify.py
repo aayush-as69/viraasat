@@ -14,7 +14,7 @@ def test_local_extraction_verifies_cleanly():
     assert out["rejected"] == []
     for p in out["proposals"]:
         for sp in p["evidence"]:
-            assert TEXT[sp["start"]:sp["end"]] == sp["text"]
+            assert TEXT[sp["start"] : sp["end"]] == sp["text"]
 
 
 def model_like(doc):
@@ -40,25 +40,47 @@ def test_wrong_account_assignment_rejected():
 
 def test_invented_amount_rejected():
     doc = model_like(extract(TEXT))
-    doc["proposals"].append({"id": "x1", "asset_id": "a1", "fact": "amount", "kind": "explicit",
-                             "proposed": {"state": "present", "value": {"kind": "exact", "paise": 500000_00}},
-                             "evidence": [{"start": 0, "end": 4, "text": "Papa"}]})
+    doc["proposals"].append(
+        {
+            "id": "x1",
+            "asset_id": "a1",
+            "fact": "amount",
+            "kind": "explicit",
+            "proposed": {"state": "present", "value": {"kind": "exact", "paise": 500000_00}},
+            "evidence": [{"start": 0, "end": 4, "text": "Papa"}],
+        }
+    )
     out = verify(TEXT, doc)
     assert any(r.get("proposal_id") == "x1" for r in out["rejected"])
 
 
 def test_invented_institution_rejected():
     doc = model_like(extract(TEXT))
-    doc["assets"].append({"id": "a9", "category": "bank_savings", "product": "savings", "institution": {"id": "axis", "name": "Axis Bank"},
-                          "evidence": [{"start": 0, "end": 4, "text": "Papa"}]})
+    doc["assets"].append(
+        {
+            "id": "a9",
+            "category": "bank_savings",
+            "product": "savings",
+            "institution": {"id": "axis", "name": "Axis Bank"},
+            "evidence": [{"start": 0, "end": 4, "text": "Papa"}],
+        }
+    )
     out = verify(TEXT, doc)
     assert any(r.get("asset_id") == "a9" for r in out["rejected"])
 
 
 def test_disallowed_fact_type_rejected():
     doc = model_like(extract(TEXT))
-    doc["proposals"].append({"id": "x2", "asset_id": "a1", "fact": "inheritance_share", "kind": "explicit",
-                             "proposed": {"state": "present", "value": 50}, "evidence": [{"start": 0, "end": 4, "text": "Papa"}]})
+    doc["proposals"].append(
+        {
+            "id": "x2",
+            "asset_id": "a1",
+            "fact": "inheritance_share",
+            "kind": "explicit",
+            "proposed": {"state": "present", "value": 50},
+            "evidence": [{"start": 0, "end": 4, "text": "Papa"}],
+        }
+    )
     assert any(r.get("proposal_id") == "x2" for r in verify(TEXT, doc)["rejected"])
 
 

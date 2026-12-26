@@ -3,8 +3,8 @@
 import copy
 
 import pytest
-
 from conftest import AS_OF, confirm_all
+
 from viraasat.engine import diff_plans, evaluate
 from viraasat.engine.facts import fingerprint
 
@@ -13,9 +13,18 @@ def _shape(facts):
     """Language-independent view of confirmed facts."""
     out = []
     for a in facts["assets"]:
-        out.append((a["category"], a["product"], a["institution"]["id"], a["lead_status"],
-                    a["nomination"]["state"], tuple(n["person_id"] for n in (a["nomination"].get("value") or {}).get("nominees", [])),
-                    a["holding"].get("value"), tuple(a["joint_holders"].get("value") or [])))
+        out.append(
+            (
+                a["category"],
+                a["product"],
+                a["institution"]["id"],
+                a["lead_status"],
+                a["nomination"]["state"],
+                tuple(n["person_id"] for n in (a["nomination"].get("value") or {}).get("nominees", [])),
+                a["holding"].get("value"),
+                tuple(a["joint_holders"].get("value") or []),
+            )
+        )
     return out
 
 
@@ -70,10 +79,13 @@ def test_named_banks_without_reviewed_policy_show_missing_approval(opening, draf
 
 
 def test_sample_case_roles_never_leak(opening, sample):
-    facts, _ = confirm_all(opening["sample_banks"]["hi-Latn"], asset_edits=[
-        {"asset_id": "a1", "set": {"holding": {"state": "present", "value": "sole"}}},
-        {"asset_id": "a2", "set": {"holding": {"state": "present", "value": "sole"}}},
-    ])
+    facts, _ = confirm_all(
+        opening["sample_banks"]["hi-Latn"],
+        asset_edits=[
+            {"asset_id": "a1", "set": {"holding": {"state": "present", "value": "sole"}}},
+            {"asset_id": "a2", "set": {"holding": {"state": "present", "value": "sole"}}},
+        ],
+    )
     plan = evaluate(facts, sample, AS_OF, source="description")
     kaveri, neelgiri, saptarishi = plan["results"]
     assert kaveri["status"] == "supported_procedure" and kaveri["claimant"]["person_id"] == "p_mother"
@@ -93,8 +105,7 @@ def test_same_inputs_reproduce_the_same_plan(opening, sample):
 
 
 def test_changing_one_answer_shows_the_difference(opening, sample):
-    facts, _ = confirm_all(opening["sample_banks"]["hi-Latn"], asset_edits=[
-        {"asset_id": "a2", "set": {"holding": {"state": "present", "value": "sole"}}}])
+    facts, _ = confirm_all(opening["sample_banks"]["hi-Latn"], asset_edits=[{"asset_id": "a2", "set": {"holding": {"state": "present", "value": "sole"}}}])
     before = evaluate(facts, sample, AS_OF)
     changed = copy.deepcopy(facts)
     changed["revision"] = 2

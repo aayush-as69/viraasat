@@ -73,8 +73,14 @@ def guest_session(request: Request, response: Response, settings: Settings = Dep
     return {
         "guest": p.user is None,
         "csrf_token": p.session.csrf_token if p.session else _guest_csrf(settings, gid),
-        "user": {"id": p.user.id, "display_name": p.user.display_name, "is_policy_editor": p.user.is_policy_editor,
-                 "is_policy_reviewer": p.user.is_policy_reviewer} if p.user else None,
+        "user": {
+            "id": p.user.id,
+            "display_name": p.user.display_name,
+            "is_policy_editor": p.user.is_policy_editor,
+            "is_policy_reviewer": p.user.is_policy_reviewer,
+        }
+        if p.user
+        else None,
         "retention": {
             "guest": "Your answers stay in this browser tab's memory. Viraasat's server evaluates them and keeps nothing. Closing the tab or clearing the session removes them.",
         },
@@ -90,7 +96,14 @@ def capabilities(settings: Settings = Depends(get_settings), p: Principal = Depe
             {"code": "en", "name": "English", "ui": True, "speech_input": pv["gnani"].status().configured, "translation_review": "pending"},
             {"code": "hi", "name": "हिन्दी", "ui": True, "speech_input": pv["gnani"].status().configured, "translation_review": "pending"},
             {"code": "hi-Latn", "name": "Hinglish", "ui": True, "speech_input": pv["gnani"].status().configured, "translation_review": "pending"},
-            {"code": "mr", "name": "मराठी (pilot)", "ui": "partial", "speech_input": pv["gnani"].status().configured, "fallback": "hi", "translation_review": "pending"},
+            {
+                "code": "mr",
+                "name": "मराठी (pilot)",
+                "ui": "partial",
+                "speech_input": pv["gnani"].status().configured,
+                "fallback": "hi",
+                "translation_review": "pending",
+            },
         ],
         "providers": {k: v.status().as_dict() for k, v in pv.items()},
         "consents": sorted(consents_for(p, db)),
@@ -102,8 +115,14 @@ def capabilities(settings: Settings = Depends(get_settings), p: Principal = Depe
 
 
 @router.post("/consents", tags=["privacy"])
-def change_consent(body: S.ConsentChange, request: Request, response: Response, settings: Settings = Depends(get_settings),
-                   p: Principal = Depends(principal), db: DbSession = Depends(get_db)):
+def change_consent(
+    body: S.ConsentChange,
+    request: Request,
+    response: Response,
+    settings: Settings = Depends(get_settings),
+    p: Principal = Depends(principal),
+    db: DbSession = Depends(get_db),
+):
     if p.user:
         rows = db.query(m.Consent).filter(m.Consent.user_id == p.user.id, m.Consent.kind == body.kind, m.Consent.revoked_at.is_(None)).all()
         if body.granted and not rows:
@@ -153,8 +172,17 @@ def intake_confirm(body: S.ConfirmRequest):
     if checked["rejected"]:
         raise ApiError(422, "validation_error", "Some proposed facts are not supported by the description.", rejected=checked["rejected"])
     decisions = {k: v.model_dump() for k, v in body.decisions.items()}
-    return {"facts": build_facts(checked, decisions, asset_edits=body.asset_edits, people_edits=body.people_edits,
-                                 new_assets=body.new_assets, deceased_id=body.deceased_id, revision=body.revision)}
+    return {
+        "facts": build_facts(
+            checked,
+            decisions,
+            asset_edits=body.asset_edits,
+            people_edits=body.people_edits,
+            new_assets=body.new_assets,
+            deceased_id=body.deceased_id,
+            revision=body.revision,
+        )
+    }
 
 
 @router.post("/facts/validate", tags=["facts"])
@@ -202,8 +230,17 @@ def print_visit_sheet(body: S.VisitSheetRequest, settings: Settings = Depends(ge
     g = build_gathering(plan, body.statuses, body.institution_id, body.asset_ids)
     if not any(r["institution_id"] == body.institution_id for r in plan["results"]):
         raise ApiError(404, "not_found", "No claim for that institution in this plan.")
-    html_text = visit_sheet.render_html(plan, g, body.institution_id, body.lang, body.redacted, body.include_appendix, body.receipt_space,
-                                        printed_on=today(settings).isoformat(), asset_ids=body.asset_ids)
+    html_text = visit_sheet.render_html(
+        plan,
+        g,
+        body.institution_id,
+        body.lang,
+        body.redacted,
+        body.include_appendix,
+        body.receipt_space,
+        printed_on=today(settings).isoformat(),
+        asset_ids=body.asset_ids,
+    )
     headers = {"Cache-Control": "no-store", "Content-Disposition": f"inline; filename=viraasat-{body.institution_id}-{body.lang}.pdf"}
     if body.format == "html":
         return HTMLResponse(html_text, headers={"Cache-Control": "no-store"})
@@ -234,7 +271,11 @@ def get_evidence(release_id: str, citation_id: str, version: str | None = None, 
     for c in rel["citations"]:
         if c["id"] == citation_id:
             used_by = [r["id"] for r in rel["rules"] if citation_id in r["citations"]]
-            return {"citation": c, "release": {"id": rel["release_id"], "version": rel["version"], "status": rel["status"], "mode": rel["mode"]}, "used_by_rules": used_by}
+            return {
+                "citation": c,
+                "release": {"id": rel["release_id"], "version": rel["version"], "status": rel["status"], "mode": rel["mode"]},
+                "used_by_rules": used_by,
+            }
     raise ApiError(404, "not_found", "No such citation.")
 
 
@@ -249,15 +290,21 @@ def list_sources(db: DbSession = Depends(get_db)):
 
 
 @router.post("/speech/transcribe", tags=["providers"])
-async def speech_transcribe(language: str = Form(...), audio: UploadFile = File(...), settings: Settings = Depends(get_settings),
-                            p: Principal = Depends(principal), db: DbSession = Depends(get_db)):
+async def speech_transcribe(
+    language: str = Form(...),
+    audio: UploadFile = File(...),
+    settings: Settings = Depends(get_settings),
+    p: Principal = Depends(principal),
+    db: DbSession = Depends(get_db),
+):
     data = await audio.read(5 * 1024 * 1024 + 1)
     return providers(settings)["gnani"].transcribe(data, audio.content_type or "", language, consents=consents_for(p, db), subject=p.subject)
 
 
 @router.post("/documents/extract-text", tags=["providers"])
-async def documents_extract_text(file: UploadFile = File(...), settings: Settings = Depends(get_settings),
-                                 p: Principal = Depends(principal), db: DbSession = Depends(get_db)):
+async def documents_extract_text(
+    file: UploadFile = File(...), settings: Settings = Depends(get_settings), p: Principal = Depends(principal), db: DbSession = Depends(get_db)
+):
     """Server-side text extraction: a separately consented alternative to on-device extraction."""
     data = await file.read(settings.max_upload_bytes + 1)
     consents = consents_for(p, db)
@@ -266,8 +313,14 @@ async def documents_extract_text(file: UploadFile = File(...), settings: Setting
     checked = check_upload(data, settings, file.content_type)
     if checked.mime == "application/pdf":
         out = extract_pdf_text(data, settings)
-        return {"kind": "pdf_text", "pages": out["pages"], "text": out["text"], "page_texts": out["page_texts"], "sha256": checked.sha256,
-                "note": "Text extraction cannot confirm that a document is genuine."}
+        return {
+            "kind": "pdf_text",
+            "pages": out["pages"],
+            "text": out["text"],
+            "page_texts": out["page_texts"],
+            "sha256": checked.sha256,
+            "note": "Text extraction cannot confirm that a document is genuine.",
+        }
     out = providers(settings)["ocr_server"].ocr_image(data, consents=consents, subject=p.subject)
     return {"kind": "ocr", **out, "sha256": checked.sha256, "note": "OCR cannot confirm that a document is genuine."}
 

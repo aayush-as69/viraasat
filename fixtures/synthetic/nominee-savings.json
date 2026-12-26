@@ -1,0 +1,57 @@
+{
+ "description": "Synthetic: sole savings account with the spouse as nominee.",
+ "facts": {
+  "people": [
+   {
+    "id": "p_father",
+    "relation_to_user": "father",
+    "is_deceased": true
+   },
+   {
+    "id": "p_user",
+    "relation_to_user": "self",
+    "is_app_user": true,
+    "is_minor": false
+   },
+   {
+    "id": "p_mother",
+    "relation_to_user": "mother",
+    "is_minor": false
+   },
+   {
+    "id": "p_brother",
+    "relation_to_user": "brother",
+    "is_minor": false
+   },
+   {
+    "id": "p_child",
+    "relation_to_user": "son",
+    "is_minor": true
+   }
+  ],
+  "assets": [
+   {
+    "id": "a1",
+    "category": "bank_savings",
+    "product": "savings",
+    "institution": {
+     "id": "kaveri"
+    },
+    "holding": {
+     "state": "present",
+     "value": "sole"
+    },
+    "nomination": {
+     "state": "present",
+     "value": {
+      "nominees": [
+       {
+        "person_id": "p_mother"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

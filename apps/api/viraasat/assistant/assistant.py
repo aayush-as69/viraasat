@@ -32,15 +32,27 @@ INTENTS = {
 FACT_WORDS = {
     "nomination": {"en": "whether a nominee is registered", "hi": "कोई नॉमिनी दर्ज है या नहीं", "hi-Latn": "nominee registered hai ya nahi"},
     "holding": {"en": "whether the account was in one name or joint", "hi": "खाता एक नाम में था या जॉइंट", "hi-Latn": "account ek naam mein tha ya joint"},
-    "operating_mandate": {"en": "the joint account's operating instruction", "hi": "जॉइंट खाते का संचालन निर्देश", "hi-Latn": "joint account ka operating instruction"},
+    "operating_mandate": {
+        "en": "the joint account's operating instruction",
+        "hi": "जॉइंट खाते का संचालन निर्देश",
+        "hi-Latn": "joint account ka operating instruction",
+    },
     "surviving_holders": {"en": "who the surviving holder is", "hi": "जीवित धारक कौन है", "hi-Latn": "surviving holder kaun hai"},
     "amount": {"en": "the balance on the date of death", "hi": "मृत्यु की तारीख़ पर राशि", "hi-Latn": "death ki date par balance"},
     "will": {"en": "whether there is a will", "hi": "वसीयत है या नहीं", "hi-Latn": "will hai ya nahi"},
     "primary_claimant": {"en": "who will make the claim", "hi": "दावा कौन करेगा", "hi-Latn": "claim kaun karega"},
-    "minor_involved": {"en": "whether a nominee or claimant is under 18", "hi": "क्या कोई नॉमिनी या दावेदार 18 से कम है", "hi-Latn": "kya koi nominee ya claimant 18 se kam hai"},
+    "minor_involved": {
+        "en": "whether a nominee or claimant is under 18",
+        "hi": "क्या कोई नॉमिनी या दावेदार 18 से कम है",
+        "hi-Latn": "kya koi nominee ya claimant 18 se kam hai",
+    },
     "representation": {"en": "whether a court document exists", "hi": "क्या कोई अदालती दस्तावेज़ है", "hi-Latn": "kya koi court document hai"},
     "maturity_date": {"en": "the maturity date", "hi": "परिपक्वता तिथि", "hi-Latn": "maturity date"},
-    "early_closure_requested": {"en": "whether the family wants early closure", "hi": "क्या परिवार जल्दी बंद कराना चाहता है", "hi-Latn": "kya family jaldi band karana chahti hai"},
+    "early_closure_requested": {
+        "en": "whether the family wants early closure",
+        "hi": "क्या परिवार जल्दी बंद कराना चाहता है",
+        "hi-Latn": "kya family jaldi band karana chahti hai",
+    },
 }
 
 COULD_NOT_VERIFY = {
@@ -89,32 +101,88 @@ def answer(question: str, plan: dict, release: dict, asset_id: str | None, lang:
         return {"kind": "out_of_scope", "text": {"en": "That claim is not in this case.", "hi": "यह दावा इस मामले में नहीं है।"}, "citations": [], "actions": []}
     result = results.get(asset_id) if asset_id else None
     intent = classify(question)
-    base = {"intent": intent, "asset_id": asset_id, "hypothetical": False, "actions": [], "policy": plan["policy"],
-            "sample": plan["policy"]["sample"], "evaluated_on": plan["evaluated_on"]}
+    base = {
+        "intent": intent,
+        "asset_id": asset_id,
+        "hypothetical": False,
+        "actions": [],
+        "policy": plan["policy"],
+        "sample": plan["policy"]["sample"],
+        "evaluated_on": plan["evaluated_on"],
+    }
 
     if intent == "progress":
         counts = plan.get("counts", {})
         parts = [f"{n} × {k.replace('_', ' ')}" for k, n in sorted(counts.items())]
-        return {**base, "kind": "summary", "text": {"en": "Your claims so far: " + (", ".join(parts) or "none yet") + ".",
-                                                    "hi": "अब तक आपके दावे: " + (", ".join(parts) or "अभी कोई नहीं") + "।"}, "citations": []}
+        return {
+            **base,
+            "kind": "summary",
+            "text": {
+                "en": "Your claims so far: " + (", ".join(parts) or "none yet") + ".",
+                "hi": "अब तक आपके दावे: " + (", ".join(parts) or "अभी कोई नहीं") + "।",
+            },
+            "citations": [],
+        }
     if result is None:
-        return {**base, "kind": "need_scope", "text": {"en": "Open a claim and ask there, so the answer uses that claim's facts.",
-                                                       "hi": "किसी दावे को खोलकर वहाँ पूछें, ताकि जवाब उसी दावे के तथ्यों पर आधारित हो।"}, "citations": []}
+        return {
+            **base,
+            "kind": "need_scope",
+            "text": {
+                "en": "Open a claim and ask there, so the answer uses that claim's facts.",
+                "hi": "किसी दावे को खोलकर वहाँ पूछें, ताकि जवाब उसी दावे के तथ्यों पर आधारित हो।",
+            },
+            "citations": [],
+        }
     if intent == "whatif":
-        return {**base, "kind": "whatif", "text": {"en": "Use What if? to change facts on a copy. Your real plan, tasks and submissions stay as they are.",
-                                                   "hi": "तथ्यों को एक प्रति पर बदलने के लिए 'अगर ऐसा हो तो?' खोलें। आपकी असली योजना, काम और जमा किए गए दावे वैसे ही रहेंगे।"},
-                "citations": [], "actions": [{"kind": "open_compare", "asset_id": asset_id}]}
+        return {
+            **base,
+            "kind": "whatif",
+            "text": {
+                "en": "Use What if? to change facts on a copy. Your real plan, tasks and submissions stay as they are.",
+                "hi": "तथ्यों को एक प्रति पर बदलने के लिए 'अगर ऐसा हो तो?' खोलें। आपकी असली योजना, काम और जमा किए गए दावे वैसे ही रहेंगे।",
+            },
+            "citations": [],
+            "actions": [{"kind": "open_compare", "asset_id": asset_id}],
+        }
     if intent == "missing":
         miss = result.get("missing_conditions") or [q["fact"] for q in result.get("questions_for_family", []) if q.get("fact")]
         if not miss:
-            return {**base, "kind": "missing", "text": {"en": "No open facts are blocking this claim right now.", "hi": "अभी इस दावे को कोई खुली जानकारी नहीं रोक रही।"}, "citations": []}
-        return {**base, "kind": "missing", "text": {lang2: ("; ".join(_loc(FACT_WORDS.get(f, {"en": f}), lang2) for f in miss)) for lang2 in ("en", "hi", "hi-Latn")},
-                "missing": miss, "citations": []}
+            return {
+                **base,
+                "kind": "missing",
+                "text": {"en": "No open facts are blocking this claim right now.", "hi": "अभी इस दावे को कोई खुली जानकारी नहीं रोक रही।"},
+                "citations": [],
+            }
+        return {
+            **base,
+            "kind": "missing",
+            "text": {lang2: ("; ".join(_loc(FACT_WORDS.get(f, {"en": f}), lang2) for f in miss)) for lang2 in ("en", "hi", "hi-Latn")},
+            "missing": miss,
+            "citations": [],
+        }
     if intent == "sources":
-        rows = [{"id": s["id"], "publisher": s["publisher"], "title": s["title"], "last_checked": s.get("last_checked"),
-                 "effective_date": s.get("effective_date"), "check_status": s["check_status"], "review_state": s["review_state"]} for s in result.get("sources", [])]
-        return {**base, "kind": "sources", "text": {"en": "These are the sources behind this claim and when each was last checked.",
-                                                    "hi": "ये इस दावे के पीछे के स्रोत हैं और हर एक की आख़िरी जाँच कब हुई।"}, "sources": rows, "citations": [r["id"] for r in rows]}
+        rows = [
+            {
+                "id": s["id"],
+                "publisher": s["publisher"],
+                "title": s["title"],
+                "last_checked": s.get("last_checked"),
+                "effective_date": s.get("effective_date"),
+                "check_status": s["check_status"],
+                "review_state": s["review_state"],
+            }
+            for s in result.get("sources", [])
+        ]
+        return {
+            **base,
+            "kind": "sources",
+            "text": {
+                "en": "These are the sources behind this claim and when each was last checked.",
+                "hi": "ये इस दावे के पीछे के स्रोत हैं और हर एक की आख़िरी जाँच कब हुई।",
+            },
+            "sources": rows,
+            "citations": [r["id"] for r in rows],
+        }
 
     # Prescriptive answers need the approved mapping: this asset's result from a usable release.
     approved = plan["policy"]["usable"] and result["status"] == "supported_procedure" and result.get("rule_id")
@@ -123,8 +191,7 @@ def answer(question: str, plan: dict, release: dict, asset_id: str | None, lang:
         return {**base, "kind": "unverified", "text": COULD_NOT_VERIFY, "ask_institution": q, "citations": []}
 
     if intent == "why":
-        return {**base, "kind": "explain", "text": result["reason"], "matched": result["matched_conditions"],
-                "citations": [s["id"] for s in result["sources"]]}
+        return {**base, "kind": "explain", "text": result["reason"], "matched": result["matched_conditions"], "citations": [s["id"] for s in result["sources"]]}
     if intent in ("documents", "forms"):
         items = [it["name"] for g in result["checklist"] if g["state"] != "not_needed" for s in g["sets"] for it in s]
         forms = [f["name"] for f in result["forms"]]

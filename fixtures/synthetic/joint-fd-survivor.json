@@ -1,0 +1,67 @@
+{
+ "description": "Synthetic: joint FD, either-or-survivor, early closure wanted.",
+ "facts": {
+  "people": [
+   {
+    "id": "p_father",
+    "relation_to_user": "father",
+    "is_deceased": true
+   },
+   {
+    "id": "p_user",
+    "relation_to_user": "self",
+    "is_app_user": true,
+    "is_minor": false
+   },
+   {
+    "id": "p_mother",
+    "relation_to_user": "mother",
+    "is_minor": false
+   },
+   {
+    "id": "p_brother",
+    "relation_to_user": "brother",
+    "is_minor": false
+   },
+   {
+    "id": "p_child",
+    "relation_to_user": "son",
+    "is_minor": true
+   }
+  ],
+  "assets": [
+   {
+    "id": "a1",
+    "category": "deposit",
+    "product": "fixed_deposit",
+    "institution": {
+     "id": "saptarishi"
+    },
+    "holding": {
+     "state": "present",
+     "value": "joint"
+    },
+    "joint_holders": {
+     "state": "present",
+     "value": [
+      "p_mother"
+     ]
+    },
+    "surviving_holders": {
+     "state": "present",
+     "value": [
+      "p_mother"
+     ]
+    },
+    "operating_mandate": {
+     "state": "present",
+     "value": "either_or_survivor"
+    },
+    "early_closure_requested": {
+     "state": "present",
+     "value": true
+    }
+   }
+  ]
+ }
+}

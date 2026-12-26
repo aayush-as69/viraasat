@@ -18,8 +18,19 @@ from . import lexicon as L
 from .spans import find_all, norm, verify_span
 
 ALLOWED_FACTS = {
-    "nomination", "holding", "joint_holders", "surviving_holders", "operating_mandate", "will", "dispute",
-    "court_restriction", "amount", "lead_status", "maturity_date", "early_closure_requested", "minor_involved",
+    "nomination",
+    "holding",
+    "joint_holders",
+    "surviving_holders",
+    "operating_mandate",
+    "will",
+    "dispute",
+    "court_restriction",
+    "amount",
+    "lead_status",
+    "maturity_date",
+    "early_closure_requested",
+    "minor_involved",
 }
 
 
@@ -28,7 +39,7 @@ def _relation_words(relation: str) -> list[str]:
 
 
 def _span_text(text, spans):
-    return " ".join(norm(text[int(s["start"]):int(s["end"])]) for s in spans)
+    return " ".join(norm(text[int(s["start"]) : int(s["end"])]) for s in spans)
 
 
 def verify(text: str, doc: dict) -> dict:

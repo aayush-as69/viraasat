@@ -3,15 +3,18 @@ import pytest
 from viraasat.engine import money
 
 
-@pytest.mark.parametrize("text,paise", [
-    ("₹5,00,000", 5_00_000_00),
-    ("5 lakh", 5_00_000_00),
-    ("2.5 lakh", 2_50_000_00),
-    ("२.५ लाख", 2_50_000_00),
-    ("1 crore", 1_00_00_000_00),
-    ("Rs. 1,234.50", 1_234_50),
-    ("50 hazaar", 50_000_00),
-])
+@pytest.mark.parametrize(
+    "text,paise",
+    [
+        ("₹5,00,000", 5_00_000_00),
+        ("5 lakh", 5_00_000_00),
+        ("2.5 lakh", 2_50_000_00),
+        ("२.५ लाख", 2_50_000_00),
+        ("1 crore", 1_00_00_000_00),
+        ("Rs. 1,234.50", 1_234_50),
+        ("50 hazaar", 50_000_00),
+    ],
+)
 def test_parse_exact(text, paise):
     assert money.parse_amount(text) == {"kind": "exact", "paise": paise}
 

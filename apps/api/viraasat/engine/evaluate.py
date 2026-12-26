@@ -49,9 +49,7 @@ def person_label(facts: dict, pid: str) -> dict:
                 return RELATION_LABELS["self"]
             if p.get("label"):
                 return {"en": p["label"], "hi": p["label"], "hi-Latn": p["label"]}
-            return RELATION_LABELS.get(
-                p["relation_to_user"], {"en": "a family member", "hi": "परिवार के एक सदस्य", "hi-Latn": "family ke ek member"}
-            )
+            return RELATION_LABELS.get(p["relation_to_user"], {"en": "a family member", "hi": "परिवार के एक सदस्य", "hi-Latn": "family ke ek member"})
     return {"en": "a family member", "hi": "परिवार के एक सदस्य", "hi-Latn": "family ke ek member"}
 
 
@@ -322,14 +320,20 @@ def evaluate_asset(facts: dict, release: dict, asset: dict, as_of: dt.date) -> d
     usable, why = usability(release, as_of)
     listed = next((i for i in release.get("institutions", []) if i["id"] == asset["institution"]["id"]), None)
     if not listed and not _covered(release, asset):
-        result.update(status="coverage_unavailable", reason_code="not_covered", reason=REASONS["not_covered"],
-                      next_action=NEXT_ACTIONS["ask_institution"], coverage="tracking_only")
+        result.update(
+            status="coverage_unavailable",
+            reason_code="not_covered",
+            reason=REASONS["not_covered"],
+            next_action=NEXT_ACTIONS["ask_institution"],
+            coverage="tracking_only",
+        )
         _safe_questions(result, facts, release, asset, inst_name)
         return result
     if not usable or not _covered(release, asset):
         code = why if not usable else "research_pending"
-        result.update(status="coverage_unavailable", reason_code=code, reason=REASONS[code],
-                      next_action=NEXT_ACTIONS["ask_institution"], coverage="research_pending")
+        result.update(
+            status="coverage_unavailable", reason_code=code, reason=REASONS[code], next_action=NEXT_ACTIONS["ask_institution"], coverage="research_pending"
+        )
         result["missing_approval"] = {
             "release_id": release["release_id"],
             "release_status": release["status"],
@@ -342,8 +346,13 @@ def evaluate_asset(facts: dict, release: dict, asset: dict, as_of: dt.date) -> d
 
     rules = _rules_in_scope(release, asset, as_of)
     if not rules:
-        result.update(status="coverage_unavailable", reason_code="not_covered", reason=REASONS["not_covered"],
-                      next_action=NEXT_ACTIONS["ask_institution"], coverage="tracking_only")
+        result.update(
+            status="coverage_unavailable",
+            reason_code="not_covered",
+            reason=REASONS["not_covered"],
+            next_action=NEXT_ACTIONS["ask_institution"],
+            coverage="tracking_only",
+        )
         _safe_questions(result, facts, release, asset, inst_name)
         return result
 
@@ -370,13 +379,21 @@ def evaluate_asset(facts: dict, release: dict, asset: dict, as_of: dt.date) -> d
             # A higher-priority rule might still apply: do not fall through to a lower one.
             result["rule_id"] = rule["id"]
             if trace.conflicts:
-                result.update(status="conflicting_evidence", reason_code="conflicting_facts",
-                              reason=REASONS["conflicting_facts"], next_action=NEXT_ACTIONS["conflicting_facts"])
+                result.update(
+                    status="conflicting_evidence",
+                    reason_code="conflicting_facts",
+                    reason=REASONS["conflicting_facts"],
+                    next_action=NEXT_ACTIONS["conflicting_facts"],
+                )
                 result["conflicts"] = [{"fact": c, "candidates": (asset.get(c) or {}).get("candidates")} for c in trace.conflicts]
                 u, i = questions.questions_for(trace.conflicts, inst_name, asset["product"])
             else:
-                result.update(status="needs_information", reason_code="missing_information",
-                              reason=REASONS["missing_information"], next_action=NEXT_ACTIONS["missing_information"])
+                result.update(
+                    status="needs_information",
+                    reason_code="missing_information",
+                    reason=REASONS["missing_information"],
+                    next_action=NEXT_ACTIONS["missing_information"],
+                )
                 u, i = questions.questions_for(trace.missing, inst_name, asset["product"])
             result["matched_conditions"] = trace.matched
             result["missing_conditions"] = trace.missing
@@ -387,8 +404,13 @@ def evaluate_asset(facts: dict, release: dict, asset: dict, as_of: dt.date) -> d
         break
 
     if chosen is None:
-        result.update(status="coverage_unavailable", reason_code="no_matching_rule", reason=REASONS["no_matching_rule"],
-                      next_action=NEXT_ACTIONS["ask_institution"], coverage="no_matching_rule")
+        result.update(
+            status="coverage_unavailable",
+            reason_code="no_matching_rule",
+            reason=REASONS["no_matching_rule"],
+            next_action=NEXT_ACTIONS["ask_institution"],
+            coverage="no_matching_rule",
+        )
         _safe_questions(result, facts, release, asset, inst_name)
         return result
 
@@ -444,12 +466,14 @@ def evaluate_asset(facts: dict, release: dict, asset: dict, as_of: dt.date) -> d
         fig = release["figures"][fid]
         figs.append({"figure_id": fid, "kind": fig["kind"], "paise": fig.get("paise"), "label": fig["label"], "citations": fig["citations"]})
     result["figures"] = figs
-    cited = list(dict.fromkeys(
-        chosen["citations"]
-        + [c for g in chosen.get("document_groups", []) for c in (g.get("citations") or [])]
-        + [c for f in figs for c in f["citations"]]
-        + [c for f in result["forms"] for c in f["citations"]]
-    ))
+    cited = list(
+        dict.fromkeys(
+            chosen["citations"]
+            + [c for g in chosen.get("document_groups", []) for c in (g.get("citations") or [])]
+            + [c for f in figs for c in f["citations"]]
+            + [c for f in result["forms"] for c in f["citations"]]
+        )
+    )
     result["sources"] = [_citation_view(release, c) for c in cited]
     return result
 
@@ -461,7 +485,9 @@ def _lead_view(facts, release, asset):
         "category": asset["category"],
         "product": asset["product"],
         "institution_id": asset["institution"]["id"],
-        "title": asset_title(release, asset) if asset["product"] != "employment_lead" else {
+        "title": asset_title(release, asset)
+        if asset["product"] != "employment_lead"
+        else {
             "en": "Possible employment benefit (PF / pension)",
             "hi": "संभावित नौकरी से जुड़ा लाभ (PF / पेंशन)",
             "hi-Latn": "Possible naukri se juda benefit (PF / pension)",
@@ -489,8 +515,13 @@ def _headline(facts, release, results, leads, source):
         where_hi = "आपके विवरण में" if source == "description" else "आपके जवाबों में"
         where_hl = "aapke description mein" if source == "description" else "aapke jawaabon mein"
         noun = "account" if n == 1 else "accounts"
-        sentences.append({"en": f"We found {en_n} {noun} {where_en}.", "hi": f"हमें {where_hi} {hi_n} खाते मिले।",
-                          "hi-Latn": f"Humein {where_hl} {en_n if n > 5 else hi_n_latn(n)} account mile."})
+        sentences.append(
+            {
+                "en": f"We found {en_n} {noun} {where_en}.",
+                "hi": f"हमें {where_hi} {hi_n} खाते मिले।",
+                "hi-Latn": f"Humein {where_hl} {en_n if n > 5 else hi_n_latn(n)} account mile.",
+            }
+        )
     assets = {a["id"]: a for a in facts["assets"]}
     for r in results:
         a = assets[r["asset_id"]]
@@ -499,41 +530,52 @@ def _headline(facts, release, results, leads, source):
         if nom.get("state") == "present":
             names = [person_label(facts, x["person_id"]) for x in nom["value"]["nominees"]]
             joined = {lang: " / ".join(nm.get(lang) or nm["en"] for nm in names) for lang in ("en", "hi", "hi-Latn")}
-            sentences.append({
-                "en": f"You marked {joined['en']} as the nominee for the {title['en']}.",
-                "hi": f"आपने {title['hi']} के लिए {joined['hi']} को नॉमिनी बताया है।",
-                "hi-Latn": f"Aapne {title['hi-Latn']} ke liye {joined['hi-Latn']} ko nominee bataya hai.",
-            })
+            sentences.append(
+                {
+                    "en": f"You marked {joined['en']} as the nominee for the {title['en']}.",
+                    "hi": f"आपने {title['hi']} के लिए {joined['hi']} को नॉमिनी बताया है।",
+                    "hi-Latn": f"Aapne {title['hi-Latn']} ke liye {joined['hi-Latn']} ko nominee bataya hai.",
+                }
+            )
     for r in results:
         a = assets[r["asset_id"]]
         nom = a.get("nomination") or {}
         joint = (a.get("holding") or {}).get("value") == "joint"
         if nom.get("state") == "unknown" and a["category"] in ("bank_savings", "deposit") and not joint:
             title = asset_title(release, a)
-            sentences.append({
-                "en": f"For the {title['en']}, ask whether a nominee is registered.",
-                "hi": f"{title['hi']} के लिए पूछें कि क्या कोई नॉमिनी दर्ज है।",
-                "hi-Latn": f"{title['hi-Latn']} ke liye poochhein ki kya koi nominee registered hai.",
-            })
+            sentences.append(
+                {
+                    "en": f"For the {title['en']}, ask whether a nominee is registered.",
+                    "hi": f"{title['hi']} के लिए पूछें कि क्या कोई नॉमिनी दर्ज है।",
+                    "hi-Latn": f"{title['hi-Latn']} ke liye poochhein ki kya koi nominee registered hai.",
+                }
+            )
     for r in results:
         a = assets[r["asset_id"]]
         h = a.get("holding") or {}
         if h.get("state") == "present" and h.get("value") == "joint" and (a.get("operating_mandate") or {}).get("state") != "present":
             title = asset_title(release, a)
-            sentences.append({
-                "en": f"For the joint {title['en']}, check the joint account terms with the bank.",
-                "hi": f"जॉइंट {title['hi']} के लिए बैंक से जॉइंट खाते की शर्तें पूछें।",
-                "hi-Latn": f"Joint {title['hi-Latn']} ke liye bank se joint account ki shartein poochhein.",
-            })
+            sentences.append(
+                {
+                    "en": f"For the joint {title['en']}, check the joint account terms with the bank.",
+                    "hi": f"जॉइंट {title['hi']} के लिए बैंक से जॉइंट खाते की शर्तें पूछें।",
+                    "hi-Latn": f"Joint {title['hi-Latn']} ke liye bank se joint account ki shartein poochhein.",
+                }
+            )
     if leads:
-        sentences.append({
-            "en": "The PF question is kept as a lead until someone confirms it." if any(l["product"] == "employment_lead" for l in leads)
-            else "Leads stay separate until someone confirms them.",
-            "hi": "PF वाला सवाल तब तक सुराग की तरह रखा गया है जब तक कोई इसकी पुष्टि न करे।" if any(l["product"] == "employment_lead" for l in leads)
-            else "सुराग तब तक अलग रहते हैं जब तक कोई उनकी पुष्टि न करे।",
-            "hi-Latn": "PF wala sawaal tab tak lead ki tarah rakha gaya hai jab tak koi confirm na kare." if any(l["product"] == "employment_lead" for l in leads)
-            else "Leads tab tak alag rehte hain jab tak koi confirm na kare.",
-        })
+        sentences.append(
+            {
+                "en": "The PF question is kept as a lead until someone confirms it."
+                if any(lead["product"] == "employment_lead" for lead in leads)
+                else "Leads stay separate until someone confirms them.",
+                "hi": "PF वाला सवाल तब तक सुराग की तरह रखा गया है जब तक कोई इसकी पुष्टि न करे।"
+                if any(lead["product"] == "employment_lead" for lead in leads)
+                else "सुराग तब तक अलग रहते हैं जब तक कोई उनकी पुष्टि न करे।",
+                "hi-Latn": "PF wala sawaal tab tak lead ki tarah rakha gaya hai jab tak koi confirm na kare."
+                if any(lead["product"] == "employment_lead" for lead in leads)
+                else "Leads tab tak alag rehte hain jab tak koi confirm na kare.",
+            }
+        )
     return sentences
 
 
@@ -572,10 +614,13 @@ def evaluate(confirmed_facts: dict, policy_release: dict, as_of_date: dt.date | 
             "unusable_reason": why,
             "sample": policy_release["mode"] == "sample",
             "watermark": (
-                {"en": "SAMPLE · fictional banks and procedures · not real guidance",
-                 "hi": "नमूना · काल्पनिक बैंक और प्रक्रियाएँ · वास्तविक मार्गदर्शन नहीं",
-                 "hi-Latn": "SAMPLE · kaalpanik bank aur process · asli guidance nahi"}
-                if policy_release["mode"] == "sample" else None
+                {
+                    "en": "SAMPLE · fictional banks and procedures · not real guidance",
+                    "hi": "नमूना · काल्पनिक बैंक और प्रक्रियाएँ · वास्तविक मार्गदर्शन नहीं",
+                    "hi-Latn": "SAMPLE · kaalpanik bank aur process · asli guidance nahi",
+                }
+                if policy_release["mode"] == "sample"
+                else None
             ),
         },
         "facts_revision": facts["revision"],
