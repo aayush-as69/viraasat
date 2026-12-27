@@ -74,7 +74,13 @@ test.describe('keyboard', () => {
       // The page's primary action: a .primary button/link inside main, else the first control in main.
       const target = await page.evaluate(() => {
         const main = document.querySelector('main');
-        const el = main.querySelector('.btn.primary, button.primary, a.primary') || main.querySelector('a[href], button:not([disabled]), input, select, textarea, [tabindex="0"]');
+        // Disabled controls are not in the Tab order, and a radio group takes focus on its checked radio.
+        // Controls inside a closed <details> are not reachable until it opens, so only visible ones count.
+        const first = (sel) => [...main.querySelectorAll(sel)].find((e) => e.checkVisibility?.() ?? e.offsetParent !== null);
+        const el =
+          first('.btn.primary:not([disabled]), button.primary:not([disabled]), a.primary') ||
+          first('a[href], button:not([disabled]), summary, input:not([type=radio]):not([disabled]), input[type=radio]:checked, select, textarea, [tabindex="0"]') ||
+          first('input[type=radio]');
         if (!el) return null;
         el.setAttribute('data-j-target', '1');
         return el.outerHTML.slice(0, 120);

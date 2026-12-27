@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useI18n } from '@/lib/i18n';
 import { useCase } from '@/lib/store';
-import { useVault, vaultSupported } from '@/lib/vault-client';
+import { useVault } from '@/lib/vault-client';
 import { UnlockForm } from '@/components/documents/VaultPanel';
 import { formatTime } from '@/lib/format';
 
@@ -26,7 +26,7 @@ export default function ResumePage() {
       <h1>{t('resume.title')}</h1>
       <section className="card stack">
         <h2 className="section-title">{t('resume.device_h')}</h2>
-        {!vaultSupported() ? <p>{t('documents.vault.unsupported')}</p> : null}
+        {status === 'unsupported' ? <p>{t('documents.vault.unsupported')}</p> : null}
         {status === 'none' ? <p>{t('resume.device_none')}</p> : null}
         {status === 'locked' ? <UnlockForm onUnlocked={open} /> : null}
         {status === 'unlocked' ? (

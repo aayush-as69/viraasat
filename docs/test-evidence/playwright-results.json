@@ -4,8 +4,7 @@
       "/opt/node22/bin/node",
       "/root/viraasat/apps/web/node_modules/.bin/playwright",
       "test",
-      "--project=e2e",
-      "journey-print"
+      "--project=e2e"
     ],
     "configFile": "/root/viraasat/apps/web/playwright.config.mjs",
     "rootDir": "/root/viraasat/apps/web/tests/e2e",
@@ -18,18 +17,14 @@
     "grep": {},
     "grepInvert": null,
     "maxFailures": 0,
-    "metadata": {
-      "actualWorkers": 1
-    },
+    "metadata": {},
     "preserveOutput": "always",
     "projects": [
       {
         "outputDir": "/root/viraasat/apps/web/test-results",
         "repeatEach": 1,
         "retries": 0,
-        "metadata": {
-          "actualWorkers": 1
-        },
+        "metadata": {},
         "id": "smoke",
         "name": "smoke",
         "testDir": "/root/viraasat/apps/web/tests/e2e",
@@ -43,9 +38,7 @@
         "outputDir": "/root/viraasat/apps/web/test-results",
         "repeatEach": 1,
         "retries": 0,
-        "metadata": {
-          "actualWorkers": 1
-        },
+        "metadata": {},
         "id": "e2e",
         "name": "e2e",
         "testDir": "/root/viraasat/apps/web/tests/e2e",
@@ -59,9 +52,7 @@
         "outputDir": "/root/viraasat/apps/web/test-results",
         "repeatEach": 1,
         "retries": 0,
-        "metadata": {
-          "actualWorkers": 1
-        },
+        "metadata": {},
         "id": "a11y",
         "name": "a11y",
         "testDir": "/root/viraasat/apps/web/tests/e2e",
@@ -75,9 +66,7 @@
         "outputDir": "/root/viraasat/apps/web/test-results",
         "repeatEach": 1,
         "retries": 0,
-        "metadata": {
-          "actualWorkers": 1
-        },
+        "metadata": {},
         "id": "visual",
         "name": "visual",
         "testDir": "/root/viraasat/apps/web/tests/e2e",
@@ -95,9 +84,7 @@
         "outputDir": "/root/viraasat/apps/web/test-results",
         "repeatEach": 1,
         "retries": 0,
-        "metadata": {
-          "actualWorkers": 1
-        },
+        "metadata": {},
         "name": "e2e",
         "testDir": "/root/viraasat/apps/web/tests/e2e",
         "snapshotDir": "/root/viraasat/apps/web/tests/e2e",
@@ -175,240 +162,19 @@
     "workers": 2,
     "webServer": null
   },
-  "suites": [
+  "suites": [],
+  "errors": [
     {
-      "title": "journey-print.spec.mjs",
-      "file": "journey-print.spec.mjs",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "sample visit sheet (en) is a private, watermarked, redacted A4 PDF for one institution",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "e2e",
-              "projectName": "e2e",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 841,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [
-                    {
-                      "text": ""
-                    }
-                  ],
-                  "retry": 0,
-                  "startTime": "2026-12-26T23:37:33.683Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "9c6f80d83bc4130555e7-883843c7d7edb92e8275",
-          "file": "journey-print.spec.mjs",
-          "line": 39,
-          "column": 3
-        },
-        {
-          "title": "sample visit sheet (hi) is a private, watermarked, redacted A4 PDF for one institution",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "e2e",
-              "projectName": "e2e",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1039,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [
-                    {
-                      "text": ""
-                    }
-                  ],
-                  "retry": 0,
-                  "startTime": "2026-12-26T23:37:34.552Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "9c6f80d83bc4130555e7-39628d8d801c7bff9d50",
-          "file": "journey-print.spec.mjs",
-          "line": 39,
-          "column": 3
-        },
-        {
-          "title": "named-bank visit sheet shows no procedure, no watermark claim of being real, and a safe question",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "e2e",
-              "projectName": "e2e",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 725,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [
-                    {
-                      "text": ""
-                    }
-                  ],
-                  "retry": 0,
-                  "startTime": "2026-12-26T23:37:35.595Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "9c6f80d83bc4130555e7-9d923c86e5d7cc4627d6",
-          "file": "journey-print.spec.mjs",
-          "line": 72,
-          "column": 1
-        },
-        {
-          "title": "a sheet limited to one asset of an institution leaves the others out",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "e2e",
-              "projectName": "e2e",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 1089,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-26T23:37:36.322Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "9c6f80d83bc4130555e7-03709c9c40da588068e5",
-          "file": "journey-print.spec.mjs",
-          "line": 85,
-          "column": 1
-        },
-        {
-          "title": "printed and evaluated dates follow the Indian calendar date (Asia/Kolkata)",
-          "ok": false,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 120000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "e2e",
-              "projectName": "e2e",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "failed",
-                  "duration": 622,
-                  "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Printed: 2026-12-27\"\u001b[39m\nReceived string:    \u001b[31m\" Viraasat · विरासत Counter sheet Printed: 2026-12-26 · Policy: sample-banks-2026.1 2026.1.0 (approved) · Evaluated on: 2026-12-26 SAMPLE · fictional banks and procedures · not real guidance Redacted copy: names, amounts and account details are left out. Kaveri Gramin Bank (fictional) savings account Where this stands: More information needed Next step: Answer the open questions below, or ask the institution. Why: Viraasat needs a few more facts before it can show a procedure for this account. Still unknown n d s a e • Was this savings account in one name, or joint with someone? n k n c • Do you know the joint account's operating instruction, such as 'either or survivor'? a • Who is the other holder on this savings account? b i d a Questions to ask at the counter a l g u i o n a l ☐ Ask Kaveri Gramin Bank (fictional): was this savings account held singly or jointly? ct re ☐ Ask Kaveri Gramin Bank (fictional): what operating instruction is recorded on this joint savings · fi o t account, and what does it mean for the surviving holder? LE · n ☐ Ask Kaveri Gramin Bank (fictional): who is recorded as the surviving holder on this savings account? M P es r SA edu Forms c No form is named in the reviewed material. o pr Receipt and notes from this visit Date of visit Name or desk of the officer Reference or acknowledgement number What they asked for Next date they mentioned (write who said it) Viraasat gives procedural guidance only. It is not legal or investment advice, it is not affiliated with any institution, and 1/2 the institution decides every claim. Evidence appendix Publisher Where in the source Last Review Link checked state Kaveri Gramin Bank (fictional) Clause 4 (joint accounts not sample — KGB sample circular 04/2026 · Deceased depositor claims with survivorship) checked Sample text: where a joint account carries a survivorship instruction, the surviving holder asks for the deceased holder's name to be removed. n d s a e n k n c b a i d a a l g u i o n a l ct re · fi o t LE · n M P es r SA edu o c pr Viraasat gives procedural guidance only. It is not legal or investment advice, it is not affiliated with any institution, and 2/2 the institution decides every claim. \"\u001b[39m",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Printed: 2026-12-27\"\u001b[39m\nReceived string:    \u001b[31m\" Viraasat · विरासत Counter sheet Printed: 2026-12-26 · Policy: sample-banks-2026.1 2026.1.0 (approved) · Evaluated on: 2026-12-26 SAMPLE · fictional banks and procedures · not real guidance Redacted copy: names, amounts and account details are left out. Kaveri Gramin Bank (fictional) savings account Where this stands: More information needed Next step: Answer the open questions below, or ask the institution. Why: Viraasat needs a few more facts before it can show a procedure for this account. Still unknown n d s a e • Was this savings account in one name, or joint with someone? n k n c • Do you know the joint account's operating instruction, such as 'either or survivor'? a • Who is the other holder on this savings account? b i d a Questions to ask at the counter a l g u i o n a l ☐ Ask Kaveri Gramin Bank (fictional): was this savings account held singly or jointly? ct re ☐ Ask Kaveri Gramin Bank (fictional): what operating instruction is recorded on this joint savings · fi o t account, and what does it mean for the surviving holder? LE · n ☐ Ask Kaveri Gramin Bank (fictional): who is recorded as the surviving holder on this savings account? M P es r SA edu Forms c No form is named in the reviewed material. o pr Receipt and notes from this visit Date of visit Name or desk of the officer Reference or acknowledgement number What they asked for Next date they mentioned (write who said it) Viraasat gives procedural guidance only. It is not legal or investment advice, it is not affiliated with any institution, and 1/2 the institution decides every claim. Evidence appendix Publisher Where in the source Last Review Link checked state Kaveri Gramin Bank (fictional) Clause 4 (joint accounts not sample — KGB sample circular 04/2026 · Deceased depositor claims with survivorship) checked Sample text: where a joint account carries a survivorship instruction, the surviving holder asks for the deceased holder's name to be removed. n d s a e n k n c b a i d a a l g u i o n a l ct re · fi o t LE · n M P es r SA edu o c pr Viraasat gives procedural guidance only. It is not legal or investment advice, it is not affiliated with any institution, and 2/2 the institution decides every claim. \"\u001b[39m\n    at /root/viraasat/apps/web/tests/e2e/journey-print.spec.mjs:104:16",
-                    "location": {
-                      "file": "/root/viraasat/apps/web/tests/e2e/journey-print.spec.mjs",
-                      "column": 16,
-                      "line": 104
-                    },
-                    "snippet": " \u001b[90m 102 |\u001b[39m   \u001b[36mconst\u001b[39m res \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mvisitSheet({ facts\u001b[33m,\u001b[39m institution_id\u001b[33m:\u001b[39m \u001b[32m'kaveri'\u001b[39m\u001b[33m,\u001b[39m lang\u001b[33m:\u001b[39m \u001b[32m'en'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 103 |\u001b[39m   \u001b[36mconst\u001b[39m flat \u001b[33m=\u001b[39m pdfText(res\u001b[33m.\u001b[39mbody)\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m \u001b[32m' '\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 104 |\u001b[39m   expect(flat)\u001b[33m.\u001b[39mtoContain(\u001b[32m`Printed: ${INDIA_TODAY()}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 105 |\u001b[39m   expect(\u001b[36mawait\u001b[39m serverToday(request))\u001b[33m.\u001b[39mtoBe(\u001b[33mINDIA_TODAY\u001b[39m())\u001b[33m;\u001b[39m\n \u001b[90m 106 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 107 |\u001b[39m"
-                  },
-                  "errors": [
-                    {
-                      "location": {
-                        "file": "/root/viraasat/apps/web/tests/e2e/journey-print.spec.mjs",
-                        "column": 16,
-                        "line": 104
-                      },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Printed: 2026-12-27\"\u001b[39m\nReceived string:    \u001b[31m\" Viraasat · विरासत Counter sheet Printed: 2026-12-26 · Policy: sample-banks-2026.1 2026.1.0 (approved) · Evaluated on: 2026-12-26 SAMPLE · fictional banks and procedures · not real guidance Redacted copy: names, amounts and account details are left out. Kaveri Gramin Bank (fictional) savings account Where this stands: More information needed Next step: Answer the open questions below, or ask the institution. Why: Viraasat needs a few more facts before it can show a procedure for this account. Still unknown n d s a e • Was this savings account in one name, or joint with someone? n k n c • Do you know the joint account's operating instruction, such as 'either or survivor'? a • Who is the other holder on this savings account? b i d a Questions to ask at the counter a l g u i o n a l ☐ Ask Kaveri Gramin Bank (fictional): was this savings account held singly or jointly? ct re ☐ Ask Kaveri Gramin Bank (fictional): what operating instruction is recorded on this joint savings · fi o t account, and what does it mean for the surviving holder? LE · n ☐ Ask Kaveri Gramin Bank (fictional): who is recorded as the surviving holder on this savings account? M P es r SA edu Forms c No form is named in the reviewed material. o pr Receipt and notes from this visit Date of visit Name or desk of the officer Reference or acknowledgement number What they asked for Next date they mentioned (write who said it) Viraasat gives procedural guidance only. It is not legal or investment advice, it is not affiliated with any institution, and 1/2 the institution decides every claim. Evidence appendix Publisher Where in the source Last Review Link checked state Kaveri Gramin Bank (fictional) Clause 4 (joint accounts not sample — KGB sample circular 04/2026 · Deceased depositor claims with survivorship) checked Sample text: where a joint account carries a survivorship instruction, the surviving holder asks for the deceased holder's name to be removed. n d s a e n k n c b a i d a a l g u i o n a l ct re · fi o t LE · n M P es r SA edu o c pr Viraasat gives procedural guidance only. It is not legal or investment advice, it is not affiliated with any institution, and 2/2 the institution decides every claim. \"\u001b[39m\n\n  102 |   const res = await api.visitSheet({ facts, institution_id: 'kaveri', lang: 'en' });\n  103 |   const flat = pdfText(res.body).replace(/\\s+/g, ' ');\n> 104 |   expect(flat).toContain(`Printed: ${INDIA_TODAY()}`);\n      |                ^\n  105 |   expect(await serverToday(request)).toBe(INDIA_TODAY());\n  106 | });\n  107 |\n    at /root/viraasat/apps/web/tests/e2e/journey-print.spec.mjs:104:16"
-                    }
-                  ],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-26T23:37:37.414Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "/root/viraasat/apps/web/test-results/journey-print-printed-and--68373-calendar-date-Asia-Kolkata--e2e/error-context.md"
-                    },
-                    {
-                      "name": "trace",
-                      "contentType": "application/zip",
-                      "path": "/root/viraasat/apps/web/test-results/journey-print-printed-and--68373-calendar-date-Asia-Kolkata--e2e/trace.zip"
-                    }
-                  ],
-                  "errorLocation": {
-                    "file": "/root/viraasat/apps/web/tests/e2e/journey-print.spec.mjs",
-                    "column": 16,
-                    "line": 104
-                  }
-                }
-              ],
-              "status": "unexpected"
-            }
-          ],
-          "id": "9c6f80d83bc4130555e7-0ba094395ec5f81d00bc",
-          "file": "journey-print.spec.mjs",
-          "line": 97,
-          "column": 1
-        }
-      ]
+      "message": "Error: Cannot find module '/root/viraasat/apps/web/tests/e2e/helpers/flows.mjs' imported from /root/viraasat/apps/web/tests/e2e/journey-offline.spec.mjs",
+      "stack": "Error: Cannot find module '/root/viraasat/apps/web/tests/e2e/helpers/flows.mjs' imported from /root/viraasat/apps/web/tests/e2e/journey-offline.spec.mjs"
     }
   ],
-  "errors": [],
   "stats": {
-    "startTime": "2026-12-26T23:37:33.213Z",
-    "duration": 4856.4259999999995,
-    "expected": 4,
+    "startTime": "2026-12-27T02:09:22.005Z",
+    "duration": 88.80400000000003,
+    "expected": 0,
     "skipped": 0,
-    "unexpected": 1,
+    "unexpected": 0,
     "flaky": 0
   }
 }

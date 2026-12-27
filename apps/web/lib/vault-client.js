@@ -1,7 +1,7 @@
 'use client';
 // Browser-side vault singleton and React hooks. The vault lives at module level so it stays unlocked
 // across client-side navigation, and is dropped (locked) when the tab closes or reloads.
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Vault } from './vault.js';
 import { IdbAdapter } from './vault-idb.js';
 
@@ -93,8 +93,12 @@ export function useVault() {
   useEffect(() => {
     if (v && vaultSupported()) initVault();
   }, [v]);
+  // Until hydration ends, report "loading" exactly as the server render did.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   let status = 'loading';
-  if (typeof window !== 'undefined' && !vaultSupported()) status = 'unsupported';
+  if (!mounted) status = 'loading';
+  else if (!vaultSupported()) status = 'unsupported';
   else if (v?.initError) status = 'error';
   else if (v) status = v.status();
   return { vault: v, status, version };

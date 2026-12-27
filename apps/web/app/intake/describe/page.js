@@ -7,6 +7,7 @@ import { useI18n } from '@/lib/i18n';
 import { useCase } from '@/lib/store';
 import { api } from '@/lib/api';
 import { canSpeak, speak, stopSpeaking } from '@/lib/speech';
+import { useMounted } from '@/lib/use-mounted';
 import { ErrorNotice } from '@/components/ui/Shell';
 import VoiceInput from '@/components/intake/VoiceInput';
 import { sampleText } from '@/app/sample/sample-text';
@@ -16,6 +17,7 @@ const MAX = 4000;
 
 function Describe() {
   const { t, locale, info } = useI18n();
+  const mounted = useMounted();
   const { state, dispatch } = useCase();
   const router = useRouter();
   const params = useSearchParams();
@@ -75,7 +77,7 @@ function Describe() {
             {t('intake.describe.speak_instead')}
           </Link>
         ) : null}
-        {canSpeak() && text ? (
+        {mounted && canSpeak() && text ? (
           <button
             type="button"
             className="btn ghost"

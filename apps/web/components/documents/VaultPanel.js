@@ -273,7 +273,7 @@ export default function VaultPanel() {
   }, [state.plan]);
   const onError = (e) => setError(errText(t, e));
 
-  if (!vaultSupported()) return <p className="notice warn">{t('documents.vault.unsupported')}</p>;
+  if (status === 'unsupported') return <p className="notice warn">{t('documents.vault.unsupported')}</p>;
   if (status === 'loading') return <p role="status">{t('common.loading')}</p>;
   if (status === 'error') return <p className="notice error">{t('documents.vault.error.corrupt')}</p>;
   if (status === 'none')

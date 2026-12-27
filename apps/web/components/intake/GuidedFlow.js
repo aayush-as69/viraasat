@@ -8,6 +8,7 @@ import { useI18n } from '@/lib/i18n';
 import { useCase } from '@/lib/store';
 import { api } from '@/lib/api';
 import { canSpeak, speak, stopSpeaking } from '@/lib/speech';
+import { useMounted } from '@/lib/use-mounted';
 import Icon from '@/components/ui/Icon';
 import { ErrorNotice } from '@/components/ui/Shell';
 import * as G from '@/lib/guided-flow';
@@ -32,6 +33,7 @@ function Choice({ pressed, onClick, children, sub, icon }) {
 
 export default function GuidedFlow() {
   const { t, pick, info } = useI18n();
+  const mounted = useMounted();
   const { state, dispatch } = useCase();
   const router = useRouter();
   const params = useSearchParams();
@@ -408,7 +410,7 @@ export default function GuidedFlow() {
         </div>
       </div>
       {hasHelp && step !== 'finish' ? <p className="iq-explain">{help}</p> : null}
-      {canSpeak() && step !== 'finish' ? (
+      {mounted && canSpeak() && step !== 'finish' ? (
         <div className="row iq-tools">
           <button
             type="button"

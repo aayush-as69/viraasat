@@ -40,8 +40,20 @@ export function SaveState() {
   return (
     <span className="status-line" role="status" aria-live="polite">
       <span className={`dot ${online ? '' : 'off'}`} aria-hidden="true" />
-      <span className="hide-narrow">{t(key)}</span>
+      <span className={online ? 'hide-narrow' : 'sr-only'}>{t(key)}</span>
     </span>
+  );
+}
+
+/** Offline notice in words, on every screen width. The status line above announces it to screen readers. */
+export function OfflineBanner() {
+  const { t } = useI18n();
+  const { online } = useCase();
+  if (online) return null;
+  return (
+    <div className="offline-banner" aria-hidden="true">
+      {t('state.offline')}
+    </div>
   );
 }
 

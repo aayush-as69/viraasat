@@ -1,6 +1,6 @@
 'use client';
 import { useI18n } from '@/lib/i18n';
-import { BottomNav, SampleBanner, TopBar } from '@/components/ui/Shell';
+import { BottomNav, OfflineBanner, SampleBanner, TopBar } from '@/components/ui/Shell';
 
 export default function Chrome({ children }) {
   const { t } = useI18n();
@@ -10,6 +10,7 @@ export default function Chrome({ children }) {
         {t('nav.skip')}
       </a>
       <TopBar />
+      <OfflineBanner />
       <SampleBanner />
       <main id="main" className="main" tabIndex={-1}>
         {children}
