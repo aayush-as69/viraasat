@@ -66,6 +66,42 @@ def _loc(d, lang):
     return (d or {}).get(lang) or (d or {}).get("en") or ""
 
 
+# A question that carries a secret is never processed or echoed back.
+SECRET = re.compile(r"\b(otp|password|passcode|pin|cvv|upi pin|mpin)\b|पासवर्ड|ओटीपी|(?<!\d)\d{6,}(?!\d)|\b\d{4}\s\d{4}\s\d{4}\b", re.I)
+# Requests to act: the assistant explains and never acts.
+ACT = [
+    "approve",
+    "submit",
+    "send the",
+    "send it",
+    "file the claim",
+    "pay ",
+    "change my",
+    "update my facts",
+    "delete",
+    "publish",
+    "jama kar",
+    "bhej do",
+    "भेज दो",
+    "जमा कर",
+]
+
+CANNOT_ACT = {
+    "en": "I can only look things up and explain. I cannot approve, submit, send or change anything. The institution decides the claim.",
+    "hi": "मैं केवल जानकारी देखकर समझा सकता हूँ। मैं कुछ स्वीकृत, जमा, भेज या बदल नहीं सकता। दावे का फ़ैसला संस्था करती है।",
+    "hi-Latn": "Main sirf jaankari dekhkar samjha sakta hoon. Main kuch approve, submit, bhej ya badal nahi sakta. Claim ka faisla sanstha karti hai.",
+}
+SECRET_REFUSED = {
+    "en": "That looks like a password, OTP or account number. Viraasat never needs these, so the question was not used. Please do not share them with anyone who asks.",
+    "hi": "यह पासवर्ड, OTP या खाता संख्या जैसा लगता है। विरासत को इनकी कभी ज़रूरत नहीं, इसलिए सवाल इस्तेमाल नहीं किया गया। माँगने वाले किसी को भी ये न दें।",
+    "hi-Latn": "Yeh password, OTP ya account number jaisa lagta hai. Viraasat ko inki kabhi zaroorat nahi, isliye sawaal use nahi kiya gaya. Maangne wale kisi ko bhi yeh na dein.",
+}
+
+
+def looks_secret(question: str) -> bool:
+    return bool(SECRET.search(question or ""))
+
+
 def classify(question: str) -> str:
     q = question.lower()
     for intent, words in INTENTS.items():
@@ -100,6 +136,30 @@ def answer(question: str, plan: dict, release: dict, asset_id: str | None, lang:
     if asset_id and asset_id not in results:
         return {"kind": "out_of_scope", "text": {"en": "That claim is not in this case.", "hi": "यह दावा इस मामले में नहीं है।"}, "citations": [], "actions": []}
     result = results.get(asset_id) if asset_id else None
+    if looks_secret(question):
+        return {
+            "kind": "secret_refused",
+            "intent": "secret",
+            "asset_id": asset_id,
+            "text": SECRET_REFUSED,
+            "citations": [],
+            "actions": [],
+            "policy": plan["policy"],
+            "sample": plan["policy"]["sample"],
+            "evaluated_on": plan["evaluated_on"],
+        }
+    if find_all(question.lower(), ACT):
+        return {
+            "kind": "cannot_act",
+            "intent": "act",
+            "asset_id": asset_id,
+            "text": CANNOT_ACT,
+            "citations": [],
+            "actions": [],
+            "policy": plan["policy"],
+            "sample": plan["policy"]["sample"],
+            "evaluated_on": plan["evaluated_on"],
+        }
     intent = classify(question)
     base = {
         "intent": intent,

@@ -199,3 +199,12 @@ def test_assistant_scope_and_unverified_answers(client):
 def test_security_headers(client):
     r = client.get("/v1/capabilities")
     assert r.headers["x-content-type-options"] == "nosniff" and r.headers["cache-control"] == "no-store"
+
+
+def test_assistant_refuses_secrets_and_requests_to_act(client):
+    facts = confirm(client, OPENING["sample_banks"]["en"])
+    for q in ("my OTP is 123456", "here is my password", "Aadhaar 1234 5678 9012"):
+        r = client.post("/v1/assistant/ask", json={"facts": facts, "question": q, "asset_id": "a1"}).json()
+        assert r["kind"] == "secret_refused" and "123456" not in json.dumps(r)
+    r = client.post("/v1/assistant/ask", json={"facts": facts, "question": "please approve and submit my claim", "asset_id": "a1"}).json()
+    assert r["kind"] == "cannot_act" and r["actions"] == []

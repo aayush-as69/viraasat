@@ -13,6 +13,7 @@ import { canSpeak, hasVoice, speak, stopSpeaking } from '@/lib/speech';
 import { aiAvailability, apiLang, matchedFacts, speakableText } from './ask-logic';
 import './ask.css';
 
+const SECRET = /\b(otp|password|passcode|pin|cvv|mpin)\b|पासवर्ड|ओटीपी|(?<!\d)\d{6,}(?!\d)|\b\d{4}\s\d{4}\s\d{4}\b/i;
 const SUGGESTIONS = ['why', 'missing', 'documents', 'forms', 'sources', 'whatif'];
 
 export default function AskPanel({ assetId }) {
@@ -43,6 +44,12 @@ export default function AskPanel({ assetId }) {
     const text = (q || '').trim();
     if (!text || busy) return;
     const id = `${Date.now()}-${history.length}`;
+    if (SECRET.test(text)) {
+      // Never send or keep a question that carries a password, OTP or long number.
+      setHistory((h) => [...h, { id, question: t('ask.secret_masked'), answer: { kind: 'secret_refused', text: { en: t('ask.secret_refused') } } }]);
+      setQuestion('');
+      return;
+    }
     setBusy(true);
     setHistory((h) => [...h, { id, question: text }]);
     try {
@@ -246,6 +253,8 @@ function Answer({ answer }) {
           <p>{pick(answer.text) || t('ask.none_listed')}</p>
           <CitationChips ids={answer.citations} sources={sources} releaseId={releaseId} />
         </>
+      ) : answer.kind === 'secret_refused' || answer.kind === 'cannot_act' ? (
+        <p className="notice warn" role="note">{pick(answer.text)}</p>
       ) : answer.kind === 'whatif' ? (
         <>
           <p>{pick(answer.text)}</p>
