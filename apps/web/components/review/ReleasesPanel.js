@@ -126,6 +126,8 @@ export default function ReleasesPanel({ user, onLoaded }) {
                         key={mv.to}
                         type="button"
                         className={`btn ${mv.to === 'rolled_back' || mv.to === 'suspended' ? 'danger' : mv.to === 'approved' ? 'primary' : ''}`}
+                        disabled={Boolean(mv.blockedReason)}
+                        title={mv.blockedReason ? t(`review.blocked.${mv.blockedReason}`) : undefined}
                         onClick={() => {
                           setNote('');
                           setPending({ release_id: rel.release_id, version: v.version, to: mv.to, mode: v.mode });
@@ -134,6 +136,7 @@ export default function ReleasesPanel({ user, onLoaded }) {
                         {t(`review.move.${v.status}_${mv.to}`)}
                       </button>
                     ))}
+                    {moves.some((mv) => mv.blockedReason) ? <p className="small muted" style={{ margin: 0 }}>{t('review.blocked.own_work')}</p> : null}
                   </div>
                 ) : null}
               </section>
