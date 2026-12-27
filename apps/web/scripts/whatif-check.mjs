@@ -1,0 +1,44 @@
+// Run a what-if on the sample case at phone width and confirm the real plan is untouched.
+import { chromium } from '@playwright/test';
+const b = await chromium.launch({ executablePath: '/root/tools/chromium/chromium-bin', args: ['--no-sandbox', '--no-zygote', '--disable-gpu', '--use-gl=disabled', '--disable-software-rasterizer'] });
+const p = await b.newPage({ viewport: { width: Number(process.env.W || 390), height: 844 } });
+const errs = [];
+p.on('console', (m) => m.type() === 'error' && errs.push(m.text().slice(0, 300)));
+p.on('pageerror', (e) => errs.push('PAGEERROR ' + e.message.slice(0, 300)));
+await p.goto('http://localhost:3000/sample', { waitUntil: 'networkidle' });
+await p.waitForURL('**/review');
+for (let i = 0; i < 20; i++) {
+  const btn = p.locator('.prop:not(.decided) .prop-actions .btn.primary').first();
+  if (!(await btn.count())) break;
+  await btn.click();
+}
+await p.locator('.confirm-bar .btn.primary').click();
+await p.waitForURL('**/home');
+await p.waitForTimeout(1500);
+const before = await p.evaluate(() => document.body.innerText.length);
+await p.evaluate(() => window.next.router.push('/claims/a1'));
+await p.waitForTimeout(2500);
+await p.getByRole('link', { name: 'What if?' }).first().click();
+await p.waitForURL('**/compare**');
+await p.waitForTimeout(1500);
+await p.locator('label', { hasText: 'What to change' }).locator('select').selectOption('nomination');
+await p.locator('label', { hasText: 'Change it to' }).locator('select').selectOption('absent');
+await p.getByRole('button', { name: 'Add this change' }).click();
+await p.locator('label', { hasText: 'What to change' }).locator('select').selectOption('amount');
+await p.locator('label', { hasText: 'Amount in rupees' }).locator('input').fill('200000');
+await p.getByRole('button', { name: 'Add this change' }).click();
+await p.locator('label', { hasText: 'What to change' }).locator('select').selectOption('holding');
+await p.locator('label', { hasText: 'Change it to' }).locator('select').selectOption('sole');
+await p.getByRole('button', { name: 'Add this change' }).click();
+await p.getByRole('button', { name: 'Compare' }).click();
+await p.waitForSelector('#wi-result', { timeout: 20000 });
+await p.waitForTimeout(500);
+const txt = await p.evaluate(() => document.querySelector('#wi-result').parentElement.innerText);
+console.log(txt.slice(0, 700));
+await p.screenshot({ path: '/tmp/whatif.png', fullPage: true });
+await p.evaluate(() => window.next.router.push('/claims/a1'));
+await p.waitForTimeout(2500);
+const after = await p.evaluate(() => document.body.innerText);
+console.log('REAL PLAN STILL:', (after.match(/Next step\s*\n+([^\n]+)/i) || [, '?'])[1]);
+await b.close();
+console.log(JSON.stringify(errs, null, 1));

@@ -133,7 +133,7 @@ describe('pick()', () => {
 
 // Screens whose strings live in an area file under their own route name.
 const EXTRA_PREFIXES = {
-  claims: ['product', 'assets', 'fact'],
+  claims: ['product', 'assets', 'fact', 'whatif'],
   documents: ['visit'],
   intake: ['resume'],
   letters: ['reminders'],
