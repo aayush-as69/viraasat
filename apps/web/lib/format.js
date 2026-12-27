@@ -23,7 +23,7 @@ export function fromDevanagariDigits(s) {
 }
 
 // Devanagari digits only on request ({digits: 'deva'}); Latin digits are the default in every locale.
-function useDeva(_locale, opts) {
+function wantsDevanagari(_locale, opts) {
   return opts?.digits === 'deva';
 }
 
@@ -53,7 +53,7 @@ export function formatPaise(paise, locale = 'en', opts = {}) {
   const rupees = p / 100n;
   const rem = p % 100n;
   let out = '₹' + groupIndian(rupees.toString()) + (rem === 0n ? '' : '.' + rem.toString().padStart(2, '0'));
-  if (useDeva(locale, opts)) out = toDevanagariDigits(out);
+  if (wantsDevanagari(locale, opts)) out = toDevanagariDigits(out);
   return out;
 }
 
@@ -87,7 +87,7 @@ export function formatLakhCrore(paise, locale = 'en', opts = {}) {
   const num = trimDecimal(groupIndian((hundredths / 100n).toString()), hundredths % 100n, 2);
   let text = `₹${num} ${word(locale, unitKey)}`;
   if (!exact) text = word(locale, 'about').replace('{amount}', text);
-  if (useDeva(locale, opts)) text = toDevanagariDigits(text);
+  if (wantsDevanagari(locale, opts)) text = toDevanagariDigits(text);
   return text;
 }
 

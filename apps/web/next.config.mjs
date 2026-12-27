@@ -24,7 +24,7 @@ const securityHeaders = [
   },
 ];
 
-export default {
+const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   async rewrites() {
@@ -39,3 +39,5 @@ export default {
     ];
   },
 };
+
+export default nextConfig;

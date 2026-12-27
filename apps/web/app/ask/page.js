@@ -1,7 +1,7 @@
 'use client';
 // Questions: pick one claim and ask about it, plus a summary of the family's own progress across claims.
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { useCase } from '@/lib/store';
 import AskPanel from '@/components/ask/AskPanel';
@@ -13,7 +13,7 @@ import '@/components/ask/ask.css';
 export default function AskPage() {
   const { t, pick } = useI18n();
   const { state, evaluating, evalError } = useCase();
-  const results = state.plan?.results || [];
+  const results = useMemo(() => state.plan?.results || [], [state.plan]);
   const [assetId, setAssetId] = useState(null);
 
   useEffect(() => {

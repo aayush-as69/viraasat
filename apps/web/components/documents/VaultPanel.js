@@ -247,6 +247,8 @@ function FileRow({ f, items, onError }) {
               </a>
             </object>
           ) : (
+            // A decrypted file is shown from a short-lived blob URL, which next/image cannot load.
+            // eslint-disable-next-line @next/next/no-img-element
             <img src={url} alt={t('documents.vault.image_alt', { name: f.name })} style={{ maxWidth: '100%', transform: `rotate(${f.rotation || 0}deg)` }} />
           )}
           <button type="button" className="btn ghost small" onClick={() => (URL.revokeObjectURL(url), setUrl(''))}>
