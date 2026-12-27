@@ -67,9 +67,6 @@
 .prop-actions { gap: 8px; margin-top: 8px; }
 .prop-actions .btn { min-height: 44px; padding: 6px 14px; flex: 1 1 auto; }
 .decision-line { margin: 8px 0 0; font-weight: 700; }
-.seg { display: flex; flex-wrap: wrap; gap: 6px; }
-.seg button { min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font: inherit; cursor: pointer; color: var(--ink); }
-.seg button[aria-pressed='true'] { border-color: var(--ink); background: var(--sage); font-weight: 700; }
 .confirm-bar { position: sticky; bottom: calc(var(--nav-h) + 8px); z-index: 10; background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1); }
 @media (min-width: 900px) { .confirm-bar { bottom: 12px; } }
 .headline p { font-size: 1.1rem; margin: 0 0 0.5em; }

@@ -167,3 +167,16 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink); }
   .mobile-only { display: none !important; }
 }
 @media (min-width: 560px) { .hide-narrow { display: inline; } }
+
+.info-page h2 { margin-bottom: 0; }
+.link-list { padding-left: 1.1em; display: grid; gap: 8px; }
+.link-list a { min-height: 44px; display: inline-flex; align-items: center; }
+.glossary { display: grid; gap: 14px; margin: 0; }
+.glossary dt { font-weight: 700; }
+.glossary dd { margin: 4px 0 0; }
+.coverage-row { display: grid; gap: 4px; }
+
+/* Segmented choice buttons, shared by forms and filters. */
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font: inherit; cursor: pointer; color: var(--ink); }
+.seg button[aria-pressed='true'] { border-color: var(--ink); background: var(--sage); font-weight: 700; }

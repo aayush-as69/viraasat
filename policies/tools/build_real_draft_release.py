@@ -233,12 +233,13 @@ def build():
         "approvals": [],
         "verification": {"last_full_review": None, "max_age_days": 180},
         "institutions": [
-            {"id": "sbi", "name": T("State Bank of India", "भारतीय स्टेट बैंक"), "research_status": "source_inaccessible", "citations": ["c-sbi-claim-forms"]},
-            {"id": "hdfc", "name": T("HDFC Bank", "एचडीएफसी बैंक"), "research_status": "source_inaccessible", "citations": ["c-hdfc-process"]},
+            {"id": "sbi", "name": T("State Bank of India", "भारतीय स्टेट बैंक"), "research_status": "source_inaccessible", "categories": ["bank_savings", "deposit"], "citations": ["c-sbi-claim-forms"]},
+            {"id": "hdfc", "name": T("HDFC Bank", "एचडीएफसी बैंक"), "research_status": "source_inaccessible", "categories": ["bank_savings", "deposit"], "citations": ["c-hdfc-process"]},
             {
                 "id": "icici",
                 "name": T("ICICI Bank", "आईसीआईसीआई बैंक"),
                 "research_status": "draft_awaiting_review",
+                "categories": ["bank_savings", "deposit"],
                 "citations": ["c-icici-claims-page", "c-icici-policy-pdf"],
             },
         ]

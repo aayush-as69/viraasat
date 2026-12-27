@@ -25,6 +25,10 @@
     "hi": "भारतीय स्टेट बैंक"
    },
    "research_status": "source_inaccessible",
+   "categories": [
+    "bank_savings",
+    "deposit"
+   ],
    "citations": [
     "c-sbi-claim-forms"
    ]
@@ -36,6 +40,10 @@
     "hi": "एचडीएफसी बैंक"
    },
    "research_status": "source_inaccessible",
+   "categories": [
+    "bank_savings",
+    "deposit"
+   ],
    "citations": [
     "c-hdfc-process"
    ]
@@ -47,6 +55,10 @@
     "hi": "आईसीआईसीआई बैंक"
    },
    "research_status": "draft_awaiting_review",
+   "categories": [
+    "bank_savings",
+    "deposit"
+   ],
    "citations": [
     "c-icici-claims-page",
     "c-icici-policy-pdf"
