@@ -174,3 +174,11 @@ export function todayIso(now = new Date()) {
   const d = String(now.getDate()).padStart(2, '0');
   return `${y}-${mo}-${d}`;
 }
+
+export function formatTime(iso, locale = 'en') {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const tag = locale === 'hi' ? 'hi-IN' : 'en-IN';
+  return d.toLocaleString(tag, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+}
