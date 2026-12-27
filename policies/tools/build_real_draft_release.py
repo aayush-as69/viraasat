@@ -25,6 +25,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import real_categories as RC
+
 OUT = Path(__file__).resolve().parents[1] / "releases" / "in-banks-2026.0-draft.json"
 CHECKED = "2026-12-26"
 
@@ -216,6 +218,9 @@ def build():
                 "research_notes": "Whether the amount is per account or across accounts, and on which date, is not confirmed. Do not approve until resolved.",
             },
         ]
+    citations += RC.CITATIONS
+    docs.update(RC.DOCS)
+    rules += RC.rules()
     return {
         "schema": "viraasat.policy-release/1",
         "release_id": "in-banks-2026.0-draft",
@@ -223,7 +228,7 @@ def build():
         "mode": "real",
         "status": "draft",
         "jurisdiction": "IN",
-        "title": T("Named banks · research draft (not reviewed)", "नामित बैंक · शोध मसौदा (समीक्षा नहीं हुई)"),
+        "title": T("Named institutions · research draft (not reviewed)", "नामित संस्थाएँ · शोध मसौदा (समीक्षा नहीं हुई)"),
         "authors": ["viraasat-build-agent"],
         "approvals": [],
         "verification": {"last_full_review": None, "max_age_days": 180},
@@ -236,7 +241,8 @@ def build():
                 "research_status": "draft_awaiting_review",
                 "citations": ["c-icici-claims-page", "c-icici-policy-pdf"],
             },
-        ],
+        ]
+        + RC.INSTITUTIONS,
         "citations": citations,
         "figures": {
             "fig-icici-threshold": {
@@ -246,6 +252,7 @@ def build():
                 "label": T("ICICI Bank amount separating the two no-representation document sets (draft, basis unconfirmed)"),
                 "citations": cite,
             },
+            **RC.FIGURES,
         },
         "aggregates": {},
         "documents": docs,

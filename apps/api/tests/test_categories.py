@@ -300,3 +300,29 @@ def test_ppf_alone_is_not_assumed_to_be_post_office():
     from viraasat.intake.extractor import extract
 
     assert all(a["category"] != "post_office" for a in extract("Unka PPF bhi tha.")["assets"])
+
+
+@pytest.mark.parametrize(
+    "inst,cat,product,coverage",
+    [
+        ("lic", "life_insurance", "term", "research_pending"),
+        ("epfo", "epf_pension", "provident_fund", "research_pending"),
+        ("cdsl-dp", "demat", "demat_account", "research_pending"),
+        ("amc-statement", "mutual_fund", "folio", "research_pending"),
+        ("indiapost", "post_office", "nsc", "research_pending"),
+        ("nfbs", "government_benefit", "nfbs", "research_pending"),
+    ],
+)
+def test_real_research_drafts_never_show_a_procedure(draft, inst, cat, product, coverage):
+    r = evaluate(case(asset("x", inst, cat, product, holding=P("sole"), nomination=nominees("p_mother"))), draft, AS_OF)["results"][0]
+    assert r["status"] != "supported_procedure"
+    assert r["checklist"] == [] and r["forms"] == []
+    assert r["coverage"] == coverage, r["coverage"]
+
+
+def test_research_draft_records_inaccessible_sources_without_check_dates(draft):
+    for c in draft["citations"]:
+        if c["check_status"] == "inaccessible":
+            assert c["last_checked"] is None
+        assert c["review_state"] == "unreviewed"
+    assert not draft.get("approvals")

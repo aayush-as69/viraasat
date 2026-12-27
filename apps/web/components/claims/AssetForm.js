@@ -74,6 +74,8 @@ export default function AssetForm({ assetId, initialCategory }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const cat = useMemo(() => cats?.categories?.find((c) => c.id === form?.category), [cats, form?.category]);
   const institutions = useMemo(() => (capabilities?.releases || []).find((r) => r.release_id === state.releaseId)?.institutions || [], [capabilities, state.releaseId]);
+  const forCategory = useMemo(() => institutions.filter((i) => !i.categories || i.categories.includes(form?.category)), [institutions, form?.category]);
+  const listedIds = useMemo(() => new Set(forCategory.map((i) => i.id)), [forCategory]);
 
   if (!state.facts) return <p>{t('claims.detail.no_facts')}</p>;
   if (!cats) return <Loading />;
@@ -155,19 +157,31 @@ export default function AssetForm({ assetId, initialCategory }) {
         </select>
       </label>
       {cat?.product_required?.includes(form.product) && cat.product_question ? <p className="small notice warn">{pick(cat.product_question)}</p> : null}
-      <label>
-        {t('assets.institution')}
-        <input list="inst-list" value={form.institution?.name || ''} maxLength={120} onChange={(e) => {
-          const name = e.target.value;
-          const hit = institutions.find((i) => pick(i.name) === name || i.name.en === name);
-          set({ institution: { id: hit ? hit.id : name.trim() ? 'other' : 'unknown', name } });
-        }} placeholder={t('assets.institution_hint')} />
-        <datalist id="inst-list">
-          {institutions.map((i) => (
-            <option key={i.id} value={pick(i.name)} />
-          ))}
-        </datalist>
-      </label>
+      <fieldset className="fieldset">
+        <legend>{t('assets.institution')}</legend>
+        {forCategory.length ? (
+          <div className="choice-list">
+            {forCategory.map((i) => (
+              <label key={i.id} className="choice">
+                <input type="radio" name="inst" checked={form.institution?.id === i.id} onChange={() => set({ institution: { id: i.id, name: pick(i.name) } })} />
+                <span>{pick(i.name)}</span>
+              </label>
+            ))}
+            <label className="choice">
+              <input type="radio" name="inst" checked={!listedIds.has(form.institution?.id)} onChange={() => set({ institution: { id: 'unknown', name: '' } })} />
+              <span>{t('assets.institution_other')}</span>
+            </label>
+          </div>
+        ) : null}
+        {!listedIds.has(form.institution?.id) ? (
+          <input aria-label={t('assets.institution')} value={form.institution?.name || ''} maxLength={120} onChange={(e) => {
+            const name = e.target.value;
+            const hit = institutions.find((i) => pick(i.name) === name || i.name.en === name);
+            set({ institution: { id: hit ? hit.id : name.trim() ? 'other' : 'unknown', name } });
+          }} placeholder={t('assets.institution_hint')} />
+        ) : null}
+        {!forCategory.length ? <p className="small muted">{t('assets.institution_none_listed')}</p> : null}
+      </fieldset>
       <label>
         {t('assets.label')}
         <input value={form.label || ''} maxLength={80} onChange={(e) => set({ label: e.target.value })} placeholder={t('assets.label_hint')} />

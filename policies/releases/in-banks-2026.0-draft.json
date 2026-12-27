@@ -6,8 +6,8 @@
  "status": "draft",
  "jurisdiction": "IN",
  "title": {
-  "en": "Named banks · research draft (not reviewed)",
-  "hi": "नामित बैंक · शोध मसौदा (समीक्षा नहीं हुई)"
+  "en": "Named institutions · research draft (not reviewed)",
+  "hi": "नामित संस्थाएँ · शोध मसौदा (समीक्षा नहीं हुई)"
  },
  "authors": [
   "viraasat-build-agent"
@@ -50,6 +50,109 @@
    "citations": [
     "c-icici-claims-page",
     "c-icici-policy-pdf"
+   ]
+  },
+  {
+   "id": "lic",
+   "name": {
+    "en": "Life Insurance Corporation of India",
+    "hi": "भारतीय जीवन बीमा निगम"
+   },
+   "categories": [
+    "life_insurance"
+   ],
+   "research_status": "draft_awaiting_review",
+   "citations": [
+    "c-lic-claims"
+   ]
+  },
+  {
+   "id": "epfo",
+   "name": {
+    "en": "Employees' Provident Fund Organisation",
+    "hi": "कर्मचारी भविष्य निधि संगठन"
+   },
+   "categories": [
+    "epf_pension"
+   ],
+   "research_status": "draft_awaiting_review",
+   "citations": [
+    "c-epfo-edli-manual",
+    "c-epfo-pension-manual",
+    "c-epfo-home"
+   ]
+  },
+  {
+   "id": "cdsl-dp",
+   "name": {
+    "en": "A depository participant holding the account on CDSL",
+    "hi": "CDSL पर खाता रखने वाला डिपॉज़िटरी प्रतिभागी"
+   },
+   "categories": [
+    "demat"
+   ],
+   "research_status": "draft_awaiting_review",
+   "citations": [
+    "c-sebi-transmission-2026",
+    "c-cdsl-faq"
+   ]
+  },
+  {
+   "id": "nsdl-dp",
+   "name": {
+    "en": "A depository participant holding the account on NSDL",
+    "hi": "NSDL पर खाता रखने वाला डिपॉज़िटरी प्रतिभागी"
+   },
+   "categories": [
+    "demat"
+   ],
+   "research_status": "draft_awaiting_review",
+   "citations": [
+    "c-sebi-transmission-2026"
+   ]
+  },
+  {
+   "id": "amc-statement",
+   "name": {
+    "en": "A mutual fund house (units held as a statement account)",
+    "hi": "म्यूचुअल फ़ंड हाउस (खाता विवरण वाली यूनिट)"
+   },
+   "categories": [
+    "mutual_fund"
+   ],
+   "research_status": "draft_awaiting_review",
+   "citations": [
+    "c-sebi-transmission-2026",
+    "c-amfi-death"
+   ]
+  },
+  {
+   "id": "indiapost",
+   "name": {
+    "en": "India Post",
+    "hi": "भारतीय डाक"
+   },
+   "categories": [
+    "post_office"
+   ],
+   "research_status": "source_inaccessible",
+   "citations": [
+    "c-indiapost-form"
+   ]
+  },
+  {
+   "id": "nfbs",
+   "name": {
+    "en": "National Family Benefit Scheme (through the state's social welfare office)",
+    "hi": "राष्ट्रीय पारिवारिक लाभ योजना (राज्य के समाज कल्याण कार्यालय के ज़रिए)"
+   },
+   "categories": [
+    "government_benefit"
+   ],
+   "role": "administrator",
+   "research_status": "research_pending",
+   "citations": [
+    "c-pib-nfbs"
    ]
   }
  ],
@@ -124,6 +227,141 @@
    "review_state": "unreviewed",
    "passage_permission": "original_explanation",
    "check_note": "Not retrievable from the build environment on 2026-12-26."
+  },
+  {
+   "id": "c-lic-claims",
+   "publisher": "Life Insurance Corporation of India",
+   "title": "Claims settlement requirements",
+   "url": "https://licindia.in/en/claims-settlement-requirements",
+   "locator": "Death claim section",
+   "effective_date": null,
+   "last_checked": "2026-12-27",
+   "check_status": "checked",
+   "review_state": "unreviewed",
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Viraasat's summary for a reviewer to verify: Claim Form A, a death register extract, the original policy, age proof if age was not admitted, and evidence of title when the policy is not nominated, assigned or under the Married Women's Property Act. For a death within three years of the risk date or revival, the page says to contact the servicing branch."
+   },
+   "check_note": "Read through an automated fetch that returned a summary, not the raw page. A reviewer must read the source itself."
+  },
+  {
+   "id": "c-epfo-edli-manual",
+   "publisher": "Employees' Provident Fund Organisation",
+   "title": "Manual of Accounting Procedure on the EDLI Scheme, 1976 (revised, CBT 236th meeting, 30.11.2024)",
+   "url": "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/research/manuals/edli-manual.pdf",
+   "locator": "Sections 4.1 to 5.4",
+   "effective_date": null,
+   "last_checked": "2026-12-27",
+   "check_status": "checked",
+   "review_state": "unreviewed",
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Viraasat's summary for a reviewer to verify: death claims use Form 5(IF) or the Composite Claim Form, which also covers Form 20 and Form 10-D; a valid nomination comes first, otherwise family members in equal shares with stated exclusions; the form has an employer attestation field."
+   },
+   "check_note": "Read through an automated fetch that returned a summary, not the raw page. A reviewer must read the source itself. Only the first 100,000 of about 120,000 characters were read."
+  },
+  {
+   "id": "c-epfo-pension-manual",
+   "publisher": "Employees' Provident Fund Organisation",
+   "title": "Pension manual (dated 15-11-2024)",
+   "url": "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/research/manuals/pension-manual.pdf",
+   "locator": "Paras 2.9 to 2.13",
+   "effective_date": null,
+   "last_checked": "2026-12-27",
+   "check_status": "checked",
+   "review_state": "unreviewed",
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Viraasat's summary for a reviewer to verify: widow or widower pension with children's pension, then orphan pension, then nominee pension where there is no eligible family, then dependent parent pension."
+   },
+   "check_note": "Read through an automated fetch that returned a summary, not the raw page. A reviewer must read the source itself. The claim documents chapter was not reached."
+  },
+  {
+   "id": "c-epfo-home",
+   "publisher": "Employees' Provident Fund Organisation",
+   "title": "EPFO home page",
+   "url": "https://www.epfo.gov.in/",
+   "locator": null,
+   "effective_date": null,
+   "last_checked": null,
+   "check_status": "inaccessible",
+   "review_state": "unreviewed",
+   "passage_permission": "original_explanation",
+   "check_note": "Not retrievable from the build environment on 2026-12-27 (client error)."
+  },
+  {
+   "id": "c-sebi-transmission-2026",
+   "publisher": "Securities and Exchange Board of India",
+   "title": "Simplification and standardisation of the framework for transmission of securities (circular dated 23 July 2026)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784869499027.pdf",
+   "locator": "Paras 3, 4, 6 and 7",
+   "effective_date": "2026-08-22",
+   "last_checked": "2026-12-27",
+   "check_status": "checked",
+   "review_state": "unreviewed",
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Viraasat's summary for a reviewer to verify: a nominee files the transmission request with the client master list, a death certificate and the statement of holding; a surviving joint holder needs only the death certificate; legal heirs without a nominee follow one of three routes by value, with an indemnity and an affidavit-cum-no-objection in the middle band and a court or authority document above it. The intermediary is asked to finish within 21 days of complete documents."
+   },
+   "check_note": "Read through an automated fetch that returned a summary, not the raw page. A reviewer must read the source itself."
+  },
+  {
+   "id": "c-amfi-death",
+   "publisher": "Association of Mutual Funds in India",
+   "title": "Transmission on death of unitholder",
+   "url": "https://www.amfiindia.com/investor/become-mf-distributor?zoneName=deathOfUnitHolder",
+   "locator": "Forms list",
+   "effective_date": null,
+   "last_checked": "2026-12-27",
+   "check_status": "checked",
+   "review_state": "unreviewed",
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Viraasat's summary for a reviewer to verify: the page lists standard transmission forms and annexures (indemnity, affidavit-cum-no-objection, bank attestation) and points to a documents ready reckoner that was not read."
+   },
+   "check_note": "Read through an automated fetch that returned a summary, not the raw page. A reviewer must read the source itself."
+  },
+  {
+   "id": "c-cdsl-faq",
+   "publisher": "Central Depository Services (India) Limited",
+   "title": "Demat the CDSL way, part IX: Transmission (FAQ, 2025)",
+   "url": "https://www.cdslindia.com/downloads/Investors/FAQs/09%20Demat%20CDSL%20Way%20-%20IX%20-%20Transmission%20-2025.pdf",
+   "locator": null,
+   "effective_date": null,
+   "last_checked": null,
+   "check_status": "inaccessible",
+   "review_state": "unreviewed",
+   "passage_permission": "original_explanation",
+   "check_note": "Refused by the site's robots rules on 2026-12-27. Not read."
+  },
+  {
+   "id": "c-indiapost-form",
+   "publisher": "India Post",
+   "title": "Application for settlement of deceased claim case",
+   "url": "https://www.indiapost.gov.in/api/documents/file/application-for-settlement-of-deceased-claim-case-20250816-7be2c7",
+   "locator": null,
+   "effective_date": null,
+   "last_checked": null,
+   "check_status": "inaccessible",
+   "review_state": "unreviewed",
+   "passage_permission": "original_explanation",
+   "check_note": "Refused by the site's robots rules on 2026-12-27. Not read."
+  },
+  {
+   "id": "c-pib-nfbs",
+   "publisher": "Press Information Bureau (Ministry of Rural Development)",
+   "title": "Release on the National Family Benefit Scheme, 28 July 2026",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2290671&lang=2&reg=48",
+   "locator": "Lok Sabha written reply",
+   "effective_date": null,
+   "last_checked": "2026-12-27",
+   "check_status": "checked",
+   "review_state": "unreviewed",
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Viraasat's summary: the release gives state-wise funds and beneficiary caps only. It does not state individual eligibility, the amount per family or how to apply."
+   },
+   "check_note": "Read through an automated fetch that returned a summary, not the raw page. A reviewer must read the source itself. Not enough to describe a procedure."
   }
  ],
  "figures": {
@@ -136,6 +374,26 @@
    },
    "citations": [
     "c-icici-claims-page"
+   ]
+  },
+  "fig-sebi-demat-simplified": {
+   "paise": 300000000,
+   "kind": "institution_threshold",
+   "label": {
+    "en": "Simplified documents limit for demat holdings, as summarised from the SEBI circular (unchecked)"
+   },
+   "citations": [
+    "c-sebi-transmission-2026"
+   ]
+  },
+  "fig-sebi-demat-qtp": {
+   "paise": 3000000,
+   "kind": "institution_threshold",
+   "label": {
+    "en": "Lowest-value route limit for demat holdings, as summarised from the SEBI circular (unchecked)"
+   },
+   "citations": [
+    "c-sebi-transmission-2026"
    ]
   }
  },
@@ -237,6 +495,104 @@
    },
    "form": "not_specified",
    "concerns": "claimant"
+  },
+  "lic-claim-form-a": {
+   "name": {
+    "en": "LIC Claim Form A (claimant's statement)"
+   },
+   "form": "original",
+   "concerns": "claimant"
+  },
+  "death-register-extract": {
+   "name": {
+    "en": "Certified extract from the death register"
+   },
+   "form": "not_specified",
+   "concerns": "deceased"
+  },
+  "policy-document": {
+   "name": {
+    "en": "Original policy document"
+   },
+   "form": "original",
+   "concerns": "account"
+  },
+  "age-proof-deceased": {
+   "name": {
+    "en": "Proof of age of the person who died (if not already admitted)"
+   },
+   "form": "not_specified",
+   "concerns": "deceased"
+  },
+  "title-evidence": {
+   "name": {
+    "en": "Evidence of title to the estate (such as a succession certificate)"
+   },
+   "form": "not_specified",
+   "concerns": "claimant"
+  },
+  "epfo-composite-claim-form": {
+   "name": {
+    "en": "EPFO Composite Claim Form (death)"
+   },
+   "form": "original",
+   "concerns": "claimant"
+  },
+  "joint-photo-claimants": {
+   "name": {
+    "en": "Joint photograph of all claimants"
+   },
+   "form": "original",
+   "concerns": "claimant"
+  },
+  "children-birth-proof": {
+   "name": {
+    "en": "Date of birth proof of children claiming pension"
+   },
+   "form": "not_specified",
+   "concerns": "claimant"
+  },
+  "cancelled-cheque": {
+   "name": {
+    "en": "Cancelled cheque or attested first page of the bank passbook"
+   },
+   "form": "not_specified",
+   "concerns": "claimant"
+  },
+  "transmission-request": {
+   "name": {
+    "en": "Standard transmission request form"
+   },
+   "form": "original",
+   "concerns": "claimant"
+  },
+  "client-master-list": {
+   "name": {
+    "en": "Client master list of the claimant's own demat account"
+   },
+   "form": "not_specified",
+   "concerns": "claimant"
+  },
+  "statement-of-holding": {
+   "name": {
+    "en": "Statement of account or holding of the deceased"
+   },
+   "form": "not_specified",
+   "concerns": "account"
+  },
+  "indemnity-notarised": {
+   "name": {
+    "en": "Notarised indemnity bond"
+   },
+   "form": "original",
+   "concerns": "claimant"
+  },
+  "affidavit-noc-heirs": {
+   "name": {
+    "en": "Notarised affidavit-cum-no-objection from all legal heirs"
+   },
+   "form": "original",
+   "concerns": "other_heirs"
   }
  },
  "forms": {},
@@ -667,6 +1023,765 @@
     "fig-icici-threshold"
    ],
    "research_notes": "Whether the amount is per account or across accounts, and on which date, is not confirmed. Do not approve until resolved."
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "lic-nominee",
+   "institution": "lic",
+   "category": "life_insurance",
+   "products": [
+    "term",
+    "endowment",
+    "money_back",
+    "ulip",
+    "policy_unspecified"
+   ],
+   "priority": 20,
+   "citations": [
+    "c-lic-claims"
+   ],
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "present",
+      "fact": "nomination"
+     },
+     {
+      "op": "detail_eq",
+      "detail": "policy_age_band",
+      "value": "3_years_or_more"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "claimant": "nominee",
+    "next_action": {
+     "en": "Draft: the nominee files Claim Form A with the death register extract and the original policy at {institution}."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [
+    {
+     "type": "all_of",
+     "items": [
+      "lic-claim-form-a",
+      "death-register-extract",
+      "policy-document"
+     ]
+    },
+    {
+     "type": "optional",
+     "items": [
+      "age-proof-deceased"
+     ]
+    }
+   ],
+   "research_notes": "The page names Claim Form A without a number; the download is named form 3783. Confirm before review."
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "lic-early-claim",
+   "institution": "lic",
+   "category": "life_insurance",
+   "products": [
+    "term",
+    "endowment",
+    "money_back",
+    "ulip",
+    "policy_unspecified"
+   ],
+   "priority": 15,
+   "citations": [
+    "c-lic-claims"
+   ],
+   "conditions": {
+    "op": "detail_eq",
+    "detail": "policy_age_band",
+    "value": "under_3_years"
+   },
+   "outcome": {
+    "status": "needs_information",
+    "next_action": {
+     "en": "Draft: ask the servicing branch of {institution} for the extra requirements for a claim within three years."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [],
+   "research_notes": "The page does not list the extra requirements for early claims."
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "lic-no-nominee",
+   "institution": "lic",
+   "category": "life_insurance",
+   "products": [
+    "term",
+    "endowment",
+    "money_back",
+    "ulip",
+    "policy_unspecified"
+   ],
+   "priority": 30,
+   "citations": [
+    "c-lic-claims"
+   ],
+   "conditions": {
+    "op": "absent",
+    "fact": "nomination"
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "claimant": "legal_representative",
+    "handoff": "professional",
+    "next_action": {
+     "en": "Draft: {institution} asks for evidence of title to the estate when the policy is not nominated or assigned."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [
+    {
+     "type": "all_of",
+     "items": [
+      "lic-claim-form-a",
+      "death-register-extract",
+      "policy-document",
+      "title-evidence"
+     ]
+    }
+   ]
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "epfo-pf-edli",
+   "institution": "epfo",
+   "category": "epf_pension",
+   "products": [
+    "provident_fund",
+    "linked_insurance"
+   ],
+   "priority": 20,
+   "citations": [
+    "c-epfo-edli-manual"
+   ],
+   "conditions": {
+    "op": "present",
+    "fact": "nomination"
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "claimant": "nominee",
+    "next_action": {
+     "en": "Draft: the nominee files the Composite Claim Form (death), attested by the employer, at {institution}."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [
+    {
+     "type": "all_of",
+     "items": [
+      "epfo-composite-claim-form",
+      "death-certificate",
+      "joint-photo-claimants",
+      "cancelled-cheque"
+     ]
+    }
+   ],
+   "research_notes": "Online filing and Aadhaar-linked routes were not researched. The manual section on documents was read only in part."
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "epfo-pf-family",
+   "institution": "epfo",
+   "category": "epf_pension",
+   "products": [
+    "provident_fund",
+    "linked_insurance"
+   ],
+   "priority": 30,
+   "citations": [
+    "c-epfo-edli-manual"
+   ],
+   "conditions": {
+    "op": "absent",
+    "fact": "nomination"
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "claimant": "legal_heir",
+    "next_action": {
+     "en": "Draft: family members file the Composite Claim Form (death) together at {institution}."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [
+    {
+     "type": "all_of",
+     "items": [
+      "epfo-composite-claim-form",
+      "death-certificate",
+      "joint-photo-claimants",
+      "cancelled-cheque"
+     ]
+    }
+   ],
+   "research_notes": "The exclusions among family members need a reviewer; Viraasat must not decide who is excluded."
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "epfo-family-pension",
+   "institution": "epfo",
+   "category": "epf_pension",
+   "products": [
+    "family_pension"
+   ],
+   "priority": 20,
+   "citations": [
+    "c-epfo-pension-manual",
+    "c-epfo-edli-manual"
+   ],
+   "conditions": {
+    "op": "detail_in",
+    "detail": "pension_claimant_category",
+    "values": [
+     "spouse",
+     "child"
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "Draft: the spouse or child files the pension part (Form 10-D) of the Composite Claim Form at {institution}."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [
+    {
+     "type": "all_of",
+     "items": [
+      "epfo-composite-claim-form",
+      "death-certificate",
+      "cancelled-cheque"
+     ]
+    },
+    {
+     "type": "optional",
+     "items": [
+      "children-birth-proof"
+     ]
+    }
+   ],
+   "research_notes": "The pension manual's document chapter was not reached."
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "cdsl-dp-survivor",
+   "priority": 10,
+   "institution": "cdsl-dp",
+   "category": "demat",
+   "products": [
+    "demat_account"
+   ],
+   "citations": [
+    "c-sebi-transmission-2026"
+   ],
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "eq",
+      "fact": "holding",
+      "value": "joint"
+     },
+     {
+      "op": "present",
+      "fact": "surviving_holders"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "claimant": "surviving_holder",
+    "next_action": {
+     "en": "Draft: the surviving holder asks {institution} to remove the deceased holder's name, with a copy of the death certificate."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [
+    {
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    }
+   ]
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "cdsl-dp-nominee",
+   "priority": 20,
+   "institution": "cdsl-dp",
+   "category": "demat",
+   "products": [
+    "demat_account"
+   ],
+   "citations": [
+    "c-sebi-transmission-2026"
+   ],
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "present",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "claimant": "nominee",
+    "next_action": {
+     "en": "Draft: the nominee sends the standard transmission request to {institution}."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [
+    {
+     "type": "all_of",
+     "items": [
+      "transmission-request",
+      "death-certificate",
+      "statement-of-holding",
+      "client-master-list"
+     ]
+    }
+   ]
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "cdsl-dp-heirs",
+   "priority": 30,
+   "institution": "cdsl-dp",
+   "category": "demat",
+   "products": [
+    "demat_account"
+   ],
+   "citations": [
+    "c-sebi-transmission-2026"
+   ],
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "absent",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     }
+    ]
+   },
+   "outcome": {
+    "status": "professional_review",
+    "claimant": "legal_heir",
+    "handoff": "institution_and_professional",
+    "next_action": {
+     "en": "Draft: ask {institution} which value route applies; the documents differ by the holding's value."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [
+    {
+     "type": "all_of",
+     "items": [
+      "transmission-request",
+      "death-certificate",
+      "statement-of-holding"
+     ]
+    },
+    {
+     "type": "optional",
+     "items": [
+      "indemnity-notarised",
+      "affidavit-noc-heirs"
+     ]
+    }
+   ],
+   "research_notes": "Value routes and their limits come from a model summary of the circular and must be checked against the PDF."
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "nsdl-dp-survivor",
+   "priority": 10,
+   "institution": "nsdl-dp",
+   "category": "demat",
+   "products": [
+    "demat_account"
+   ],
+   "citations": [
+    "c-sebi-transmission-2026"
+   ],
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "eq",
+      "fact": "holding",
+      "value": "joint"
+     },
+     {
+      "op": "present",
+      "fact": "surviving_holders"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "claimant": "surviving_holder",
+    "next_action": {
+     "en": "Draft: the surviving holder asks {institution} to remove the deceased holder's name, with a copy of the death certificate."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [
+    {
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    }
+   ]
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "nsdl-dp-nominee",
+   "priority": 20,
+   "institution": "nsdl-dp",
+   "category": "demat",
+   "products": [
+    "demat_account"
+   ],
+   "citations": [
+    "c-sebi-transmission-2026"
+   ],
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "present",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "claimant": "nominee",
+    "next_action": {
+     "en": "Draft: the nominee sends the standard transmission request to {institution}."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [
+    {
+     "type": "all_of",
+     "items": [
+      "transmission-request",
+      "death-certificate",
+      "statement-of-holding",
+      "client-master-list"
+     ]
+    }
+   ]
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "nsdl-dp-heirs",
+   "priority": 30,
+   "institution": "nsdl-dp",
+   "category": "demat",
+   "products": [
+    "demat_account"
+   ],
+   "citations": [
+    "c-sebi-transmission-2026"
+   ],
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "absent",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     }
+    ]
+   },
+   "outcome": {
+    "status": "professional_review",
+    "claimant": "legal_heir",
+    "handoff": "institution_and_professional",
+    "next_action": {
+     "en": "Draft: ask {institution} which value route applies; the documents differ by the holding's value."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [
+    {
+     "type": "all_of",
+     "items": [
+      "transmission-request",
+      "death-certificate",
+      "statement-of-holding"
+     ]
+    },
+    {
+     "type": "optional",
+     "items": [
+      "indemnity-notarised",
+      "affidavit-noc-heirs"
+     ]
+    }
+   ],
+   "research_notes": "Value routes and their limits come from a model summary of the circular and must be checked against the PDF."
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "amc-statement-survivor",
+   "priority": 10,
+   "institution": "amc-statement",
+   "category": "mutual_fund",
+   "products": [
+    "folio"
+   ],
+   "citations": [
+    "c-sebi-transmission-2026",
+    "c-amfi-death"
+   ],
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "eq",
+      "fact": "holding",
+      "value": "joint"
+     },
+     {
+      "op": "present",
+      "fact": "surviving_holders"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "claimant": "surviving_holder",
+    "next_action": {
+     "en": "Draft: the surviving holder asks {institution} to remove the deceased holder's name, with a copy of the death certificate."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [
+    {
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    }
+   ]
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "amc-statement-nominee",
+   "priority": 20,
+   "institution": "amc-statement",
+   "category": "mutual_fund",
+   "products": [
+    "folio"
+   ],
+   "citations": [
+    "c-sebi-transmission-2026",
+    "c-amfi-death"
+   ],
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "present",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "claimant": "nominee",
+    "next_action": {
+     "en": "Draft: the nominee sends the standard transmission request to {institution}."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [
+    {
+     "type": "all_of",
+     "items": [
+      "transmission-request",
+      "death-certificate",
+      "statement-of-holding"
+     ]
+    }
+   ]
+  },
+  {
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "draft",
+   "id": "amc-statement-heirs",
+   "priority": 30,
+   "institution": "amc-statement",
+   "category": "mutual_fund",
+   "products": [
+    "folio"
+   ],
+   "citations": [
+    "c-sebi-transmission-2026",
+    "c-amfi-death"
+   ],
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "absent",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     }
+    ]
+   },
+   "outcome": {
+    "status": "professional_review",
+    "claimant": "legal_heir",
+    "handoff": "institution_and_professional",
+    "next_action": {
+     "en": "Draft: ask {institution} which value route applies; the documents differ by the holding's value."
+    },
+    "reason": {
+     "en": "Draft research summary, not reviewed."
+    }
+   },
+   "document_groups": [
+    {
+     "type": "all_of",
+     "items": [
+      "transmission-request",
+      "death-certificate",
+      "statement-of-holding"
+     ]
+    },
+    {
+     "type": "optional",
+     "items": [
+      "indemnity-notarised",
+      "affidavit-noc-heirs"
+     ]
+    }
+   ],
+   "research_notes": "Value routes and their limits come from a model summary of the circular and must be checked against the PDF."
   }
  ]
 }

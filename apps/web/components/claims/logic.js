@@ -252,12 +252,27 @@ export function redactReference(input) {
 
 // ---------------------------------------------------------------- Conditions
 
+/** Text for a category detail answer: its label and the answer as the family gave it. */
+export function detailText(spec, f, t, pick) {
+  const label = spec ? pick(spec.label) : '';
+  if (!f || f.state === 'unknown') return { label, value: t('assets.tri.unknown') };
+  if (f.state === 'absent') return { label, value: t('common.no') };
+  const v = f.value;
+  if (spec?.type === 'enum' && spec.values?.[v]) return { label, value: pick(spec.values[v]) };
+  if (typeof v === 'boolean') return { label, value: v ? t('common.yes') : t('common.no') };
+  return { label, value: String(v ?? '') };
+}
+
 /** Humanise a condition from the engine trace into {key, vars} for t(). Fact conditions show the confirmed value. */
 export function describeCondition(cond, asset) {
   if (!cond) return null;
   if (cond.fact) {
     const f = asset?.[cond.fact];
     return { kind: 'fact', fact: cond.fact, state: f?.state || 'unknown', value: f?.value };
+  }
+  if (cond.detail) {
+    const f = asset?.details?.[cond.detail];
+    return { kind: 'detail', detail: cond.detail, state: f?.state || 'unknown', value: f?.value };
   }
   if (cond.op === 'nominee_is_minor') return { kind: 'check', key: 'claims.cond.nominee_minor_checked' };
   if (cond.op && cond.op.startsWith('aggregate_')) return { kind: 'check', key: 'claims.cond.aggregate_compared', figure: cond.figure };

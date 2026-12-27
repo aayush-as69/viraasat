@@ -131,6 +131,16 @@ describe('pick()', () => {
   });
 });
 
+// Screens whose strings live in an area file under their own route name.
+const EXTRA_PREFIXES = {
+  claims: ['product', 'assets', 'fact'],
+  documents: ['visit'],
+  intake: ['resume'],
+  letters: ['reminders'],
+};
+// Examples that show how to type an amount ("such as 2 lakh") are not cutoffs.
+const INPUT_EXAMPLE = /amount_(invalid|help|hint|error)/;
+
 describe('area files: key parity (en → hi, hi-Latn)', () => {
   for (const [area, table] of Object.entries(AREAS)) {
     test(`${area}: every English key exists in hi and hi-Latn`, () => {
@@ -171,10 +181,11 @@ describe('area files: key parity (en → hi, hi-Latn)', () => {
     });
 
     if (area !== 'core') {
-      test(`${area}: keys are namespaced "${area}."`, () => {
+      test(`${area}: keys use the area's own prefixes`, () => {
+        const allowed = [area, ...(EXTRA_PREFIXES[area] || [])];
         const bad = Object.values(table)
           .flatMap((t) => Object.keys(t || {}))
-          .filter((k) => !k.startsWith(`${area}.`));
+          .filter((k) => !allowed.some((p) => k.startsWith(`${p}.`)));
         assert.deepEqual([...new Set(bad)], []);
       });
     }
@@ -184,7 +195,7 @@ describe('area files: key parity (en → hi, hi-Latn)', () => {
       const money = /(₹|\bRs\.?|\bINR)\s*[\d०-९]|[\d०-९][\d,.]*\s*(lakh|crore|लाख|करोड़)/i;
       const hits = Object.entries(table).flatMap(([code, t]) =>
         Object.entries(t || {})
-          .filter(([, v]) => typeof v === 'string' && money.test(v))
+          .filter(([k, v]) => typeof v === 'string' && money.test(v) && !INPUT_EXAMPLE.test(k))
           .map(([k]) => `${code}:${k}`),
       );
       assert.deepEqual(hits, []);

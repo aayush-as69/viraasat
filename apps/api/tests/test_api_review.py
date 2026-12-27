@@ -45,6 +45,8 @@ def candidate():
     rel["version"] = "2026.0.1-test"
     rel["citations"] = [c for c in rel["citations"] if c["id"] in ("c-icici-claims-page",)]
     rel["institutions"] = [i for i in rel["institutions"] if i["id"] == "icici"]
+    rel["rules"] = [r for r in rel["rules"] if r["institution"] == "icici"]
+    rel["figures"] = {k: v for k, v in rel["figures"].items() if v.get("institution") == "icici"}
     for i in rel["institutions"]:
         i["citations"] = ["c-icici-claims-page"]
     return rel

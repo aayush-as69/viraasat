@@ -1,29 +1,206 @@
 {
-  "schema": "viraasat.source-registry/1",
-  "legend": {
-    "fetch": "A successful download of the page or file. It proves nothing about content.",
-    "text_match": "The cited passages were found again in the downloaded text.",
-    "approval": "A named human reviewer approved the policy that relies on this source."
+ "schema": "viraasat.source-registry/1",
+ "legend": {
+  "fetch": "A successful download of the page or file. It proves nothing about content.",
+  "text_match": "The cited passages were found again in the downloaded text.",
+  "approval": "A named human reviewer approved the policy that relies on this source."
+ },
+ "sources": [
+  {
+   "id": "rbi-rbc-directions",
+   "publisher": "Reserve Bank of India",
+   "title": "Commercial Banks – Responsible Business Conduct Directions, 2025",
+   "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140",
+   "kind": "document",
+   "scope": "bank_regulation",
+   "allowlisted": true,
+   "build_research": {
+    "date": "2026-12-26",
+    "result": "partially_read",
+    "note": "Title, date and para 4(1) read. Deceased-claims annexes not reached. Direct download was refused by this environment's network policy; a fetch service returned part of the page."
+   }
   },
-  "sources": [
-    {"id": "rbi-rbc-directions", "publisher": "Reserve Bank of India", "title": "Commercial Banks – Responsible Business Conduct Directions, 2025", "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140", "kind": "document", "scope": "bank_regulation", "allowlisted": true,
-     "build_research": {"date": "2026-12-26", "result": "partially_read", "note": "Title, date and para 4(1) read. Deceased-claims annexes not reached. Direct download was refused by this environment's network policy; a fetch service returned part of the page."}},
-    {"id": "rbi-udgam-faq", "publisher": "Reserve Bank of India", "title": "UDGAM portal FAQ", "url": "https://rbi.org.in/scripts/FS_FAQs.aspx?Id=166&fn=2", "kind": "document", "scope": "unclaimed_deposit", "allowlisted": true,
-     "build_research": {"date": "2026-12-26", "result": "not_accessible", "note": "Direct download refused by this environment's network policy."}},
-    {"id": "sbi-claim-forms", "publisher": "State Bank of India", "title": "Revised deceased claim forms for deposits and lockers", "url": "https://sbi.bank.in/documents/16012/22770835/18122025_Revised%2BDeceased%2BClaim%2BForms%2Bfor%2BDeposits%2Band%2BSafe%2BDeposit%2BLockers.pdf/719e7408-ed57-a359-2c33-ccb12ba6d362?download=true&t=1766040111244&version=1.0", "kind": "document", "scope": "bank_procedure", "allowlisted": true,
-     "build_research": {"date": "2026-12-26", "result": "not_accessible", "note": "Refused by this environment's network policy and by the fetch service (site error)."}},
-    {"id": "hdfc-process", "publisher": "HDFC Bank", "title": "Deceased claim process for CASA and deposits", "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/our-corporate-commitment/Deceased_Claim_Process_CASA_and_Deposits.pdf", "kind": "document", "scope": "bank_procedure", "allowlisted": true,
-     "build_research": {"date": "2026-12-26", "result": "not_accessible", "note": "Refused by this environment's network policy and by the fetch service (site error)."}},
-    {"id": "icici-claims", "publisher": "ICICI Bank", "title": "Deceased depositors policy and claim forms", "url": "https://www.icici.bank.in/deceased-claim-policy-and-forms", "kind": "listing", "scope": "bank_procedure", "allowlisted": true,
-     "build_research": {"date": "2026-12-26", "result": "read_via_summary", "note": "Read through an automated fetch summary. Annexure list recorded in the draft release. Raw text and linked PDFs not yet verified."}},
-    {"id": "lic-claims", "publisher": "Life Insurance Corporation of India", "title": "Claims settlement requirements", "url": "https://licindia.in/en/claims-settlement-requirements", "kind": "listing", "scope": "life_insurance", "allowlisted": true},
-    {"id": "epfo-home", "publisher": "Employees' Provident Fund Organisation", "title": "EPFO home and claim forms", "url": "https://www.epfo.gov.in/", "kind": "listing", "scope": "epf_pension", "allowlisted": true},
-    {"id": "epfo-pension-manual", "publisher": "EPFO (PDUNASS)", "title": "Pension manual", "url": "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/research/manuals/pension-manual.pdf", "kind": "document", "scope": "epf_pension", "allowlisted": true},
-    {"id": "epfo-edli-manual", "publisher": "EPFO (PDUNASS)", "title": "EDLI manual", "url": "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/research/manuals/edli-manual.pdf", "kind": "document", "scope": "epf_pension", "allowlisted": true},
-    {"id": "sebi-transmission-2026", "publisher": "Securities and Exchange Board of India", "title": "Framework for transmission of securities (July 2026)", "url": "https://www.sebi.gov.in/legal/circulars/jul-2026/ease-of-doing-investment-and-ease-of-doing-business-simplification-and-standardisation-of-the-framework-for-transmission-of-securities_103030.html", "kind": "document", "scope": "mutual_fund,demat", "allowlisted": true},
-    {"id": "amfi-transmission", "publisher": "Association of Mutual Funds in India", "title": "Transmission on death of a unit holder", "url": "https://www.amfiindia.com/investor/become-mf-distributor?zoneName=deathOfUnitHolder", "kind": "listing", "scope": "mutual_fund", "allowlisted": true},
-    {"id": "cdsl-transmission-faq", "publisher": "Central Depository Services (India) Ltd", "title": "Transmission FAQ", "url": "https://www.cdslindia.com/downloads/Investors/FAQs/09%20Demat%20CDSL%20Way%20-%20IX%20-%20Transmission%20-2025.pdf", "kind": "document", "scope": "demat", "allowlisted": true},
-    {"id": "pib-mord-nfbs", "publisher": "Press Information Bureau (Ministry of Rural Development)", "title": "Scheme update", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2290671&lang=2&reg=48", "kind": "document", "scope": "government_benefit", "allowlisted": true},
-    {"id": "indiapost-claim-form", "publisher": "India Post", "title": "Application for settlement of deceased claim case", "url": "https://www.indiapost.gov.in/api/documents/file/application-for-settlement-of-deceased-claim-case-20250816-7be2c7", "kind": "document", "scope": "post_office", "allowlisted": true}
-  ]
+  {
+   "id": "rbi-udgam-faq",
+   "publisher": "Reserve Bank of India",
+   "title": "UDGAM portal FAQ",
+   "url": "https://rbi.org.in/scripts/FS_FAQs.aspx?Id=166&fn=2",
+   "kind": "document",
+   "scope": "unclaimed_deposit",
+   "allowlisted": true,
+   "build_research": {
+    "date": "2026-12-26",
+    "result": "not_accessible",
+    "note": "Direct download refused by this environment's network policy."
+   }
+  },
+  {
+   "id": "sbi-claim-forms",
+   "publisher": "State Bank of India",
+   "title": "Revised deceased claim forms for deposits and lockers",
+   "url": "https://sbi.bank.in/documents/16012/22770835/18122025_Revised%2BDeceased%2BClaim%2BForms%2Bfor%2BDeposits%2Band%2BSafe%2BDeposit%2BLockers.pdf/719e7408-ed57-a359-2c33-ccb12ba6d362?download=true&t=1766040111244&version=1.0",
+   "kind": "document",
+   "scope": "bank_procedure",
+   "allowlisted": true,
+   "build_research": {
+    "date": "2026-12-26",
+    "result": "not_accessible",
+    "note": "Refused by this environment's network policy and by the fetch service (site error)."
+   }
+  },
+  {
+   "id": "hdfc-process",
+   "publisher": "HDFC Bank",
+   "title": "Deceased claim process for CASA and deposits",
+   "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/our-corporate-commitment/Deceased_Claim_Process_CASA_and_Deposits.pdf",
+   "kind": "document",
+   "scope": "bank_procedure",
+   "allowlisted": true,
+   "build_research": {
+    "date": "2026-12-26",
+    "result": "not_accessible",
+    "note": "Refused by this environment's network policy and by the fetch service (site error)."
+   }
+  },
+  {
+   "id": "icici-claims",
+   "publisher": "ICICI Bank",
+   "title": "Deceased depositors policy and claim forms",
+   "url": "https://www.icici.bank.in/deceased-claim-policy-and-forms",
+   "kind": "listing",
+   "scope": "bank_procedure",
+   "allowlisted": true,
+   "build_research": {
+    "date": "2026-12-26",
+    "result": "read_via_summary",
+    "note": "Read through an automated fetch summary. Annexure list recorded in the draft release. Raw text and linked PDFs not yet verified."
+   }
+  },
+  {
+   "id": "lic-claims",
+   "publisher": "Life Insurance Corporation of India",
+   "title": "Claims settlement requirements",
+   "url": "https://licindia.in/en/claims-settlement-requirements",
+   "kind": "listing",
+   "scope": "life_insurance",
+   "allowlisted": true,
+   "build_research": {
+    "date": "2026-12-27",
+    "result": "read_summary",
+    "note": "Death claim section read through an automated fetch summary. Early-claim requirements are not on the page."
+   }
+  },
+  {
+   "id": "epfo-home",
+   "publisher": "Employees' Provident Fund Organisation",
+   "title": "EPFO home and claim forms",
+   "url": "https://www.epfo.gov.in/",
+   "kind": "listing",
+   "scope": "epf_pension",
+   "allowlisted": true,
+   "build_research": {
+    "date": "2026-12-27",
+    "result": "inaccessible",
+    "note": "Client error from the build environment."
+   }
+  },
+  {
+   "id": "epfo-pension-manual",
+   "publisher": "EPFO (PDUNASS)",
+   "title": "Pension manual",
+   "url": "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/research/manuals/pension-manual.pdf",
+   "kind": "document",
+   "scope": "epf_pension",
+   "allowlisted": true,
+   "build_research": {
+    "date": "2026-12-27",
+    "result": "partially_read",
+    "note": "Paras 2.9 to 2.13 read through a fetch summary; the documents chapter was not reached."
+   }
+  },
+  {
+   "id": "epfo-edli-manual",
+   "publisher": "EPFO (PDUNASS)",
+   "title": "EDLI manual",
+   "url": "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/research/manuals/edli-manual.pdf",
+   "kind": "document",
+   "scope": "epf_pension",
+   "allowlisted": true,
+   "build_research": {
+    "date": "2026-12-27",
+    "result": "partially_read",
+    "note": "Sections 4 and 5 read through a fetch summary; the last part of the file was not read."
+   }
+  },
+  {
+   "id": "sebi-transmission-2026",
+   "publisher": "Securities and Exchange Board of India",
+   "title": "Framework for transmission of securities (July 2026)",
+   "url": "https://www.sebi.gov.in/legal/circulars/jul-2026/ease-of-doing-investment-and-ease-of-doing-business-simplification-and-standardisation-of-the-framework-for-transmission-of-securities_103030.html",
+   "kind": "document",
+   "scope": "mutual_fund,demat",
+   "allowlisted": true,
+   "build_research": {
+    "date": "2026-12-27",
+    "result": "read_summary",
+    "note": "Circular page gives only the header; the linked PDF was read through a fetch summary. Thresholds must be checked against the PDF."
+   }
+  },
+  {
+   "id": "amfi-transmission",
+   "publisher": "Association of Mutual Funds in India",
+   "title": "Transmission on death of a unit holder",
+   "url": "https://www.amfiindia.com/investor/become-mf-distributor?zoneName=deathOfUnitHolder",
+   "kind": "listing",
+   "scope": "mutual_fund",
+   "allowlisted": true,
+   "build_research": {
+    "date": "2026-12-27",
+    "result": "read_summary",
+    "note": "Forms list read; the linked ready reckoner was not read."
+   }
+  },
+  {
+   "id": "cdsl-transmission-faq",
+   "publisher": "Central Depository Services (India) Ltd",
+   "title": "Transmission FAQ",
+   "url": "https://www.cdslindia.com/downloads/Investors/FAQs/09%20Demat%20CDSL%20Way%20-%20IX%20-%20Transmission%20-2025.pdf",
+   "kind": "document",
+   "scope": "demat",
+   "allowlisted": true,
+   "build_research": {
+    "date": "2026-12-27",
+    "result": "inaccessible",
+    "note": "Refused by the site robots rules."
+   }
+  },
+  {
+   "id": "pib-mord-nfbs",
+   "publisher": "Press Information Bureau (Ministry of Rural Development)",
+   "title": "Scheme update",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2290671&lang=2&reg=48",
+   "kind": "document",
+   "scope": "government_benefit",
+   "allowlisted": true,
+   "build_research": {
+    "date": "2026-12-27",
+    "result": "read_summary",
+    "note": "Gives state-level totals only; no individual eligibility or amount."
+   }
+  },
+  {
+   "id": "indiapost-claim-form",
+   "publisher": "India Post",
+   "title": "Application for settlement of deceased claim case",
+   "url": "https://www.indiapost.gov.in/api/documents/file/application-for-settlement-of-deceased-claim-case-20250816-7be2c7",
+   "kind": "document",
+   "scope": "post_office",
+   "allowlisted": true,
+   "build_research": {
+    "date": "2026-12-27",
+    "result": "inaccessible",
+    "note": "Refused by the site robots rules."
+   }
+  }
+ ]
 }

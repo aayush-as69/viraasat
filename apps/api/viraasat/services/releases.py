@@ -79,7 +79,16 @@ class ReleaseStore:
                         "mode": a["mode"],
                         "status": a["status"],
                         "title": a["title"],
-                        "institutions": [{"id": i["id"], "name": i["name"], "research_status": i.get("research_status")} for i in a["institutions"]],
+                        "institutions": [
+                            {
+                                "id": i["id"],
+                                "name": i["name"],
+                                "research_status": i.get("research_status"),
+                                "categories": i.get("categories"),
+                                "fictional": bool(i.get("fictional")),
+                            }
+                            for i in a["institutions"]
+                        ],
                         "versions": [v["version"] for v in self.all_versions(rid)],
                     }
                 )

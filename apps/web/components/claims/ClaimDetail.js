@@ -9,8 +9,8 @@ import Icon, { CATEGORY_ICON } from '@/components/ui/Icon';
 import { StatusBadge } from '@/components/ui/Shell';
 import { SourceList, useEvidence } from '@/components/evidence/EvidenceDrawer';
 import AskPanel from '@/components/ask/AskPanel';
-import { useClaim } from './hooks';
-import { blockersFor, checklistSummary, describeCondition, POLICY_NOTICE_CODES, uniqueConditions } from './logic';
+import { useApiCategories, useClaim } from './hooks';
+import { blockersFor, checklistSummary, describeCondition, detailText, POLICY_NOTICE_CODES, uniqueConditions } from './logic';
 import { setLeadStatus } from './asset-model';
 import { BlockerText } from './ClaimList';
 import { factText, personLabel } from './FactValue';
@@ -46,6 +46,8 @@ export default function ClaimDetail({ assetId }) {
   const plan = state.plan;
   const releaseId = plan?.policy?.release_id || state.releaseId;
   const ev = useEvidence(releaseId);
+  const apiCats = useApiCategories();
+  const catInfo = (apiCats?.categories || []).find((c) => c.id === (result?.category || asset?.category)) || null;
 
   if (!state.facts) {
     return (
@@ -192,6 +194,14 @@ export default function ClaimDetail({ assetId }) {
                 <ul className="cond-list">
                   {uniqueConditions(result.matched_conditions).map((c, i) => {
                     const d = describeCondition(c, asset);
+                    if (d.kind === 'detail') {
+                      const dt = detailText(catInfo?.details?.[d.detail], asset?.details?.[d.detail], t, pick);
+                      return (
+                        <li key={i}>
+                          <strong>{dt.label || d.detail}:</strong> {dt.value}
+                        </li>
+                      );
+                    }
                     if (d.kind === 'fact') {
                       return (
                         <li key={i}>
@@ -208,11 +218,22 @@ export default function ClaimDetail({ assetId }) {
               <div>
                 <h3 className="small">{t('claims.detail.missing_h')}</h3>
                 <ul className="cond-list">
-                  {result.missing_conditions.map((f) => (
-                    <li key={f}>
-                      <strong>{t(`fact.${f}`)}:</strong> {factText(f, asset?.[f], state.facts, t, locale)}
-                    </li>
-                  ))}
+                  {result.missing_conditions.map((f) => {
+                    if (f.startsWith('details.')) {
+                      const k = f.slice(8);
+                      const dt = detailText(catInfo?.details?.[k], asset?.details?.[k], t, pick);
+                      return (
+                        <li key={f}>
+                          <strong>{dt.label || k}:</strong> {dt.value}
+                        </li>
+                      );
+                    }
+                    return (
+                      <li key={f}>
+                        <strong>{t(`fact.${f}`)}:</strong> {factText(f, asset?.[f], state.facts, t, locale)}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ) : null}
