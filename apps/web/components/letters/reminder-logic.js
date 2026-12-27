@@ -51,3 +51,21 @@ export function replaceById(list, item) {
 export function removeById(list, id) {
   return (list || []).filter((x) => x.id !== id);
 }
+
+/** A family reminder typed on the reminders page, or null when the title or date is missing. */
+export function makeReminderSafe({ title, remind_on }) {
+  if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(String(remind_on || ''))) return null;
+  return {
+    id: `r_${Math.random().toString(36).slice(2, 10)}`,
+    asset_id: null,
+    title: String(title).slice(0, 160),
+    remind_on,
+    kind: 'family_reminder',
+    as_written: '',
+    source_letter_id: null,
+    source_line: null,
+    snoozed_until: null,
+    done_at: null,
+    created_at: new Date().toISOString(),
+  };
+}

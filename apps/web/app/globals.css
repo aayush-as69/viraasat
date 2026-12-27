@@ -102,7 +102,8 @@ img, svg { max-width: 100%; }
 .card.accent { border-left: 6px solid var(--brass); }
 .notice { border-radius: var(--radius-sm); padding: 12px 14px; border: 1px solid var(--line); background: var(--sage); }
 .notice.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: #e9c98a; }
-.notice.danger { background: var(--danger-bg); color: var(--danger-ink); border-color: #f0b4ad; }
+.notice.danger, .notice.error { background: var(--danger-bg); color: var(--danger-ink); border-color: #f0b4ad; }
+.notice.info { background: #e6eefb; color: #1d3a66; border-color: #b8cbec; }
 .notice.sample { background: var(--brass-soft); border: 2px dashed var(--brass); color: #5a4214; font-weight: 700; }
 .muted { color: var(--muted); }
 .small { font-size: 0.9rem; }

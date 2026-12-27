@@ -1,0 +1,12 @@
+/* Letter reader: input tabs, redaction preview and confirmation checks. */
+.letters-tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--line); }
+.letters-tab { min-height: 44px; padding: 8px 14px; border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; font-weight: 700; color: var(--muted); cursor: pointer; }
+.letters-tab[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--ink); }
+.letters-file { display: block; width: 100%; min-height: var(--tap); padding: 8px 0; }
+.letters-lines summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+.letters-pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.92rem; margin: 6px 0 0; }
+.letters-numbered { margin: 6px 0 0; padding-left: 2.4em; font-family: ui-monospace, monospace; font-size: 0.9rem; overflow-wrap: anywhere; }
+.letters-numbered li { padding: 2px 0; }
+.letters-fieldset { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; margin: 0; min-width: 0; }
+.letters-radio, .letters-check { display: flex !important; gap: 10px; align-items: flex-start; font-weight: 400 !important; min-height: 44px; padding: 6px 0; }
+.letters-radio input, .letters-check input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--ink); }

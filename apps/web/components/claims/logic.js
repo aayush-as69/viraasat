@@ -221,7 +221,10 @@ export function familyReminders(claims = {}, reminders = []) {
   for (const [assetId, c] of Object.entries(claims)) {
     if (c.followUp?.date && !c.followUp.done) out.push({ id: `claim:${assetId}`, assetId, date: c.followUp.date, label: c.followUp.label || '', snoozed: c.followUp.snoozedFrom || null });
   }
-  for (const r of reminders || []) if (r && r.date && !r.done) out.push({ id: r.id, assetId: r.assetId || r.asset_id || null, date: r.date, label: r.label || r.title || '' });
+  for (const r of reminders || []) {
+    const date = r?.snoozed_until || r?.remind_on || r?.date;
+    if (r && date && !r.done && !r.done_at) out.push({ id: r.id, assetId: r.assetId || r.asset_id || null, date, label: r.label || r.title || '', stated: r.kind === 'institution_stated_date', asWritten: r.as_written || '' });
+  }
   return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 }
 
