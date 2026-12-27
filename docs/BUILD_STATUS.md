@@ -32,7 +32,7 @@ Last updated: 2026-12-27 (session 2). Last passing commands:
 | 4.3 | Source monitor, reviewer console, approvals, suspension, rollback | worker/monitor.py, routes_review.py, web /review-console | test_api_review.py, review-check | done | Named human reviewers |
 | 5.1 | Design system, WCAG 2.2 AA checks | globals.css, a11y.spec | axe on every route en/hi, keyboard, 44px targets, reflow at 320 | done (automated) | Manual screen-reader and expert audit |
 | 5.2 | Privacy and reliability: no-store, offline shell, safe production config | security.py, sw.js, config.py | smoke, journey-offline, test_cli | done (automated) | Independent security and privacy review |
-| 5.3 | CI, Playwright, axe, screenshots | .github/workflows/ci.yml, tests/e2e | local runs above | prepared; never run on a hosted runner | Push needs the owner's approval |
+| 5.3 | CI, Playwright, axe, screenshots | .github/workflows/ci.yml, tests/e2e | local runs above; first GitHub Actions run on 3ebdbaa passed (api, web, e2e) | done | — |
 | H | Handoff docs | README.md, docs/*.md | — | done | — |
 
 ## Policy coverage
@@ -56,7 +56,7 @@ Legal (succession, nomination and every draft rule), financial, privacy (DPDP Ac
 
 ## Needs credentials or the owner's decision
 * `VIRAASAT_GEMINI_API_KEY` and model name for AI help; `VIRAASAT_GNANI_API_KEY` for speech.
-* Pushing to GitHub or GitLab and any deployment (Vercel, Render or other). Nothing has been pushed or deployed.
+* The code is on GitHub at aayush-as69/viraasat (pushed 2026-12-27). It was created private; the owner switches it to public in the repository settings. Nothing has been deployed.
 
 ## Next action
-Owner decisions above. Engineering follow-ups: Marathi strings are a partial pilot; add more real-institution research once sources are readable; manual audit on a physical Android phone.
+Owner decisions above, including making the GitHub repository public. Engineering follow-ups: Marathi strings are a partial pilot; add more real-institution research once sources are readable; manual audit on a physical Android phone.
