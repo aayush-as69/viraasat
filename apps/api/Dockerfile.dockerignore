@@ -1,0 +1,17 @@
+# Build-context exclusions for apps/api/Dockerfile (BuildKit reads <Dockerfile>.dockerignore).
+**/.git
+**/node_modules
+**/.next
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+**/var
+**/.env
+**/.env.*
+!**/.env.example
+apps/web
+tests
+artifacts
+docs

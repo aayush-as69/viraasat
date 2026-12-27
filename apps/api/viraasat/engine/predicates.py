@@ -11,12 +11,16 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from . import money
+from .modules import counts_as_money, readable_detail
 
 FACT_OPS = {"present", "absent", "eq", "in", "count_gte"}
 AMOUNT_OPS = {"amount_lte", "amount_gt", "aggregate_lte", "aggregate_gt"}
 SPECIAL_OPS = {"claimant_is", "nominee_is_minor", "claimant_is_minor"}
+# Category details. Only details a category module marks readable (enums and
+# yes/no answers) can be referenced, and only by rules of that category.
+DETAIL_OPS = {"detail_present", "detail_absent", "detail_eq", "detail_in"}
 LOGIC_OPS = {"all", "any", "not"}
-OPS = FACT_OPS | AMOUNT_OPS | SPECIAL_OPS | LOGIC_OPS
+OPS = FACT_OPS | AMOUNT_OPS | SPECIAL_OPS | DETAIL_OPS | LOGIC_OPS
 
 FACT_NAMES = {
     "holding",
@@ -42,7 +46,7 @@ class PredicateError(ValueError):
     pass
 
 
-def validate_condition(cond, figures: set[str], aggregates: set[str], depth: int = 0) -> None:
+def validate_condition(cond, figures: set[str], aggregates: set[str], depth: int = 0, category: str | None = None) -> None:
     if depth > MAX_DEPTH:
         raise PredicateError("condition is nested too deeply")
     if not isinstance(cond, dict):
@@ -54,14 +58,14 @@ def validate_condition(cond, figures: set[str], aggregates: set[str], depth: int
     if op in LOGIC_OPS:
         if op == "not":
             allowed_keys |= {"of"}
-            validate_condition(cond.get("of"), figures, aggregates, depth + 1)
+            validate_condition(cond.get("of"), figures, aggregates, depth + 1, category)
         else:
             allowed_keys |= {"of"}
             items = cond.get("of")
             if not isinstance(items, list) or not items:
                 raise PredicateError(f"{op} needs a non-empty list")
             for c in items:
-                validate_condition(c, figures, aggregates, depth + 1)
+                validate_condition(c, figures, aggregates, depth + 1, category)
     elif op in FACT_OPS:
         allowed_keys |= {"fact", "value", "values"}
         if cond.get("fact") not in FACT_NAMES:
@@ -85,6 +89,24 @@ def validate_condition(cond, figures: set[str], aggregates: set[str], depth: int
             raise PredicateError(f"figure {cond.get('figure')!r} is not defined in the release")
         if cond.get("aggregate") not in aggregates:
             raise PredicateError(f"aggregate {cond.get('aggregate')!r} is not defined in the release")
+    elif op in DETAIL_OPS:
+        allowed_keys |= {"detail", "value", "values"}
+        key = cond.get("detail")
+        if category is None:
+            raise PredicateError("detail conditions can only be used inside a rule of one category")
+        spec = readable_detail(category, key) if isinstance(key, str) else None
+        if not spec:
+            raise PredicateError(f"detail {key!r} cannot be read by {category} rules")
+        allowed = list(spec["values"]) if spec["type"] == "enum" else [True, False]
+        if op == "detail_eq":
+            if "value" not in cond or cond["value"] not in allowed or (spec["type"] == "enum" and not isinstance(cond["value"], str)):
+                raise PredicateError(f"detail_eq on {key} needs one of {allowed}")
+        if op == "detail_in":
+            vals = cond.get("values")
+            if not isinstance(vals, list) or not vals or any(v not in allowed for v in vals):
+                raise PredicateError(f"detail_in on {key} needs values from {allowed}")
+        if op in ("detail_present", "detail_absent") and ("value" in cond or "values" in cond):
+            raise PredicateError(f"{op} takes no value")
     elif op == "claimant_is":
         allowed_keys |= {"role"}
         if not isinstance(cond.get("role"), str):
@@ -136,6 +158,21 @@ def _fact(ctx: Context, name: str) -> dict:
 def _value_check(ctx, cond, trace, check):
     name = cond["fact"]
     f = _fact(ctx, name)
+    st = f["state"]
+    if st == "unknown":
+        trace.add_missing(name)
+        return None
+    if st == "conflicting":
+        trace.add_conflict(name)
+        return None
+    if st == "absent":
+        return check(None, absent=True)
+    return check(f.get("value"), absent=False)
+
+
+def _detail_check(ctx, cond, trace, check):
+    name = "details." + cond["detail"]
+    f = (ctx.asset.get("details") or {}).get(cond["detail"]) or {"state": "unknown"}
     st = f["state"]
     if st == "unknown":
         trace.add_missing(name)
@@ -208,6 +245,14 @@ def _evaluate_leaf(cond, ctx: Context, trace: Trace) -> bool | None:
             return False
 
         return _value_check(ctx, cond, trace, count)
+    if op == "detail_present":
+        return _detail_check(ctx, cond, trace, lambda v, absent: not absent)
+    if op == "detail_absent":
+        return _detail_check(ctx, cond, trace, lambda v, absent: absent)
+    if op == "detail_eq":
+        return _detail_check(ctx, cond, trace, lambda v, absent: (not absent) and v == cond["value"])
+    if op == "detail_in":
+        return _detail_check(ctx, cond, trace, lambda v, absent: (not absent) and v in cond["values"])
     if op in ("amount_lte", "amount_gt"):
         f = _fact(ctx, "amount")
         if f["state"] == "conflicting":
@@ -300,7 +345,7 @@ def aggregate_amount(ctx: Context, agg_id: str):
     inst = ctx.asset["institution"]["id"]
     members = []
     for a in ctx.facts["assets"]:
-        if a.get("lead_status") == "ruled_out":
+        if a.get("lead_status") == "ruled_out" or not counts_as_money(a):
             continue
         if agg.get("group_by") == "institution" and a["institution"]["id"] != inst:
             continue
@@ -328,7 +373,7 @@ def describe(cond: dict) -> dict:
     if cond.get("label"):
         return {"label": cond["label"], "op": cond["op"]}
     d = {"op": cond["op"]}
-    for k in ("fact", "value", "values", "figure", "aggregate", "role"):
+    for k in ("fact", "detail", "value", "values", "figure", "aggregate", "role"):
         if k in cond:
             d[k] = cond[k]
     return d
@@ -346,6 +391,8 @@ def referenced_facts(cond: dict) -> set[str]:
         return {cond["fact"]}
     if op in AMOUNT_OPS:
         return {"amount"}
+    if op in DETAIL_OPS:
+        return {"details." + cond["detail"]}
     if op == "claimant_is":
         return {"primary_claimant", "nomination", "surviving_holders"}
     if op == "nominee_is_minor":

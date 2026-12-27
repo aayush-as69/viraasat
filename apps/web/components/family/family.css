@@ -1,0 +1,60 @@
+/* Family, account, settings and join screens. Uses the shared tokens from app/globals.css. */
+
+.v-dialog { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 18px; max-width: min(560px, calc(100vw - 24px)); width: 100%;
+  background: var(--card); color: var(--ink); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25); }
+.v-dialog::backdrop { background: rgba(20, 30, 25, 0.45); }
+.v-dialog h2 { font-size: 1.25rem; }
+.v-dialog-actions { justify-content: flex-end; margin-top: 18px; }
+@media (max-width: 420px) { .v-dialog-actions .btn { flex: 1 1 100%; } }
+
+.v-check { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; margin-top: 14px; min-height: var(--tap); cursor: pointer; }
+.v-check input { width: 24px; height: 24px; flex: 0 0 auto; margin-top: 2px; accent-color: var(--ink); }
+
+.v-tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--line); margin-bottom: 14px; flex-wrap: wrap; }
+.v-tabs button { font: inherit; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 10px 14px; min-height: var(--tap);
+  color: var(--ink-2); cursor: pointer; font-weight: 700; }
+.v-tabs button[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--brass); }
+
+.v-section { scroll-margin-top: 80px; }
+.v-section > h2 { display: flex; align-items: center; gap: 10px; }
+.v-role-list { display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .v-role-list { grid-template-columns: 1fr 1fr; } }
+.v-role-list > div { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px; background: var(--card); }
+.v-role-list h3 { margin-bottom: 4px; }
+
+.v-member { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px; background: var(--card); }
+.v-member header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.v-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.v-chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--sage-2); background: var(--sage); color: var(--sage-ink); border-radius: 999px;
+  padding: 2px 4px 2px 12px; font-size: 0.9rem; font-weight: 700; }
+.v-chip button { min-height: 40px; min-width: 40px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; border-radius: 999px; text-decoration: underline; }
+
+.v-link-box { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 2px dashed var(--brass); border-radius: var(--radius-sm); background: var(--brass-soft); }
+.v-link-box code { font-size: 0.85rem; word-break: break-all; background: #fff; padding: 8px; border-radius: 8px; border: 1px solid var(--line); }
+
+.v-task { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px; background: var(--card); }
+.v-task.done { background: var(--paper-2); }
+.v-task h3 { margin: 0 0 4px; font-family: var(--font-sans); font-size: 1.05rem; }
+.v-task .v-due { font-size: 0.9rem; color: var(--muted); }
+.v-comments { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+.v-comments ol { list-style: none; padding: 0; margin: 0 0 10px; }
+.v-comments li { padding: 6px 0; border-bottom: 1px dotted var(--line); }
+
+.v-activity { list-style: none; padding: 0; margin: 0; }
+.v-activity li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 600px) { .v-activity li { grid-template-columns: 170px minmax(0, 1fr); gap: 12px; } }
+.v-activity time { color: var(--muted); font-size: 0.9rem; }
+
+.v-preview dl { margin: 0; }
+.v-preview ul { margin: 6px 0 0; padding-left: 1.2em; }
+.v-preview li + li { margin-top: 4px; }
+
+.v-toggle { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+.v-switch { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); cursor: pointer; font-weight: 700; margin: 0; }
+.v-switch input { width: 26px; height: 26px; accent-color: var(--ink); }
+
+.v-form-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .v-form-grid { grid-template-columns: 1fr 1fr; } .v-form-grid .full { grid-column: 1 / -1; } }
+
+.v-toc { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.v-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); text-decoration: none; color: var(--ink); }

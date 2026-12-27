@@ -1,0 +1,82 @@
+/* Intake, guided questions, describe, voice and review. Uses tokens from app/globals.css. */
+
+.iq-frame { max-width: 680px; margin: 0 auto; }
+.iq-head { display: flex; gap: 14px; align-items: flex-start; }
+.iq-pict { flex: none; width: 64px; height: 64px; border-radius: 16px; background: var(--sage); color: var(--ink); display: grid; place-items: center; }
+.iq-pict svg { width: 44px; height: 44px; }
+.iq-head h1 { font-size: clamp(1.35rem, 5vw, 1.8rem); margin: 0; outline: none; }
+.iq-head h1:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.iq-context { margin: 0 0 4px; font-size: 0.9rem; color: var(--muted); font-weight: 700; }
+.iq-progress { margin: 0 0 2px; font-size: 0.85rem; color: var(--muted); }
+.iq-explain { margin: 12px 0 0; color: var(--ink-2); }
+.iq-tools { margin: 12px 0 4px; gap: 8px; }
+.iq-tools .btn { min-height: 44px; padding: 6px 14px; font-weight: 700; }
+.iq-help { margin-top: 8px; }
+.iq-answers { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+.iq-answers > li { margin: 0; }
+.iq-answer { min-height: 60px; font-size: 1.05rem; font-weight: 700; }
+.iq-answer .iq-sub { display: block; font-weight: 400; font-size: 0.9rem; color: var(--muted); }
+.iq-answer[aria-pressed='true'] .iq-sub, .iq-answer[aria-checked='true'] .iq-sub { color: var(--ink-2); }
+.iq-tick { margin-left: auto; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; }
+[aria-pressed='true'] > .iq-tick, [aria-checked='true'] > .iq-tick { background: var(--ink); border-color: var(--ink); color: #fff; }
+.iq-notsure { margin-top: 10px; border-style: dashed; }
+.iq-nav { margin-top: 20px; justify-content: space-between; }
+.iq-continue { margin-top: 14px; }
+.iq-inline-form { margin-top: 12px; padding: 12px; border: 1px dashed var(--line); border-radius: var(--radius-sm); background: var(--paper-2); }
+.iq-inline-form .row > * { flex: 1 1 160px; }
+@media (min-width: 640px) {
+  .iq-answers.two { grid-template-columns: 1fr 1fr; }
+}
+
+/* Account list in the guided flow and review */
+.acct { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 14px; }
+.acct + .acct { margin-top: 12px; }
+.acct-head { display: flex; gap: 12px; align-items: flex-start; }
+.acct-head .iq-pict { width: 44px; height: 44px; border-radius: 12px; }
+.acct-head .iq-pict svg { width: 28px; height: 28px; }
+.acct-title { margin: 0; font-family: var(--font-sans); font-size: 1.05rem; }
+.acct-facts { margin: 8px 0 0; padding-left: 18px; }
+.acct-facts li + li { margin-top: 2px; }
+.acct-actions { margin-top: 10px; gap: 8px; }
+.acct-actions .btn { min-height: 44px; padding: 6px 14px; }
+.acct.removed { opacity: 0.75; background: var(--paper-2); }
+
+/* Describe */
+.desc-box textarea { min-height: 180px; font-size: 1.05rem; }
+.char-count { text-align: right; }
+
+/* Voice */
+.voice { border: 2px solid var(--line); border-radius: var(--radius); padding: 14px; background: var(--card); }
+.rec-indicator { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--danger-ink); }
+.rec-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--danger-ink); animation: rec-pulse 1.2s ease-in-out infinite; }
+@keyframes rec-pulse { 50% { opacity: 0.35; } }
+.voice audio { width: 100%; margin-top: 8px; }
+
+/* Review */
+.your-words { font-size: 1.05rem; line-height: 1.9; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; white-space: pre-wrap; }
+.span-mark.active { background: #f3d58f; border-bottom-color: var(--ink); outline: 2px solid var(--brass); }
+.prop { border: 1px solid var(--line); border-left: 6px solid var(--sage-2); border-radius: var(--radius-sm); padding: 12px; background: #fff; }
+.prop + .prop { margin-top: 10px; }
+.prop.k-unknown { border-left-color: #b9cbe6; }
+.prop.k-contradiction { border-left-color: #e0a040; background: #fffaf0; }
+.prop.k-estimate { border-left-color: var(--brass); }
+.prop.k-lead { border-left-color: var(--line); }
+.prop.decided { background: var(--paper); }
+.prop.focused { box-shadow: 0 0 0 3px var(--brass-soft); }
+.prop-quote { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--line); background: var(--paper); border-radius: 6px; }
+.prop-actions { gap: 8px; margin-top: 8px; }
+.prop-actions .btn { min-height: 44px; padding: 6px 14px; flex: 1 1 auto; }
+.decision-line { margin: 8px 0 0; font-weight: 700; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font: inherit; cursor: pointer; color: var(--ink); }
+.seg button[aria-pressed='true'] { border-color: var(--ink); background: var(--sage); font-weight: 700; }
+.confirm-bar { position: sticky; bottom: calc(var(--nav-h) + 8px); z-index: 10; background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1); }
+@media (min-width: 900px) { .confirm-bar { bottom: 12px; } }
+.headline p { font-size: 1.1rem; margin: 0 0 0.5em; }
+.fieldset-plain { border: 0; padding: 0; margin: 0; min-width: 0; }
+.fieldset-plain legend { font-weight: 700; padding: 0; margin-bottom: 8px; font-size: 1.05rem; }
+.radio-card { display: flex; align-items: flex-start; gap: 12px; }
+.radio-card input { width: 22px; height: 22px; margin: 4px 0 0; flex: none; accent-color: var(--ink); }
+.radio-card:has(input:checked) { border-color: var(--ink); background: var(--sage); }
+.radio-card:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.radio-card[aria-disabled='true'] { opacity: 0.6; cursor: not-allowed; }

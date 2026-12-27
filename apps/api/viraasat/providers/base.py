@@ -47,13 +47,47 @@ class QuotaExceeded(ProviderError):
 
 
 class LiveError(ProviderError):
+    """The provider was reached (or tried) and failed. Subclasses keep the reason distinct."""
+
     code = "provider_unavailable"
     http_status = 502
+    retryable = True
+
+
+class AuthFailed(LiveError):
+    """The provider rejected the server's key. Never retried; an operator must fix the key."""
+
+    code = "provider_auth_failed"
+    http_status = 502
+    retryable = False
+
+
+class ProviderTimeout(LiveError):
+    code = "provider_timeout"
+    http_status = 504
+
+
+class UpstreamRateLimited(LiveError):
+    code = "provider_rate_limited"
+    http_status = 503
 
 
 class InvalidOutput(ProviderError):
     code = "provider_invalid_output"
     http_status = 502
+
+
+class Blocked(InvalidOutput):
+    """The provider refused or cut off the answer (safety block, length limit)."""
+
+    code = "provider_blocked"
+
+
+class InputRejected(ProviderError):
+    """The input cannot be sent: unsupported type, language, size or duration. Nothing was dispatched."""
+
+    code = "provider_input_rejected"
+    http_status = 422
 
 
 @dataclass
@@ -78,6 +112,7 @@ class Meter:
         self._cost = 0
 
     def check_and_add(self, provider: str, subject: str, *, per_user: int, global_: int, cost_ceiling: int, cost: int = 0):
+        """Count one external request. Raises before counting when any limit would be passed."""
         with self._lock:
             today = dt.date.today()
             if self._day != today:
@@ -98,6 +133,10 @@ class Meter:
         with self._lock:
             self._day, self._calls, self._cost = None, {}, 0
 
+    def snapshot(self) -> dict:
+        with self._lock:
+            return {"calls": {f"{p}:{s}": n for (p, s), n in self._calls.items()}, "cost_paise": self._cost}
+
 
 METER = Meter()
 # Every external request is counted here so tests can prove that declining consent sends nothing.
@@ -112,3 +151,46 @@ def require_consent(provider: str, consents: set[str]):
 
 def record_dispatch(provider: str, endpoint: str):
     DISPATCH_LOG.append({"provider": provider, "endpoint": endpoint, "at": dt.datetime.now(dt.timezone.utc).isoformat()})
+
+
+def meter(provider: str, subject: str, settings, cost: int) -> None:
+    METER.check_and_add(
+        provider,
+        subject,
+        per_user=settings.provider_daily_quota_per_user,
+        global_=settings.provider_daily_quota_global,
+        cost_ceiling=settings.provider_daily_cost_ceiling_paise,
+        cost=cost,
+    )
+
+
+def send_with_retries(provider: str, endpoint: str, send, classify, *, settings, subject: str, cost: int):
+    """Run ``send()`` with bounded retries.
+
+    Each attempt is a real external request, so each one is metered and logged
+    before it goes out. ``classify(response)`` returns a result or raises a
+    ProviderError; retryable LiveErrors are retried up to
+    ``settings.provider_max_retries`` times, anything else is raised at once.
+    """
+    import httpx
+
+    attempts = max(0, int(settings.provider_max_retries)) + 1
+    last: ProviderError | None = None
+    for _ in range(attempts):
+        meter(provider, subject, settings, cost)
+        record_dispatch(provider, endpoint)
+        try:
+            response = send()
+        except httpx.TimeoutException:
+            last = ProviderTimeout("the provider did not answer in time", provider=provider)
+            continue
+        except httpx.HTTPError as exc:
+            last = LiveError(f"network error: {type(exc).__name__}", provider=provider)
+            continue
+        try:
+            return classify(response)
+        except LiveError as exc:
+            if not exc.retryable:
+                raise
+            last = exc
+    raise last or LiveError("provider unavailable", provider=provider)

@@ -224,7 +224,13 @@ def test_file_upload_checks_and_private_download(family, settings):
     assert bad.status_code == 422
     active = o.c.post(f"/v1/documents/{did}/file", files={"file": ("x.pdf", b"%PDF-1.4 /JavaScript (alert)", "application/pdf")}, headers=o.h())
     assert active.status_code == 422
-    png = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
+    import io
+
+    from PIL import Image
+
+    buf = io.BytesIO()
+    Image.new("RGB", (40, 30), "white").save(buf, "PNG")
+    png = buf.getvalue()
     ok = o.c.post(f"/v1/documents/{did}/file", files={"file": ("scan.png", png, "image/png")}, headers=o.h())
     assert ok.status_code == 200
     fid = ok.json()["file"]["id"]

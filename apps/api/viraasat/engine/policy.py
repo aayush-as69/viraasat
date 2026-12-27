@@ -13,6 +13,7 @@ from pathlib import Path
 
 from . import predicates
 from .facts import CATEGORIES, PRODUCTS
+from .modules import MODULES
 
 RELEASE_STATUSES = ("draft", "review", "approved", "suspended", "superseded", "rolled_back")
 OUTCOME_STATUSES = (
@@ -47,6 +48,18 @@ REAL_NAME_MARKERS = (
     "india post",
     "reserve bank",
     "rbi",
+    "udgam",
+    "nsdl",
+    "cdsl",
+    "cams",
+    "kfintech",
+    "amfi",
+    "sebi",
+    "irdai",
+    "employees' provident",
+    "provident fund organisation",
+    "national family benefit",
+    "nsap",
 )
 
 
@@ -108,6 +121,11 @@ def validate_release(rel: dict) -> dict:
             raise PolicyError(f"real release cannot contain fictional institution {iid}")
         if inst.get("research_status") not in (None, "source_inaccessible", "draft_awaiting_review", "reviewed", "research_pending"):
             raise PolicyError(f"institution {iid} has an unknown research_status")
+        cats = inst.get("categories")
+        if cats is not None and (not isinstance(cats, list) or any(c not in CATEGORIES for c in cats)):
+            raise PolicyError(f"institution {iid} lists unknown categories")
+        if inst.get("role") not in (None, "holder", "registrar", "administrator"):
+            raise PolicyError(f"institution {iid} has an unknown role")
 
     citations = {}
     for c in rel.get("citations", []):
@@ -170,6 +188,10 @@ def validate_release(rel: dict) -> dict:
         cats = agg.get("categories")
         if not cats or any(c not in CATEGORIES for c in cats):
             raise PolicyError(f"aggregate {aid} has unknown categories")
+        if any(not MODULES[c].counts_as_money for c in cats):
+            raise PolicyError(f"aggregate {aid} would count search notes or tracking entries as money")
+        if any(p in MODULES[c].tracking_products for c in cats for p in agg.get("products") or []):
+            raise PolicyError(f"aggregate {aid} would count a lead as money")
         if agg.get("date_basis") not in ("date_of_death", "date_of_claim"):
             raise PolicyError(f"aggregate {aid} must state its date basis")
         need_cites(agg, f"aggregates.{aid}")
@@ -210,12 +232,18 @@ def validate_release(rel: dict) -> dict:
         prods = r.get("products")
         if not prods or any(p not in PRODUCTS[cat] for p in prods):
             raise PolicyError(f"{path} lists products outside {cat}")
+        mod = MODULES[cat]
+        if not mod.automated:
+            raise PolicyError(f"{path}: {cat} is tracking only and cannot have an automated procedure")
+        blocked = [p for p in prods if p in mod.tracking_products or p in mod.product_required]
+        if blocked:
+            raise PolicyError(f"{path}: {', '.join(blocked)} must be identified or confirmed before any procedure applies")
         _date(r.get("applies_from"), f"{path}.applies_from", allow_none=False)
         _date(r.get("applies_to"), f"{path}.applies_to")
         if not isinstance(r.get("priority"), int):
             raise PolicyError(f"{path} needs an integer priority")
         try:
-            predicates.validate_condition(r.get("conditions"), fig_ids, agg_ids)
+            predicates.validate_condition(r.get("conditions"), fig_ids, agg_ids, category=cat)
         except predicates.PredicateError as exc:
             raise PolicyError(f"{path}: {exc}") from exc
         out = r.get("outcome") or {}
@@ -251,7 +279,7 @@ def validate_release(rel: dict) -> dict:
                 need_cites(g, f"{path}.document_group")
             if g["type"] == "conditional":
                 try:
-                    predicates.validate_condition(g.get("when"), fig_ids, agg_ids)
+                    predicates.validate_condition(g.get("when"), fig_ids, agg_ids, category=cat)
                 except predicates.PredicateError as exc:
                     raise PolicyError(f"{path} conditional group: {exc}") from exc
         for fid in r.get("forms", []):

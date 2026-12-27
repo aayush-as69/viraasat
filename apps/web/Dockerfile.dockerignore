@@ -1,0 +1,7 @@
+# Build-context exclusions for apps/web/Dockerfile (BuildKit reads <Dockerfile>.dockerignore).
+node_modules
+.next
+test-results
+playwright-report
+.env
+.env.*

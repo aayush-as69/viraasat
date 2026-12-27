@@ -16,47 +16,17 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
 
 from . import money
+from .modules import MODULES
 
 FACT_STATES = ("unknown", "absent", "present", "conflicting")
 
-CATEGORIES = (
-    "bank_savings",
-    "deposit",
-    "life_insurance",
-    "epf_pension",
-    "mutual_fund",
-    "demat",
-    "unclaimed_deposit",
-    "government_benefit",
-    "post_office",
-    "other",
-)
+CATEGORIES = tuple(MODULES)
 
-PRODUCTS = {
-    "bank_savings": ("savings", "current", "account_unspecified"),
-    "deposit": ("fixed_deposit", "recurring_deposit"),
-    "life_insurance": ("term", "endowment", "money_back", "ulip", "policy_unspecified"),
-    "epf_pension": ("provident_fund", "family_pension", "linked_insurance", "employment_lead"),
-    "mutual_fund": ("folio",),
-    "demat": ("demat_account",),
-    "unclaimed_deposit": ("udgam_search_lead",),
-    "government_benefit": ("nfbs", "scheme_unspecified"),
-    "post_office": (
-        "posb",
-        "td",
-        "rd",
-        "mis",
-        "scss",
-        "nsc",
-        "kvp",
-        "ppf",
-        "ssa",
-        "scheme_unspecified",
-    ),
-    "other": ("other",),
-}
+# The last product of each category is its default when none is given.
+PRODUCTS = {cid: tuple(m.products) for cid, m in MODULES.items()}
 
 HOLDING_VALUES = ("sole", "joint")
 MANDATE_VALUES = ("either_or_survivor", "former_or_survivor", "latter_or_survivor", "jointly", "anyone_or_survivor")
@@ -205,6 +175,76 @@ def _validate_value(name: str, v, path: str, person_ids: set[str]):
     return v
 
 
+def _validate_details(category: str, details, path: str) -> dict:
+    """Category details are allowlisted per category. Unknown keys are rejected."""
+    if details is None:
+        return {}
+    if not isinstance(details, dict):
+        raise FactsError("details must be an object", path)
+    specs = MODULES[category].all_details()
+    out = {}
+    for key in sorted(details):
+        if key not in specs:
+            raise FactsError(f"{key!r} is not a detail recorded for {category}", f"{path}.{key}")
+        spec = specs[key]
+        raw = details[key]
+        f = raw if isinstance(raw, dict) and "state" in raw else {"state": "present", "value": raw}
+        if f.get("state") not in FACT_STATES:
+            raise FactsError(f"{key} must have a state of {', '.join(FACT_STATES)}", f"{path}.{key}")
+        nf = {"state": f["state"]}
+        if f["state"] == "present":
+            if "value" not in f:
+                raise FactsError(f"{key} is present but has no value", f"{path}.{key}")
+            nf["value"] = _detail_value(spec, key, f["value"], f"{path}.{key}")
+        elif f["state"] == "conflicting":
+            cands = f.get("candidates")
+            if not isinstance(cands, list) or len(cands) < 2:
+                raise FactsError(f"{key} is conflicting but lists fewer than two candidates", f"{path}.{key}")
+            nf["candidates"] = [_detail_value(spec, key, c, f"{path}.{key}") for c in cands]
+        elif f.get("value") not in (None, False):
+            raise FactsError(f"{key} is {f['state']} and must not carry a value", f"{path}.{key}")
+        out[key] = nf
+    return out
+
+
+def _clean_text(v, path: str) -> str:
+    from .modules.base import SECRET_WORDS, TEXT_MAX
+
+    if not isinstance(v, str):
+        raise FactsError("expected text", path)
+    v = v.strip()[:TEXT_MAX]
+    if SECRET_WORDS.search(v):
+        raise FactsError("do not record passwords, PINs or one-time codes here", path)
+    return v
+
+
+def _detail_value(spec: dict, key: str, v, path: str):
+    from .modules.base import LIST_MAX, REF_PATTERN
+
+    kind = spec["type"]
+    if kind == "enum":
+        if v not in spec["values"]:
+            raise FactsError(f"{key} must be one of {', '.join(spec['values'])}", path)
+        return v
+    if kind == "bool":
+        if not isinstance(v, bool):
+            raise FactsError(f"{key} must be true or false", path)
+        return v
+    if kind == "date":
+        if not isinstance(v, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
+            raise FactsError("dates use YYYY-MM-DD", path)
+        return v
+    if kind == "ref":
+        if not isinstance(v, str) or not REF_PATTERN.match(v):
+            raise FactsError(f"{key} must be an institution id", path)
+        return v
+    if kind == "text_list":
+        if not isinstance(v, list) or len(v) > LIST_MAX:
+            raise FactsError(f"{key} must be a list of at most {LIST_MAX} items", path)
+        return [_clean_text(x, path) for x in v if isinstance(x, str) and x.strip()]
+    return _clean_text(v, path)
+
+
 def normalize(facts: dict) -> dict:
     """Validate confirmed facts and return a normalised deep copy."""
     if not isinstance(facts, dict):
@@ -296,17 +336,33 @@ def normalize(facts: dict) -> dict:
         if na["holding"]["state"] == "present" and na["holding"]["value"] == "sole":
             if na["joint_holders"]["state"] == "present":
                 raise FactsError("a sole account cannot list joint holders", f"{path}.joint_holders")
-        details = a.get("details") or {}
-        if not isinstance(details, dict):
-            raise FactsError("details must be an object", f"{path}.details")
-        na["details"] = {k: details[k] for k in sorted(details) if isinstance(k, str)}
+        na["details"] = _validate_details(cat, a.get("details"), f"{path}.details")
+        module = MODULES[cat]
+        if product in module.tracking_products or not module.counts_as_money:
+            if na["amount"]["state"] in ("present", "conflicting"):
+                raise FactsError(
+                    "a lead or search note cannot carry an amount; record the amount on the confirmed holding instead",
+                    f"{path}.amount",
+                )
         norm_assets.append(na)
+    by_id = {na["id"]: na for na in norm_assets}
     for na in norm_assets:
         link = na.get("linked_asset_id")
-        if link and link not in seen_assets:
-            raise FactsError(f"linked asset {link!r} does not exist", f"assets.{na['id']}")
+        if not link:
+            continue
+        lpath = f"assets.{na['id']}.linked_asset_id"
+        if link not in seen_assets:
+            raise FactsError(f"linked asset {link!r} does not exist", lpath)
         if link == na["id"]:
-            raise FactsError("an asset cannot link to itself", f"assets.{na['id']}")
+            raise FactsError("an asset cannot link to itself", lpath)
+        module = MODULES[na["category"]]
+        target = by_id[link]
+        if not module.link_targets or (module.tracking_products and na["product"] not in module.tracking_products):
+            raise FactsError("only a lead or search note can be linked to a holding", lpath)
+        if target["category"] not in module.link_targets:
+            raise FactsError(f"a {na['category']} note can only be linked to {' or '.join(module.link_targets)}", lpath)
+        if target.get("linked_asset_id") or target["product"] in MODULES[target["category"]].tracking_products:
+            raise FactsError("a note must be linked to a holding, not to another note", lpath)
     out["assets"] = norm_assets
     return out
 

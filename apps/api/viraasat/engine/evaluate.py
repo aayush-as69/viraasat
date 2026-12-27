@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime as dt
 
 from . import predicates, questions
+from .modules import MODULES, counts_as_money, is_tracking_only
 from .facts import canonical_json, fingerprint, normalize
 from .policy import item_doc, usability
 
@@ -27,11 +28,8 @@ RELATION_LABELS = {
     "self": {"en": "you", "hi": "आप", "hi-Latn": "aap"},
 }
 
-# Facts worth asking about when no reviewed procedure is available, per category.
-SAFE_FACTS = {
-    "bank_savings": ["holding", "nomination", "operating_mandate", "surviving_holders"],
-    "deposit": ["holding", "nomination", "operating_mandate", "surviving_holders", "maturity_date", "early_closure_requested"],
-}
+# Facts and details worth asking about when no reviewed procedure is available, per category.
+SAFE_FACTS = {cid: list(m.safe_facts) for cid, m in MODULES.items()}
 
 STATUS_ORDER = {
     "professional_review": 0,
@@ -65,7 +63,7 @@ def institution_name(release: dict, asset: dict) -> dict:
 
 def asset_title(release: dict, asset: dict) -> dict:
     inst = institution_name(release, asset)
-    prod = questions.product_name(asset["product"])
+    prod = questions.product_name(asset["product"], asset["category"])
     return {lang: f"{inst.get(lang) or inst['en']} {prod.get(lang) or prod['en']}" for lang in ("en", "hi", "hi-Latn")}
 
 
@@ -196,6 +194,7 @@ def _blank_result(facts, release, asset, as_of):
         "handoff": None,
         "claimant": None,
         "coverage": "reviewed" if release["mode"] == "real" else "sample",
+        "linked_records": [],
         "evaluated_on": as_of.isoformat(),
     }
 
@@ -246,6 +245,26 @@ REASONS = {
         "hi": "आपके पक्के किए तथ्यों पर इस खाते की कोई समीक्षित प्रक्रिया लागू नहीं होती। संस्था से आगे का तरीका पूछें।",
         "hi-Latn": "Aapke confirm kiye facts par is account ki koi reviewed process fit nahi hoti. Institution se aage ka tareeka poochhein.",
     },
+    "product_unspecified": {
+        "en": "The exact product or scheme is not known yet. Each one has its own procedure, so none is shown until it is identified.",
+        "hi": "सही उत्पाद या योजना अभी पता नहीं है। हर एक की अपनी प्रक्रिया होती है, इसलिए पहचान होने तक कोई प्रक्रिया नहीं दिखाई जाती।",
+        "hi-Latn": "Sahi product ya scheme abhi pata nahi hai. Har ek ki apni process hoti hai, isliye pehchaan hone tak koi process nahi dikhayi jati.",
+    },
+    "manual_tracker": {
+        "en": "Viraasat has no automated procedure for this kind of asset. You can track it here with your own tasks, documents and questions.",
+        "hi": "इस तरह की संपत्ति के लिए विरासत के पास कोई स्वचालित प्रक्रिया नहीं है। आप इसे यहाँ अपने कामों, दस्तावेज़ों और सवालों के साथ ट्रैक कर सकते हैं।",
+        "hi-Latn": "Is tarah ki asset ke liye Viraasat ke paas koi automated process nahi hai. Aap ise yahan apne tasks, documents aur sawaalon ke saath track kar sakte hain.",
+    },
+    "employment_lead": {
+        "en": "This is a possible employment benefit to ask about. It is not a confirmed holding and has no balance until the employer or fund confirms something.",
+        "hi": "यह नौकरी से जुड़ा एक संभावित लाभ है जिसके बारे में पूछना है। जब तक नियोक्ता या फ़ंड पुष्टि न करे, यह पक्की संपत्ति नहीं है और इसकी कोई राशि नहीं।",
+        "hi-Latn": "Yeh naukri se juda ek possible benefit hai jiske baare mein poochna hai. Jab tak employer ya fund confirm na kare, yeh confirmed holding nahi hai aur iska koi balance nahi.",
+    },
+    "search_note": {
+        "en": "This is a note of your own search on the official UDGAM service. It is not money. A claim, if any, is made to the bank the search points to.",
+        "hi": "यह आधिकारिक UDGAM सेवा पर आपकी अपनी खोज का नोट है। यह रकम नहीं है। दावा, अगर हो, तो उस बैंक में होता है जिसकी ओर खोज इशारा करे।",
+        "hi-Latn": "Yeh official UDGAM service par aapki apni search ka note hai. Yeh rakam nahi hai. Claim, agar ho, to us bank mein hota hai jiski taraf search ishara kare.",
+    },
     "missing_information": {
         "en": "Viraasat needs a few more facts before it can show a procedure for this account.",
         "hi": "इस खाते की प्रक्रिया दिखाने से पहले विरासत को कुछ और जानकारी चाहिए।",
@@ -259,6 +278,11 @@ REASONS = {
 }
 
 NEXT_ACTIONS = {
+    "product_unspecified": {
+        "en": "Find out which product or scheme this is first. The passbook, certificate or a letter usually says.",
+        "hi": "पहले पता करें कि यह कौन सा उत्पाद या योजना है। पासबुक, प्रमाणपत्र या किसी पत्र पर अक्सर लिखा होता है।",
+        "hi-Latn": "Pehle pata karein ki yeh kaunsa product ya scheme hai. Passbook, certificate ya kisi letter par aksar likha hota hai.",
+    },
     "missing_information": {
         "en": "Answer the open questions below, or ask the institution.",
         "hi": "नीचे खुले सवालों के जवाब दें, या संस्था से पूछें।",
@@ -282,26 +306,94 @@ NEXT_ACTIONS = {
 }
 
 
+def _fact_state(asset: dict, name: str) -> dict:
+    if name.startswith("details."):
+        return (asset.get("details") or {}).get(name[len("details.") :]) or {"state": "unknown"}
+    return asset.get(name) or {"state": "unknown"}
+
+
 def _safe_questions(result, facts, release, asset, inst_name):
-    relevant = SAFE_FACTS.get(asset["category"], ["nomination", "holding"])
+    module = MODULES[asset["category"]]
     missing = []
-    for name in relevant:
-        f = asset.get(name) or {"state": "unknown"}
+    for name in module.safe_facts:
+        f = _fact_state(asset, name)
         if f["state"] in ("unknown", "conflicting"):
-            if name in ("operating_mandate", "surviving_holders", "early_closure_requested"):
+            if name in module.joint_only_facts:
                 h = asset.get("holding") or {}
                 if not (h.get("state") == "present" and h.get("value") == "joint"):
                     continue
             missing.append(name)
-    u, i = questions.questions_for(missing, inst_name, asset["product"])
+    u, i = questions.questions_for(missing, inst_name, asset["product"], asset["category"])
+    custom = _custom_questions(asset)
     result["questions_for_family"] = u
-    result["questions_for_institution"] = i + [questions.generic_institution_question(inst_name, asset["product"])]
+    result["questions_for_institution"] = i + custom + [questions.generic_institution_question(inst_name, asset["product"], asset["category"])]
+
+
+def _custom_questions(asset):
+    """The family's own questions (manual tracker). Shown as written, never interpreted."""
+    f = (asset.get("details") or {}).get("custom_questions") or {}
+    if f.get("state") != "present":
+        return []
+    return [{"fact": "details.custom_questions", "own_question": True, "text": {"en": q, "hi": q, "hi-Latn": q}} for q in f["value"]]
+
+
+PENDING_RESEARCH = ("research_pending", "source_inaccessible", "draft_awaiting_review")
+
+
+def _scope_coverage(release: dict, asset: dict, usable: bool, listed: dict | None, product_level: bool = True) -> str:
+    """Filter-friendly coverage: reviewed | sample | research_pending | tracking_only."""
+    if is_tracking_only(asset):
+        return "tracking_only"
+    has_rules = any(
+        r["institution"] == asset["institution"]["id"] and r["category"] == asset["category"] and (not product_level or asset["product"] in r["products"])
+        for r in release.get("rules", [])
+    )
+    if has_rules:
+        if usable:
+            return "sample" if release["mode"] == "sample" else "reviewed"
+        return "research_pending"
+    if listed and (listed.get("research_status") in PENDING_RESEARCH or (not usable and release["mode"] == "real")):
+        if asset["category"] in (listed.get("categories") or [asset["category"]]):
+            return "research_pending"
+    return "tracking_only"
+
+
+def _tracking_result(result, facts, release, asset, inst_name):
+    module = MODULES[asset["category"]]
+    code = "manual_tracker" if not module.automated and not module.tracking_products else (
+        "employment_lead" if asset["product"] == "employment_lead" else "search_note"
+    )
+    result.update(
+        status="coverage_unavailable",
+        reason_code=code,
+        reason=REASONS[code],
+        next_action=questions.next_step(asset["category"], inst_name),
+        coverage="tracking_only",
+        tracking_note=module.tracking_note,
+    )
+    if module.official_service:
+        result["official_service"] = dict(module.official_service)
+    if code == "search_note":
+        # Nothing to ask an institution about a note; the family's next step is their own search.
+        u, _ = questions.questions_for(
+            [n for n in module.safe_facts if _fact_state(asset, n)["state"] in ("unknown", "conflicting")], inst_name, asset["product"], asset["category"]
+        )
+        result["questions_for_family"] = u
+        return result
+    _safe_questions(result, facts, release, asset, inst_name)
+    if code == "manual_tracker":
+        result["questions_for_institution"] = [q for q in result["questions_for_institution"] if q.get("own_question") or q["fact"]]
+    return result
 
 
 def evaluate_asset(facts: dict, release: dict, asset: dict, as_of: dt.date) -> dict:
     result = _blank_result(facts, release, asset, as_of)
     inst_name = institution_name(release, asset)
     people = {p["id"]: p for p in facts["people"]}
+    module = MODULES[asset["category"]]
+    usable, why = usability(release, as_of)
+    listed = next((i for i in release.get("institutions", []) if i["id"] == asset["institution"]["id"]), None)
+    result["coverage"] = _scope_coverage(release, asset, usable, listed, product_level=asset["product"] not in module.product_required)
 
     # 1. Safety handoffs come before any policy.
     for name, code in (("court_restriction", "court_restriction"), ("dispute", "dispute_reported")):
@@ -313,34 +405,49 @@ def evaluate_asset(facts: dict, release: dict, asset: dict, as_of: dt.date) -> d
                 next_action=NEXT_ACTIONS["handoff"],
                 handoff="institution_and_professional",
             )
-            result["questions_for_institution"] = [questions.handoff_question(inst_name, asset["product"])]
+            result["questions_for_institution"] = [questions.handoff_question(inst_name, asset["product"], asset["category"])]
             return result
 
-    # 2. The release must be usable and must cover this scope.
-    usable, why = usability(release, as_of)
-    listed = next((i for i in release.get("institutions", []) if i["id"] == asset["institution"]["id"]), None)
-    if not listed and not _covered(release, asset):
+    # 2. Categories and products that never get an automated procedure.
+    if is_tracking_only(asset):
+        return _tracking_result(result, facts, release, asset, inst_name)
+
+    # 3. A product that has not been identified gets no procedure, and never another product's checklist.
+    if asset["product"] in module.product_required:
         result.update(
-            status="coverage_unavailable",
-            reason_code="not_covered",
-            reason=REASONS["not_covered"],
-            next_action=NEXT_ACTIONS["ask_institution"],
-            coverage="tracking_only",
+            status="needs_information",
+            reason_code="product_unspecified",
+            reason=REASONS["product_unspecified"],
+            next_action=NEXT_ACTIONS["product_unspecified"],
+            missing_conditions=["product"],
         )
         _safe_questions(result, facts, release, asset, inst_name)
+        pq = questions.product_question(asset["category"], inst_name)
+        if pq:
+            result["questions_for_family"] = [pq] + result["questions_for_family"]
+        result["questions_for_institution"] = [
+            {"fact": "product", "text": questions.product_question_for_institution(inst_name, asset["category"])}
+        ] + result["questions_for_institution"]
         return result
-    if not usable or not _covered(release, asset):
-        code = why if not usable else "research_pending"
-        result.update(
-            status="coverage_unavailable", reason_code=code, reason=REASONS[code], next_action=NEXT_ACTIONS["ask_institution"], coverage="research_pending"
-        )
-        result["missing_approval"] = {
-            "release_id": release["release_id"],
-            "release_status": release["status"],
-            "institution_research": (listed or {}).get("research_status"),
-            "needs": "independent human review and approval" if code == "policy_not_approved" else code,
-        }
-        result["sources"] = [_citation_view(release, c) for c in (listed or {}).get("citations", [])]
+
+    # 4. The release must be usable and must cover this scope.
+    covered = _covered(release, asset)
+    if not usable or not covered:
+        if not usable and (listed or covered):
+            code = why
+        elif listed and listed.get("research_status") in PENDING_RESEARCH:
+            code = "research_pending"
+        else:
+            code = "not_covered"
+        result.update(status="coverage_unavailable", reason_code=code, reason=REASONS[code], next_action=NEXT_ACTIONS["ask_institution"])
+        if code != "not_covered":
+            result["missing_approval"] = {
+                "release_id": release["release_id"],
+                "release_status": release["status"],
+                "institution_research": (listed or {}).get("research_status"),
+                "needs": "independent human review and approval" if code == "policy_not_approved" else code,
+            }
+            result["sources"] = [_citation_view(release, c) for c in (listed or {}).get("citations", [])]
         _safe_questions(result, facts, release, asset, inst_name)
         return result
 
@@ -351,7 +458,6 @@ def evaluate_asset(facts: dict, release: dict, asset: dict, as_of: dt.date) -> d
             reason_code="not_covered",
             reason=REASONS["not_covered"],
             next_action=NEXT_ACTIONS["ask_institution"],
-            coverage="tracking_only",
         )
         _safe_questions(result, facts, release, asset, inst_name)
         return result
@@ -385,8 +491,8 @@ def evaluate_asset(facts: dict, release: dict, asset: dict, as_of: dt.date) -> d
                     reason=REASONS["conflicting_facts"],
                     next_action=NEXT_ACTIONS["conflicting_facts"],
                 )
-                result["conflicts"] = [{"fact": c, "candidates": (asset.get(c) or {}).get("candidates")} for c in trace.conflicts]
-                u, i = questions.questions_for(trace.conflicts, inst_name, asset["product"])
+                result["conflicts"] = [{"fact": c, "candidates": _fact_state(asset, c).get("candidates")} for c in trace.conflicts]
+                u, i = questions.questions_for(trace.conflicts, inst_name, asset["product"], asset["category"])
             else:
                 result.update(
                     status="needs_information",
@@ -394,7 +500,7 @@ def evaluate_asset(facts: dict, release: dict, asset: dict, as_of: dt.date) -> d
                     reason=REASONS["missing_information"],
                     next_action=NEXT_ACTIONS["missing_information"],
                 )
-                u, i = questions.questions_for(trace.missing, inst_name, asset["product"])
+                u, i = questions.questions_for(trace.missing, inst_name, asset["product"], asset["category"])
             result["matched_conditions"] = trace.matched
             result["missing_conditions"] = trace.missing
             result["questions_for_family"] = u
@@ -409,7 +515,6 @@ def evaluate_asset(facts: dict, release: dict, asset: dict, as_of: dt.date) -> d
             reason_code="no_matching_rule",
             reason=REASONS["no_matching_rule"],
             next_action=NEXT_ACTIONS["ask_institution"],
-            coverage="no_matching_rule",
         )
         _safe_questions(result, facts, release, asset, inst_name)
         return result

@@ -1,0 +1,19 @@
+/* Evidence drawer and source list. Uses tokens from app/globals.css. */
+.evidence-drawer { overscroll-behavior: contain; }
+.evidence-drawer:focus { outline: none; }
+.evidence-head { align-items: center; gap: 8px; margin-bottom: 8px; }
+.evidence-kicker { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+.evidence-title { font-size: 1.2rem; margin: 4px 0 10px; }
+.evidence-kv { margin: 14px 0; font-size: 0.95rem; }
+@media (max-width: 380px) { .evidence-kv { grid-template-columns: 1fr; } .evidence-kv dd { margin-bottom: 6px; } }
+.evidence-text, .evidence-why { margin: 16px 0; }
+.evidence-text h3, .evidence-why h3 { font-size: 1rem; margin-bottom: 6px; }
+.evidence-quote { margin: 0; padding: 10px 14px; border-left: 4px solid var(--brass); background: var(--paper-2); border-radius: 0 10px 10px 0; }
+.source-list > li + li { margin-top: 8px; }
+.source-btn { display: flex; gap: 10px; align-items: flex-start; width: 100%; min-height: var(--tap); padding: 10px 12px; text-align: left; font: inherit; color: inherit;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; }
+.source-btn:hover { border-color: var(--ink-2); }
+.source-btn > svg { flex: none; margin-top: 2px; color: var(--sage-ink); }
+.source-btn .source-meta { display: block; }
+.source-btn.compact { padding: 8px 10px; }
+.evidence-inline { padding-left: 4px; padding-right: 4px; }

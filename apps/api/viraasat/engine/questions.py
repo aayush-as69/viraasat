@@ -7,17 +7,15 @@ even when no reviewed policy covers an account.
 
 from __future__ import annotations
 
-PRODUCT_NAMES = {
-    "savings": {"en": "savings account", "hi": "बचत खाता", "hi-Latn": "savings account"},
-    "current": {"en": "current account", "hi": "चालू खाता", "hi-Latn": "current account"},
-    "account_unspecified": {"en": "account", "hi": "खाता", "hi-Latn": "account"},
-    "fixed_deposit": {"en": "fixed deposit", "hi": "सावधि जमा (FD)", "hi-Latn": "FD"},
-    "recurring_deposit": {"en": "recurring deposit", "hi": "आवर्ती जमा (RD)", "hi-Latn": "RD"},
-}
+from .modules import MODULES
 
 
-def product_name(product: str) -> dict:
-    return PRODUCT_NAMES.get(product, {"en": product.replace("_", " "), "hi": product.replace("_", " ")})
+def product_name(product: str, category: str | None = None) -> dict:
+    cats = [MODULES[category]] if category in MODULES else list(MODULES.values())
+    for m in cats:
+        if product in m.products:
+            return m.products[product]
+    return {"en": product.replace("_", " "), "hi": product.replace("_", " ")}
 
 
 def _fill(template: dict, **kw) -> dict:
@@ -219,25 +217,87 @@ LEAD_QUESTION = {
 }
 
 
-def questions_for(missing: list[str], institution_name: dict, product: str) -> tuple[list[dict], list[dict]]:
-    pname = product_name(product)
+def _detail_template(name: str, category: str | None):
+    if not name.startswith("details.") or category not in MODULES:
+        return None
+    spec = MODULES[category].all_details().get(name[len("details.") :])
+    return spec["question"] if spec else None
+
+
+def questions_for(missing: list[str], institution_name: dict, product: str, category: str | None = None) -> tuple[list[dict], list[dict]]:
+    """Questions for each missing fact or category detail (``details.<key>``)."""
+    pname = product_name(product, category)
     user_qs, inst_qs = [], []
     for name in missing:
-        tpl = FACT_QUESTIONS.get(name)
+        tpl = FACT_QUESTIONS.get(name) or _detail_template(name, category)
         if not tpl:
             continue
         user_qs.append({"fact": name, "text": _fill(tpl["user"], product=pname, institution=institution_name)})
-        inst_qs.append({"fact": name, "text": _fill(tpl["institution"], product=pname, institution=institution_name)})
+        if tpl.get("institution"):
+            inst_qs.append({"fact": name, "text": _fill(tpl["institution"], product=pname, institution=institution_name)})
     return user_qs, inst_qs
 
 
-def generic_institution_question(institution_name: dict, product: str) -> dict:
-    return {"fact": None, "text": _fill(GENERIC_INSTITUTION_QUESTION, product=product_name(product), institution=institution_name)}
+def product_question(category: str, institution_name: dict) -> dict | None:
+    m = MODULES.get(category)
+    if not m or not m.product_question:
+        return None
+    return {"fact": "product", "text": _fill(m.product_question, institution=institution_name)}
 
 
-def handoff_question(institution_name: dict, product: str) -> dict:
-    return {"fact": None, "text": _fill(HANDOFF_QUESTION, product=product_name(product), institution=institution_name)}
+def next_step(category: str, institution_name: dict) -> dict:
+    return _fill(MODULES[category].next_step, institution=institution_name)
+
+
+GENERIC_BY_CATEGORY = {
+    "life_insurance": {
+        "en": "Ask {institution}: which claim form and document list currently apply to a death claim on this {product}?",
+        "hi": "{institution} से पूछें: इस {product} पर मृत्यु दावे के लिए अभी कौन सा दावा फ़ॉर्म और दस्तावेज़ सूची लागू है?",
+        "hi-Latn": "{institution} se poochhein: is {product} par death claim ke liye abhi kaunsa claim form aur document list lagu hai?",
+    },
+    "epf_pension": {
+        "en": "Ask {institution}: which claim forms and documents apply to the {product} after a member's death?",
+        "hi": "{institution} से पूछें: सदस्य की मृत्यु के बाद {product} के लिए कौन से दावा फ़ॉर्म और दस्तावेज़ लागू हैं?",
+        "hi-Latn": "{institution} se poochhein: member ki death ke baad {product} ke liye kaunse claim forms aur documents lagu hain?",
+    },
+    "mutual_fund": {
+        "en": "Ask {institution}: which transmission request form and document list currently apply to this {product}?",
+        "hi": "{institution} से पूछें: इस {product} के लिए अभी कौन सा ट्रांसमिशन अनुरोध फ़ॉर्म और दस्तावेज़ सूची लागू है?",
+        "hi-Latn": "{institution} se poochhein: is {product} ke liye abhi kaunsa transmission request form aur document list lagu hai?",
+    },
+    "government_benefit": {
+        "en": "Ask {institution}: which application form and documents apply to the {product} after a death in the family, and by when should the family apply?",
+        "hi": "{institution} से पूछें: परिवार में मृत्यु के बाद {product} के लिए कौन सा आवेदन फ़ॉर्म और दस्तावेज़ लागू हैं, और परिवार को कब तक आवेदन करना चाहिए?",
+        "hi-Latn": "{institution} se poochhein: family mein death ke baad {product} ke liye kaunsa application form aur documents lagu hain, aur family ko kab tak apply karna chahiye?",
+    },
+    "other": {
+        "en": "Ask {institution}: what do you need from the family to deal with this {product}?",
+        "hi": "{institution} से पूछें: इस {product} के लिए आपको परिवार से क्या चाहिए?",
+        "hi-Latn": "{institution} se poochhein: is {product} ke liye aapko family se kya chahiye?",
+    },
+}
+GENERIC_BY_CATEGORY["demat"] = GENERIC_BY_CATEGORY["mutual_fund"]
+
+
+def generic_institution_question(institution_name: dict, product: str, category: str | None = None) -> dict:
+    tpl = GENERIC_BY_CATEGORY.get(category, GENERIC_INSTITUTION_QUESTION)
+    return {"fact": None, "text": _fill(tpl, product=product_name(product, category), institution=institution_name)}
+
+
+def handoff_question(institution_name: dict, product: str, category: str | None = None) -> dict:
+    return {"fact": None, "text": _fill(HANDOFF_QUESTION, product=product_name(product, category), institution=institution_name)}
 
 
 def lead_question(description: str) -> dict:
     return {"fact": None, "text": _fill(LEAD_QUESTION, description=description)}
+
+
+PRODUCT_INSTITUTION_QUESTION = {
+    "en": "Ask {institution}: which scheme or product is this, and which claim form applies to it?",
+    "hi": "{institution} से पूछें: यह कौन सी योजना या उत्पाद है, और इस पर कौन सा दावा फ़ॉर्म लागू है?",
+    "hi-Latn": "{institution} se poochhein: yeh kaunsi scheme ya product hai, aur is par kaunsa claim form lagu hai?",
+}
+
+
+def product_question_for_institution(institution_name: dict, category: str) -> dict:
+    return _fill(PRODUCT_INSTITUTION_QUESTION, institution=institution_name)

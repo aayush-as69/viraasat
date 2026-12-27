@@ -1,0 +1,28 @@
+/* Reviewer console. Desktop-first density, still single-column on phones. */
+.rv-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.rv-release { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 14px; }
+.rv-version { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.rv-history { list-style: none; padding: 0; margin: 6px 0 0; font-size: 0.9rem; }
+.rv-history li { padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.rv-legend { display: grid; gap: 8px; grid-template-columns: 1fr; margin: 0; }
+@media (min-width: 800px) { .rv-legend { grid-template-columns: repeat(3, 1fr); } }
+.rv-legend > div { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; background: var(--card); }
+.rv-legend dt { font-weight: 700; }
+.rv-legend dd { margin: 4px 0 0; font-size: 0.9rem; }
+.rv-diff { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.85rem; }
+.rv-diff th { text-align: left; background: var(--paper-2); padding: 6px 8px; position: sticky; top: 0; }
+.rv-diff td { vertical-align: top; padding: 4px 8px; border-top: 1px solid #eee5d2; white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, monospace; }
+.rv-diff tr.removed td.old, .rv-diff tr.changed td.old { background: var(--danger-bg); }
+.rv-diff tr.added td.new, .rv-diff tr.changed td.new { background: var(--sage); }
+.rv-diff-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.rv-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.rv-table th, .rv-table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rv-table th { background: var(--paper-2); }
+.rv-scroll { overflow-x: auto; }
+.rv-kind { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); }
+.rv-kind.fetch { background: #e7eef8; color: #1f3f6b; border-color: #b9cbe6; }
+.rv-kind.manual { background: var(--brass-soft); color: #5a4214; border-color: var(--brass); }
+.rv-kind.failed { background: var(--danger-bg); color: var(--danger-ink); border-color: #f0b4ad; }
+.rv-kind.approval { background: var(--sage); color: var(--sage-ink); border-color: var(--sage-2); }
+.rv-kind.text_match { background: #efe7f6; color: #4b2a6b; border-color: #cdb6e0; }
+.rv-mark { font-weight: 700; }
