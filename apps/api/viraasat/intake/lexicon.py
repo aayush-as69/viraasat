@@ -20,6 +20,31 @@ INSTITUTIONS = {
     "epfo": {"name": "Employees' Provident Fund Organisation", "aliases": ["epfo"], "kind": "epf"},
     "indiapost": {"name": "India Post", "aliases": ["post office", "india post", "dak ghar", "डाकघर", "पोस्ट ऑफिस", "पोस्ट ऑफ़िस"], "kind": "post"},
     # Fictional institutions used in sample mode.
+    "suraksha": {
+        "name": "Suraksha Jeevan Bima (fictional)",
+        "aliases": ["suraksha jeevan bima", "suraksha bima", "suraksha", "सुरक्षा बीमा", "सुरक्षा"],
+        "kind": "insurer",
+        "fictional": True,
+    },
+    "shramik": {
+        "name": "Shramik Nidhi Office (fictional)",
+        "aliases": ["shramik nidhi office", "shramik nidhi", "shramik", "श्रमिक निधि"],
+        "kind": "epf",
+        "fictional": True,
+    },
+    "ganga-mf": {
+        "name": "Ganga Mutual Fund (fictional)",
+        "aliases": ["ganga mutual fund", "ganga mf", "ganga fund", "गंगा म्यूचुअल फंड", "गंगा फंड"],
+        "kind": "fund",
+        "fictional": True,
+    },
+    "narmada": {
+        "name": "Narmada Securities (fictional participant)",
+        "aliases": ["narmada securities", "narmada", "नर्मदा सिक्योरिटीज़", "नर्मदा"],
+        "kind": "depository",
+        "fictional": True,
+    },
+    "dak-sample": {"name": "Sample Dak Savings (fictional)", "aliases": ["sample dak savings", "dak savings", "डाक बचत"], "kind": "post", "fictional": True},
     "kaveri": {
         "name": "Kaveri Gramin Bank (fictional)",
         "aliases": ["kaveri gramin bank", "kaveri bank", "kaveri", "कावेरी बैंक", "कावेरी"],
@@ -47,6 +72,22 @@ PRODUCTS = {
     "current": ["current account", "करंट अकाउंट", "चालू खाता"],
     "account_unspecified": ["account", "a/c", "khata", "khaata", "अकाउंट", "खाता", "खाते"],
 }
+
+# Post office savings schemes. "PPF" alone can also be at a bank, so only a post
+# office mention or a post-only scheme name makes the asset a post office one.
+POST_PRODUCTS = {
+    "nsc": ["nsc", "national savings certificate", "एनएससी"],
+    "kvp": ["kvp", "kisan vikas patra", "किसान विकास पत्र"],
+    "ppf": ["ppf", "public provident fund", "पीपीएफ"],
+    "mis": ["mis", "monthly income scheme", "मासिक आय योजना"],
+    "scss": ["scss", "senior citizen savings scheme", "senior citizens savings scheme", "वरिष्ठ नागरिक बचत योजना"],
+    "ssa": ["sukanya", "sukanya samriddhi", "सुकन्या", "सुकन्या समृद्धि"],
+}
+POST_ONLY = {"nsc", "kvp", "mis", "scss", "ssa"}
+FUND = ["mutual fund", "mutual funds", "sip", "folio", "म्यूचुअल फंड", "म्यूचुअल फ़ंड", "म्यूचुअल फण्ड"]
+DEMAT = ["demat", "demat account", "shares", "share market", "stocks", "डीमैट", "शेयर"]
+BENEFIT = ["nfbs", "family benefit", "parivarik labh", "sarkari yojana", "government scheme", "yojana", "योजना", "पारिवारिक लाभ"]
+NFBS = ["nfbs", "national family benefit", "family benefit"]
 
 PRODUCT_CATEGORY = {
     "fixed_deposit": "deposit",

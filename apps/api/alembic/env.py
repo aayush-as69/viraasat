@@ -1,8 +1,8 @@
 import os
 
-from alembic import context
 from sqlalchemy import create_engine
 
+from alembic import context
 from viraasat.config import get_settings
 from viraasat.db.models import Base
 

@@ -33,6 +33,7 @@ const dict = await buildDictionaries();
 const report = { missing_en: [], missing_hi: [], missing_hiLatn: [] };
 for (const [key, file] of [...used].sort()) {
   if (areaFilter && !key.startsWith(areaFilter + '.')) continue;
+  if (dict.en[key] === undefined && Object.keys(dict.en).some((k) => k.startsWith(key + '.'))) continue; // a namespace prefix
   if (dict.en[key] === undefined) report.missing_en.push(`${key}  (${file})`);
   else {
     if (dict.hi[key] === undefined) report.missing_hi.push(key);

@@ -15,7 +15,7 @@ import zlib
 
 import pytest
 from api_helpers import make_client, make_settings
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from pypdf import PdfWriter
 from pypdf.generic import DictionaryObject, NameObject, TextStringObject
 
@@ -191,7 +191,9 @@ def synthetic_pdf(pages: int = 1) -> bytes:
 def pdf_with_js() -> bytes:
     w = PdfWriter()
     w.add_blank_page(200, 200)
-    w._root_object[NameObject("/OpenAction")] = DictionaryObject({NameObject("/S"): NameObject("/JavaScript"), NameObject("/JS"): TextStringObject("app.alert(1)")})
+    w._root_object[NameObject("/OpenAction")] = DictionaryObject(
+        {NameObject("/S"): NameObject("/JavaScript"), NameObject("/JS"): TextStringObject("app.alert(1)")}
+    )
     buf = io.BytesIO()
     w.write(buf)
     return buf.getvalue()

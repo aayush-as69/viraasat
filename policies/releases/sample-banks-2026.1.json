@@ -6,9 +6,9 @@
  "status": "approved",
  "jurisdiction": "IN",
  "title": {
-  "en": "Sample release · fictional banks",
-  "hi": "नमूना रिलीज़ · काल्पनिक बैंक",
-  "hi-Latn": "Sample release · fictional banks"
+  "en": "Sample release · fictional institutions",
+  "hi": "नमूना रिलीज़ · काल्पनिक संस्थाएँ",
+  "hi-Latn": "Sample release · fictional institutions"
  },
  "authors": [
   "sample-fixture"
@@ -58,6 +58,92 @@
    "categories": [
     "bank_savings",
     "deposit"
+   ]
+  },
+  {
+   "id": "suraksha",
+   "name": {
+    "en": "Suraksha Jeevan Bima (fictional)",
+    "hi": "सुरक्षा जीवन बीमा (काल्पनिक)",
+    "hi-Latn": "Suraksha Jeevan Bima (fictional)"
+   },
+   "fictional": true,
+   "categories": [
+    "life_insurance"
+   ]
+  },
+  {
+   "id": "shramik",
+   "name": {
+    "en": "Shramik Nidhi Office (fictional)",
+    "hi": "श्रमिक निधि कार्यालय (काल्पनिक)",
+    "hi-Latn": "Shramik Nidhi Office (fictional)"
+   },
+   "fictional": true,
+   "categories": [
+    "epf_pension"
+   ]
+  },
+  {
+   "id": "ganga-mf",
+   "name": {
+    "en": "Ganga Mutual Fund (fictional)",
+    "hi": "गंगा म्यूचुअल फंड (काल्पनिक)",
+    "hi-Latn": "Ganga Mutual Fund (fictional)"
+   },
+   "fictional": true,
+   "categories": [
+    "mutual_fund"
+   ]
+  },
+  {
+   "id": "yamuna-rta",
+   "name": {
+    "en": "Yamuna Registrar Services (fictional)",
+    "hi": "यमुना रजिस्ट्रार सर्विसेज़ (काल्पनिक)",
+    "hi-Latn": "Yamuna Registrar Services (fictional)"
+   },
+   "fictional": true,
+   "categories": [
+    "mutual_fund"
+   ],
+   "role": "registrar"
+  },
+  {
+   "id": "narmada",
+   "name": {
+    "en": "Narmada Securities (fictional participant)",
+    "hi": "नर्मदा सिक्योरिटीज़ (काल्पनिक प्रतिभागी)",
+    "hi-Latn": "Narmada Securities (fictional participant)"
+   },
+   "fictional": true,
+   "categories": [
+    "demat"
+   ]
+  },
+  {
+   "id": "sample-welfare",
+   "name": {
+    "en": "Sample District Welfare Office (fictional)",
+    "hi": "नमूना ज़िला कल्याण कार्यालय (काल्पनिक)",
+    "hi-Latn": "Sample District Welfare Office (fictional)"
+   },
+   "fictional": true,
+   "categories": [
+    "government_benefit"
+   ],
+   "role": "administrator"
+  },
+  {
+   "id": "dak-sample",
+   "name": {
+    "en": "Sample Dak Savings (fictional)",
+    "hi": "नमूना डाक बचत (काल्पनिक)",
+    "hi-Latn": "Sample Dak Savings (fictional)"
+   },
+   "fictional": true,
+   "categories": [
+    "post_office"
    ]
   }
  ],
@@ -511,6 +597,258 @@
     "hi": "नमूना पाठ: पुस्तिका में नॉमिनी फ़ॉर्म, जीवित धारक अनुरोध, सरल दावा फ़ॉर्म और समय-पूर्व बंद करने का अनुरोध है।",
     "hi-Latn": "Sample text: booklet mein nominee form, survivor request, simple claim form aur premature closure request hai."
    }
+  },
+  {
+   "id": "c-suraksha-death-claim",
+   "publisher": "Suraksha Jeevan Bima (fictional)",
+   "title": "SJB sample claims guide 2026",
+   "url": null,
+   "locator": "Section 2 (death claims with a nominee)",
+   "effective_date": "2026-01-01",
+   "last_checked": null,
+   "check_status": "sample",
+   "review_state": "sample",
+   "sample": true,
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Sample text: the nominee sends the claim form, death certificate, policy bond and bank proof.",
+    "hi": "नमूना पाठ: नॉमिनी दावा फ़ॉर्म, मृत्यु प्रमाण पत्र, पॉलिसी बॉन्ड और बैंक प्रमाण भेजता है।",
+    "hi-Latn": "Sample text: nominee claim form, death certificate, policy bond aur bank proof bhejta hai."
+   }
+  },
+  {
+   "id": "c-suraksha-early-claim",
+   "publisher": "Suraksha Jeevan Bima (fictional)",
+   "title": "SJB sample claims guide 2026",
+   "url": null,
+   "locator": "Section 3 (claims within three years)",
+   "effective_date": "2026-01-01",
+   "last_checked": null,
+   "check_status": "sample",
+   "review_state": "sample",
+   "sample": true,
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Sample text: when the policy is under three years old, the insurer also asks for the treating doctor's certificate and hospital records.",
+    "hi": "नमूना पाठ: पॉलिसी तीन साल से कम पुरानी हो तो बीमा कंपनी डॉक्टर का प्रमाण पत्र और अस्पताल के रिकॉर्ड भी माँगती है।",
+    "hi-Latn": "Sample text: policy teen saal se kam purani ho to insurer doctor ka certificate aur hospital records bhi maangta hai."
+   }
+  },
+  {
+   "id": "c-suraksha-no-nominee",
+   "publisher": "Suraksha Jeevan Bima (fictional)",
+   "title": "SJB sample claims guide 2026",
+   "url": null,
+   "locator": "Section 4 (no nominee)",
+   "effective_date": "2026-01-01",
+   "last_checked": null,
+   "check_status": "sample",
+   "review_state": "sample",
+   "sample": true,
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Sample text: without a nominee, the insurer asks for a court document showing who can receive the money.",
+    "hi": "नमूना पाठ: नॉमिनी न हो तो बीमा कंपनी अदालती दस्तावेज़ माँगती है जो बताए कि पैसा कौन ले सकता है।",
+    "hi-Latn": "Sample text: nominee na ho to insurer court document maangta hai jo bataye ki paisa kaun le sakta hai."
+   }
+  },
+  {
+   "id": "c-suraksha-lost-policy",
+   "publisher": "Suraksha Jeevan Bima (fictional)",
+   "title": "SJB sample claims guide 2026",
+   "url": null,
+   "locator": "Section 5 (lost policy documents)",
+   "effective_date": "2026-01-01",
+   "last_checked": null,
+   "check_status": "sample",
+   "review_state": "sample",
+   "sample": true,
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Sample text: if the policy bond is lost, an indemnity on the insurer's format is accepted instead.",
+    "hi": "नमूना पाठ: पॉलिसी बॉन्ड खो गया हो तो उसकी जगह बीमा कंपनी के प्रारूप पर क्षतिपूर्ति स्वीकार है।",
+    "hi-Latn": "Sample text: policy bond kho gaya ho to uski jagah insurer ke format par indemnity accept hai."
+   }
+  },
+  {
+   "id": "c-shramik-pf",
+   "publisher": "Shramik Nidhi Office (fictional)",
+   "title": "SNO sample member death claims circular 2026",
+   "url": null,
+   "locator": "Para 2 (provident fund)",
+   "effective_date": "2026-01-01",
+   "last_checked": null,
+   "check_status": "sample",
+   "review_state": "sample",
+   "sample": true,
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Sample text: the nominee files form SN-20 with the employer's attestation; without a nominee, family members file together.",
+    "hi": "नमूना पाठ: नॉमिनी नियोक्ता के सत्यापन के साथ फ़ॉर्म SN-20 भरता है; नॉमिनी न हो तो परिवार के सदस्य साथ भरते हैं।",
+    "hi-Latn": "Sample text: nominee employer ke attestation ke saath form SN-20 bharta hai; nominee na ho to family members saath bharte hain."
+   }
+  },
+  {
+   "id": "c-shramik-pension",
+   "publisher": "Shramik Nidhi Office (fictional)",
+   "title": "SNO sample member death claims circular 2026",
+   "url": null,
+   "locator": "Para 3 (family pension)",
+   "effective_date": "2026-01-01",
+   "last_checked": null,
+   "check_status": "sample",
+   "review_state": "sample",
+   "sample": true,
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Sample text: the surviving spouse, or a child, files form SN-10D with proof of the relationship.",
+    "hi": "नमूना पाठ: जीवित जीवनसाथी, या संतान, रिश्ते के प्रमाण के साथ फ़ॉर्म SN-10D भरते हैं।",
+    "hi-Latn": "Sample text: surviving spouse, ya bachcha, rishte ke proof ke saath form SN-10D bharte hain."
+   }
+  },
+  {
+   "id": "c-shramik-edli",
+   "publisher": "Shramik Nidhi Office (fictional)",
+   "title": "SNO sample member death claims circular 2026",
+   "url": null,
+   "locator": "Para 4 (linked insurance)",
+   "effective_date": "2026-01-01",
+   "last_checked": null,
+   "check_status": "sample",
+   "review_state": "sample",
+   "sample": true,
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Sample text: the linked insurance benefit is claimed on form SN-5IF by the nominee or family members.",
+    "hi": "नमूना पाठ: संबद्ध बीमा लाभ नॉमिनी या परिवार के सदस्य फ़ॉर्म SN-5IF पर माँगते हैं।",
+    "hi-Latn": "Sample text: linked insurance benefit nominee ya family members form SN-5IF par claim karte hain."
+   }
+  },
+  {
+   "id": "c-ganga-transmission",
+   "publisher": "Ganga Mutual Fund (fictional)",
+   "title": "GMF sample transmission guide 2026",
+   "url": null,
+   "locator": "Section 1 (nominee or surviving holder)",
+   "effective_date": "2026-01-01",
+   "last_checked": null,
+   "check_status": "sample",
+   "review_state": "sample",
+   "sample": true,
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Sample text: the nominee or surviving holder sends the transmission request with the death certificate and their KYC.",
+    "hi": "नमूना पाठ: नॉमिनी या जीवित धारक मृत्यु प्रमाण पत्र और अपने KYC के साथ ट्रांसमिशन अनुरोध भेजते हैं।",
+    "hi-Latn": "Sample text: nominee ya surviving holder death certificate aur apne KYC ke saath transmission request bhejte hain."
+   }
+  },
+  {
+   "id": "c-ganga-heirs",
+   "publisher": "Ganga Mutual Fund (fictional)",
+   "title": "GMF sample transmission guide 2026",
+   "url": null,
+   "locator": "Section 2 (no nominee)",
+   "effective_date": "2026-01-01",
+   "last_checked": null,
+   "check_status": "sample",
+   "review_state": "sample",
+   "sample": true,
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Sample text: without a nominee, up to the fund's limit the heirs give an indemnity and affidavit; above it, a court document.",
+    "hi": "नमूना पाठ: नॉमिनी न हो तो फंड की सीमा तक वारिस क्षतिपूर्ति और शपथपत्र देते हैं; उससे ऊपर अदालती दस्तावेज़।",
+    "hi-Latn": "Sample text: nominee na ho to fund ki limit tak heirs indemnity aur affidavit dete hain; usse upar court document."
+   }
+  },
+  {
+   "id": "c-narmada-transmission",
+   "publisher": "Narmada Securities (fictional participant)",
+   "title": "NS sample transmission note 2026",
+   "url": null,
+   "locator": "Clause 1 and 2",
+   "effective_date": "2026-01-01",
+   "last_checked": null,
+   "check_status": "sample",
+   "review_state": "sample",
+   "sample": true,
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Sample text: the nominee or surviving holder files the transmission form with the death certificate and client master list.",
+    "hi": "नमूना पाठ: नॉमिनी या जीवित धारक मृत्यु प्रमाण पत्र और क्लाइंट मास्टर सूची के साथ ट्रांसमिशन फ़ॉर्म भरते हैं।",
+    "hi-Latn": "Sample text: nominee ya surviving holder death certificate aur client master list ke saath transmission form bharte hain."
+   }
+  },
+  {
+   "id": "c-narmada-heirs",
+   "publisher": "Narmada Securities (fictional participant)",
+   "title": "NS sample transmission note 2026",
+   "url": null,
+   "locator": "Clause 3",
+   "effective_date": "2026-01-01",
+   "last_checked": null,
+   "check_status": "sample",
+   "review_state": "sample",
+   "sample": true,
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Sample text: without a nominee, the participant asks for a court document above its limit.",
+    "hi": "नमूना पाठ: नॉमिनी न हो तो सीमा से ऊपर प्रतिभागी अदालती दस्तावेज़ माँगता है।",
+    "hi-Latn": "Sample text: nominee na ho to limit se upar participant court document maangta hai."
+   }
+  },
+  {
+   "id": "c-welfare-scheme",
+   "publisher": "Sample District Welfare Office (fictional)",
+   "title": "Sample family support scheme note 2026",
+   "url": null,
+   "locator": "Eligibility and application",
+   "effective_date": "2026-01-01",
+   "last_checked": null,
+   "check_status": "sample",
+   "review_state": "sample",
+   "sample": true,
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Sample text: a household on a priority card can apply within the scheme's time limit after the death of its main earner.",
+    "hi": "नमूना पाठ: प्राथमिकता कार्ड वाला परिवार मुख्य कमाने वाले के देहांत के बाद योजना की समय-सीमा में आवेदन कर सकता है।",
+    "hi-Latn": "Sample text: priority card wala family main earner ke dehaant ke baad scheme ki time limit mein apply kar sakta hai."
+   }
+  },
+  {
+   "id": "c-dak-claim",
+   "publisher": "Sample Dak Savings (fictional)",
+   "title": "SDS sample deceased claims order 2026",
+   "url": null,
+   "locator": "Para 5 and 6",
+   "effective_date": "2026-01-01",
+   "last_checked": null,
+   "check_status": "sample",
+   "review_state": "sample",
+   "sample": true,
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Sample text: the nominee claims on form SD-11; without a nominee, heirs claim up to the stated limit with an indemnity, and above it with a court document.",
+    "hi": "नमूना पाठ: नॉमिनी फ़ॉर्म SD-11 पर दावा करता है; नॉमिनी न हो तो वारिस बताई सीमा तक क्षतिपूर्ति के साथ, और उससे ऊपर अदालती दस्तावेज़ के साथ दावा करते हैं।",
+    "hi-Latn": "Sample text: nominee form SD-11 par claim karta hai; nominee na ho to heirs batayi limit tak indemnity ke saath, aur usse upar court document ke saath claim karte hain."
+   }
+  },
+  {
+   "id": "c-sample-limits",
+   "publisher": "Sample Regulator (fictional)",
+   "title": "Sample schedule of limits for funds, securities and postal savings (fictional)",
+   "url": null,
+   "locator": "Rows 3 to 5",
+   "effective_date": "2026-01-01",
+   "last_checked": null,
+   "check_status": "sample",
+   "review_state": "sample",
+   "sample": true,
+   "passage_permission": "original_explanation",
+   "explanation": {
+    "en": "Sample text: the fictional limits used by the sample fund, participant and postal savings rules.",
+    "hi": "नमूना पाठ: नमूना फंड, प्रतिभागी और डाक बचत नियमों में इस्तेमाल काल्पनिक सीमाएँ।",
+    "hi-Latn": "Sample text: sample fund, participant aur postal savings rules mein use hui fictional limits."
+   }
   }
  ],
  "figures": {
@@ -564,6 +902,48 @@
    "citations": [
     "c-saptarishi-threshold"
    ]
+  },
+  "fig-ganga-threshold": {
+   "paise": 50000000,
+   "kind": "institution_threshold",
+   "institution": "ganga-mf",
+   "label": {
+    "en": "Ganga Mutual Fund (fictional) limit for claims without a court document",
+    "hi": "गंगा म्यूचुअल फंड (काल्पनिक) की बिना अदालती दस्तावेज़ वाले दावों की सीमा",
+    "hi-Latn": "Ganga Mutual Fund (fictional) limit for claims without a court document"
+   },
+   "citations": [
+    "c-ganga-heirs",
+    "c-sample-limits"
+   ]
+  },
+  "fig-narmada-threshold": {
+   "paise": 50000000,
+   "kind": "institution_threshold",
+   "institution": "narmada",
+   "label": {
+    "en": "Narmada Securities (fictional) limit for claims without a court document",
+    "hi": "नर्मदा सिक्योरिटीज़ (काल्पनिक) की बिना अदालती दस्तावेज़ वाले दावों की सीमा",
+    "hi-Latn": "Narmada Securities (fictional) limit for claims without a court document"
+   },
+   "citations": [
+    "c-narmada-heirs",
+    "c-sample-limits"
+   ]
+  },
+  "fig-dak-threshold": {
+   "paise": 50000000,
+   "kind": "institution_threshold",
+   "institution": "dak-sample",
+   "label": {
+    "en": "Sample Dak Savings (fictional) limit for claims without a court document",
+    "hi": "नमूना डाक बचत (काल्पनिक) की बिना अदालती दस्तावेज़ वाले दावों की सीमा",
+    "hi-Latn": "Sample Dak Savings (fictional) limit for claims without a court document"
+   },
+   "citations": [
+    "c-dak-claim",
+    "c-sample-limits"
+   ]
   }
  },
  "aggregates": {
@@ -598,6 +978,36 @@
    "date_basis": "date_of_death",
    "citations": [
     "c-saptarishi-threshold"
+   ]
+  },
+  "agg-ganga": {
+   "group_by": "institution",
+   "categories": [
+    "mutual_fund"
+   ],
+   "date_basis": "date_of_death",
+   "citations": [
+    "c-ganga-heirs"
+   ]
+  },
+  "agg-narmada": {
+   "group_by": "institution",
+   "categories": [
+    "demat"
+   ],
+   "date_basis": "date_of_death",
+   "citations": [
+    "c-narmada-heirs"
+   ]
+  },
+  "agg-dak": {
+   "group_by": "institution",
+   "categories": [
+    "post_office"
+   ],
+   "date_basis": "date_of_death",
+   "citations": [
+    "c-dak-claim"
    ]
   }
  },
@@ -768,6 +1178,159 @@
    },
    "form": "original",
    "concerns": "surviving_holder"
+  },
+  "policy-document": {
+   "name": {
+    "en": "Original policy document (bond)",
+    "hi": "मूल पॉलिसी दस्तावेज़ (बॉन्ड)",
+    "hi-Latn": "Original policy document (bond)"
+   },
+   "form": "original",
+   "concerns": "account"
+  },
+  "lost-policy-indemnity": {
+   "name": {
+    "en": "Indemnity for a lost policy document",
+    "hi": "खोए पॉलिसी दस्तावेज़ के लिए क्षतिपूर्ति",
+    "hi-Latn": "Khoye policy document ke liye indemnity"
+   },
+   "form": "original",
+   "concerns": "claimant"
+  },
+  "claimant-bank-proof": {
+   "name": {
+    "en": "Claimant's bank account proof (cancelled cheque or passbook page)",
+    "hi": "दावेदार के बैंक खाते का प्रमाण (रद्द चेक या पासबुक पेज)",
+    "hi-Latn": "Claimant ke bank account ka proof (cancelled cheque ya passbook page)"
+   },
+   "form": "copy",
+   "concerns": "claimant"
+  },
+  "medical-attendant-certificate": {
+   "name": {
+    "en": "Certificate from the last treating doctor",
+    "hi": "आख़िरी इलाज करने वाले डॉक्टर का प्रमाण पत्र",
+    "hi-Latn": "Aakhri ilaaj karne wale doctor ka certificate"
+   },
+   "form": "original",
+   "concerns": "deceased"
+  },
+  "hospital-records": {
+   "name": {
+    "en": "Hospital treatment records",
+    "hi": "अस्पताल के इलाज के रिकॉर्ड",
+    "hi-Latn": "Hospital ke ilaaj ke records"
+   },
+   "form": "copy",
+   "concerns": "deceased"
+  },
+  "employer-attestation": {
+   "name": {
+    "en": "Employer's attestation on the claim form",
+    "hi": "दावा फ़ॉर्म पर नियोक्ता का सत्यापन",
+    "hi-Latn": "Claim form par employer ka attestation"
+   },
+   "form": "original",
+   "concerns": "claimant"
+  },
+  "family-members-declaration": {
+   "name": {
+    "en": "Declaration listing family members",
+    "hi": "परिवार के सदस्यों की सूची वाला घोषणा पत्र",
+    "hi-Latn": "Family members ki list wala declaration"
+   },
+   "form": "original",
+   "concerns": "claimant"
+  },
+  "marriage-proof": {
+   "name": {
+    "en": "Proof of marriage",
+    "hi": "विवाह का प्रमाण",
+    "hi-Latn": "Shaadi ka proof"
+   },
+   "form": "copy",
+   "concerns": "claimant"
+  },
+  "child-birth-proof": {
+   "name": {
+    "en": "Child's proof of age",
+    "hi": "संतान की उम्र का प्रमाण",
+    "hi-Latn": "Bachche ki umar ka proof"
+   },
+   "form": "copy",
+   "concerns": "claimant"
+  },
+  "transmission-request": {
+   "name": {
+    "en": "Transmission request form",
+    "hi": "ट्रांसमिशन अनुरोध फ़ॉर्म",
+    "hi-Latn": "Transmission request form"
+   },
+   "form": "original",
+   "concerns": "claimant"
+  },
+  "claimant-kyc": {
+   "name": {
+    "en": "Claimant's KYC record",
+    "hi": "दावेदार का KYC रिकॉर्ड",
+    "hi-Latn": "Claimant ka KYC record"
+   },
+   "form": "copy",
+   "concerns": "claimant"
+  },
+  "account-statement": {
+   "name": {
+    "en": "Latest account or holding statement",
+    "hi": "नवीनतम खाता या होल्डिंग विवरण",
+    "hi-Latn": "Latest account ya holding statement"
+   },
+   "form": "copy",
+   "concerns": "account"
+  },
+  "client-master": {
+   "name": {
+    "en": "Client master list of the deceased's demat account",
+    "hi": "मृतक के डीमैट खाते की क्लाइंट मास्टर सूची",
+    "hi-Latn": "Deceased ke demat account ki client master list"
+   },
+   "form": "copy",
+   "concerns": "account"
+  },
+  "household-card": {
+   "name": {
+    "en": "Household ration card",
+    "hi": "परिवार का राशन कार्ड",
+    "hi-Latn": "Family ka ration card"
+   },
+   "form": "copy",
+   "concerns": "claimant"
+  },
+  "income-declaration": {
+   "name": {
+    "en": "Household income declaration",
+    "hi": "परिवार की आय का घोषणा पत्र",
+    "hi-Latn": "Family ki income ka declaration"
+   },
+   "form": "original",
+   "concerns": "claimant"
+  },
+  "age-proof-deceased": {
+   "name": {
+    "en": "Proof of age of the person who died",
+    "hi": "जिनका देहांत हुआ उनकी उम्र का प्रमाण",
+    "hi-Latn": "Jinka dehaant hua unki umar ka proof"
+   },
+   "form": "copy",
+   "concerns": "deceased"
+  },
+  "postal-passbook-or-certificate": {
+   "name": {
+    "en": "Passbook or savings certificate",
+    "hi": "पासबुक या बचत पत्र",
+    "hi-Latn": "Passbook ya savings certificate"
+   },
+   "form": "original",
+   "concerns": "account"
   }
  },
  "forms": {
@@ -913,6 +1476,114 @@
    "url": null,
    "citations": [
     "c-saptarishi-forms"
+   ]
+  },
+  "suraksha:SJB-3783": {
+   "name": {
+    "en": "SJB 3783 · Death claim form (sample)",
+    "hi": "SJB 3783 · मृत्यु दावा फ़ॉर्म (नमूना)",
+    "hi-Latn": "SJB 3783 · Death claim form (sample)"
+   },
+   "version": "2026-1",
+   "url": null,
+   "citations": [
+    "c-suraksha-death-claim"
+   ]
+  },
+  "suraksha:SJB-3784": {
+   "name": {
+    "en": "SJB 3784 · Treating doctor's certificate (sample)",
+    "hi": "SJB 3784 · इलाज करने वाले डॉक्टर का प्रमाण पत्र (नमूना)",
+    "hi-Latn": "SJB 3784 · Treating doctor's certificate (sample)"
+   },
+   "version": "2026-1",
+   "url": null,
+   "citations": [
+    "c-suraksha-early-claim"
+   ]
+  },
+  "shramik:SN-20": {
+   "name": {
+    "en": "SN-20 · Provident fund death claim (sample)",
+    "hi": "SN-20 · भविष्य निधि मृत्यु दावा (नमूना)",
+    "hi-Latn": "SN-20 · Provident fund death claim (sample)"
+   },
+   "version": "2026-1",
+   "url": null,
+   "citations": [
+    "c-shramik-pf"
+   ]
+  },
+  "shramik:SN-10D": {
+   "name": {
+    "en": "SN-10D · Family pension claim (sample)",
+    "hi": "SN-10D · पारिवारिक पेंशन दावा (नमूना)",
+    "hi-Latn": "SN-10D · Family pension claim (sample)"
+   },
+   "version": "2026-1",
+   "url": null,
+   "citations": [
+    "c-shramik-pension"
+   ]
+  },
+  "shramik:SN-5IF": {
+   "name": {
+    "en": "SN-5IF · Linked insurance claim (sample)",
+    "hi": "SN-5IF · संबद्ध बीमा दावा (नमूना)",
+    "hi-Latn": "SN-5IF · Linked insurance claim (sample)"
+   },
+   "version": "2026-1",
+   "url": null,
+   "citations": [
+    "c-shramik-edli"
+   ]
+  },
+  "ganga-mf:GT-1": {
+   "name": {
+    "en": "GT-1 · Transmission request (sample)",
+    "hi": "GT-1 · ट्रांसमिशन अनुरोध (नमूना)",
+    "hi-Latn": "GT-1 · Transmission request (sample)"
+   },
+   "version": "2026-1",
+   "url": null,
+   "citations": [
+    "c-ganga-transmission"
+   ]
+  },
+  "narmada:NT-2": {
+   "name": {
+    "en": "NT-2 · Transmission form (sample)",
+    "hi": "NT-2 · ट्रांसमिशन फ़ॉर्म (नमूना)",
+    "hi-Latn": "NT-2 · Transmission form (sample)"
+   },
+   "version": "2026-1",
+   "url": null,
+   "citations": [
+    "c-narmada-transmission"
+   ]
+  },
+  "sample-welfare:SW-1": {
+   "name": {
+    "en": "SW-1 · Family support application (sample)",
+    "hi": "SW-1 · पारिवारिक सहायता आवेदन (नमूना)",
+    "hi-Latn": "SW-1 · Family support application (sample)"
+   },
+   "version": "2026-1",
+   "url": null,
+   "citations": [
+    "c-welfare-scheme"
+   ]
+  },
+  "dak-sample:SD-11": {
+   "name": {
+    "en": "SD-11 · Deceased claim application (sample)",
+    "hi": "SD-11 · मृत खाताधारक दावा आवेदन (नमूना)",
+    "hi-Latn": "SD-11 · Deceased claim application (sample)"
+   },
+   "version": "2026-1",
+   "url": null,
+   "citations": [
+    "c-dak-claim"
    ]
   }
  },
@@ -8493,6 +9164,2224 @@
    "citations": [
     "c-saptarishi-succession",
     "c-saptarishi-threshold"
+   ]
+  },
+  {
+   "institution": "suraksha",
+   "category": "life_insurance",
+   "products": [
+    "term",
+    "endowment",
+    "money_back",
+    "ulip",
+    "policy_unspecified"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "suraksha-assigned",
+   "priority": 5,
+   "conditions": {
+    "op": "detail_eq",
+    "detail": "assigned",
+    "value": true
+   },
+   "outcome": {
+    "status": "professional_review",
+    "next_action": {
+     "en": "Ask {institution} who the policy is assigned to before making a claim.",
+     "hi": "दावा करने से पहले {institution} से पूछें कि पॉलिसी किसे सौंपी गई है।",
+     "hi-Latn": "Claim karne se pehle {institution} se poochhein ki policy kise assign hai."
+    },
+    "reason": {
+     "en": "An assigned policy may be payable to the assignee first.",
+     "hi": "सौंपी गई पॉलिसी पहले उसे मिल सकती है जिसे सौंपी गई।",
+     "hi-Latn": "Assign ki gayi policy pehle assignee ko mil sakti hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: was the policy in force on the date of death, and is it assigned to anyone?",
+      "hi": "{institution} से पूछें: क्या मृत्यु की तारीख़ पर पॉलिसी चालू थी, और क्या यह किसी को सौंपी गई है?",
+      "hi-Latn": "{institution} se poochhein: kya death ki date par policy chalu thi, aur kya yeh kisi ko assign hai?"
+     }
+    ],
+    "handoff": "institution"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    }
+   ],
+   "forms": [],
+   "figures": [],
+   "citations": [
+    "c-suraksha-death-claim"
+   ]
+  },
+  {
+   "institution": "suraksha",
+   "category": "life_insurance",
+   "products": [
+    "term",
+    "endowment",
+    "money_back",
+    "ulip",
+    "policy_unspecified"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "suraksha-lapsed",
+   "priority": 8,
+   "conditions": {
+    "op": "detail_eq",
+    "detail": "policy_in_force",
+    "value": "lapsed"
+   },
+   "outcome": {
+    "status": "needs_information",
+    "next_action": {
+     "en": "Ask {institution} whether a lapsed policy still has any paid-up value.",
+     "hi": "{institution} से पूछें कि लैप्स पॉलिसी का कोई पेड-अप मूल्य बचा है या नहीं।",
+     "hi-Latn": "{institution} se poochhein ki lapsed policy ki koi paid-up value bachi hai ya nahi."
+    },
+    "reason": {
+     "en": "Premiums had stopped, so the insurer decides what, if anything, is payable.",
+     "hi": "प्रीमियम रुक गए थे, इसलिए बीमा कंपनी तय करती है कि कुछ देय है या नहीं।",
+     "hi-Latn": "Premium ruk gaye the, isliye insurer tay karta hai ki kuch payable hai ya nahi."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: was the policy in force on the date of death, and is it assigned to anyone?",
+      "hi": "{institution} से पूछें: क्या मृत्यु की तारीख़ पर पॉलिसी चालू थी, और क्या यह किसी को सौंपी गई है?",
+      "hi-Latn": "{institution} se poochhein: kya death ki date par policy chalu thi, aur kya yeh kisi ko assign hai?"
+     }
+    ]
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    }
+   ],
+   "forms": [],
+   "figures": [],
+   "citations": [
+    "c-suraksha-death-claim"
+   ]
+  },
+  {
+   "institution": "suraksha",
+   "category": "life_insurance",
+   "products": [
+    "term",
+    "endowment",
+    "money_back",
+    "ulip",
+    "policy_unspecified"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "suraksha-nominee-early",
+   "priority": 15,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "present",
+      "fact": "nomination"
+     },
+     {
+      "op": "detail_in",
+      "detail": "policy_in_force",
+      "values": [
+       "in_force",
+       "paid_up"
+      ]
+     },
+     {
+      "op": "detail_eq",
+      "detail": "policy_age_band",
+      "value": "under_3_years"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "{claimant} can send the death claim form to {institution}, with the doctor's certificate and hospital records.",
+     "hi": "{claimant} {institution} को मृत्यु दावा फ़ॉर्म, डॉक्टर के प्रमाण पत्र और अस्पताल के रिकॉर्ड के साथ भेज सकते हैं।",
+     "hi-Latn": "{claimant} {institution} ko death claim form, doctor ke certificate aur hospital records ke saath bhej sakte hain."
+    },
+    "reason": {
+     "en": "A nominee is registered and the policy is less than three years old.",
+     "hi": "नॉमिनी दर्ज है और पॉलिसी तीन साल से कम पुरानी है।",
+     "hi-Latn": "Nominee registered hai aur policy teen saal se kam purani hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: was the policy in force on the date of death, and is it assigned to anyone?",
+      "hi": "{institution} से पूछें: क्या मृत्यु की तारीख़ पर पॉलिसी चालू थी, और क्या यह किसी को सौंपी गई है?",
+      "hi-Latn": "{institution} se poochhein: kya death ki date par policy chalu thi, aur kya yeh kisi ko assign hai?"
+     }
+    ],
+    "claimant": "nominee"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "claimant-id",
+     "type": "all_of",
+     "items": [
+      "claimant-photo-id"
+     ]
+    },
+    {
+     "id": "bank",
+     "type": "all_of",
+     "items": [
+      "claimant-bank-proof"
+     ]
+    },
+    {
+     "id": "policy",
+     "type": "alternative_sets",
+     "label": {
+      "en": "The policy bond, or an indemnity if it is lost",
+      "hi": "पॉलिसी बॉन्ड, या खो गया हो तो क्षतिपूर्ति",
+      "hi-Latn": "The policy bond, or an indemnity if it is lost"
+     },
+     "sets": [
+      [
+       "policy-document"
+      ],
+      [
+       "lost-policy-indemnity"
+      ]
+     ]
+    },
+    {
+     "id": "early",
+     "type": "all_of",
+     "items": [
+      "medical-attendant-certificate",
+      "hospital-records"
+     ]
+    }
+   ],
+   "forms": [
+    "suraksha:SJB-3783",
+    "suraksha:SJB-3784"
+   ],
+   "figures": [],
+   "citations": [
+    "c-suraksha-death-claim",
+    "c-suraksha-early-claim",
+    "c-suraksha-lost-policy"
+   ]
+  },
+  {
+   "institution": "suraksha",
+   "category": "life_insurance",
+   "products": [
+    "term",
+    "endowment",
+    "money_back",
+    "ulip",
+    "policy_unspecified"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "suraksha-nominee",
+   "priority": 20,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "present",
+      "fact": "nomination"
+     },
+     {
+      "op": "detail_in",
+      "detail": "policy_in_force",
+      "values": [
+       "in_force",
+       "paid_up"
+      ]
+     },
+     {
+      "op": "detail_eq",
+      "detail": "policy_age_band",
+      "value": "3_years_or_more"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "{claimant} can send the death claim form to {institution} with the policy bond and bank proof.",
+     "hi": "{claimant} {institution} को पॉलिसी बॉन्ड और बैंक प्रमाण के साथ मृत्यु दावा फ़ॉर्म भेज सकते हैं।",
+     "hi-Latn": "{claimant} {institution} ko policy bond aur bank proof ke saath death claim form bhej sakte hain."
+    },
+    "reason": {
+     "en": "A nominee is registered and the policy was in force.",
+     "hi": "नॉमिनी दर्ज है और पॉलिसी चालू थी।",
+     "hi-Latn": "Nominee registered hai aur policy chalu thi."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: was the policy in force on the date of death, and is it assigned to anyone?",
+      "hi": "{institution} से पूछें: क्या मृत्यु की तारीख़ पर पॉलिसी चालू थी, और क्या यह किसी को सौंपी गई है?",
+      "hi-Latn": "{institution} se poochhein: kya death ki date par policy chalu thi, aur kya yeh kisi ko assign hai?"
+     }
+    ],
+    "claimant": "nominee"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "claimant-id",
+     "type": "all_of",
+     "items": [
+      "claimant-photo-id"
+     ]
+    },
+    {
+     "id": "bank",
+     "type": "all_of",
+     "items": [
+      "claimant-bank-proof"
+     ]
+    },
+    {
+     "id": "policy",
+     "type": "alternative_sets",
+     "label": {
+      "en": "The policy bond, or an indemnity if it is lost",
+      "hi": "पॉलिसी बॉन्ड, या खो गया हो तो क्षतिपूर्ति",
+      "hi-Latn": "The policy bond, or an indemnity if it is lost"
+     },
+     "sets": [
+      [
+       "policy-document"
+      ],
+      [
+       "lost-policy-indemnity"
+      ]
+     ]
+    }
+   ],
+   "forms": [
+    "suraksha:SJB-3783"
+   ],
+   "figures": [],
+   "citations": [
+    "c-suraksha-death-claim",
+    "c-suraksha-lost-policy"
+   ]
+  },
+  {
+   "institution": "suraksha",
+   "category": "life_insurance",
+   "products": [
+    "term",
+    "endowment",
+    "money_back",
+    "ulip",
+    "policy_unspecified"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "suraksha-no-nominee",
+   "priority": 30,
+   "conditions": {
+    "op": "absent",
+    "fact": "nomination"
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "{institution} asks for a court document such as a succession certificate. A qualified lawyer can explain which one fits.",
+     "hi": "{institution} उत्तराधिकार प्रमाण पत्र जैसा अदालती दस्तावेज़ माँगती है। कौन सा उपयुक्त है, यह कोई योग्य वकील बता सकता है।",
+     "hi-Latn": "{institution} succession certificate jaisa court document maangta hai. Kaunsa sahi hai, yeh koi qualified lawyer bata sakta hai."
+    },
+    "reason": {
+     "en": "No nominee is registered on the policy.",
+     "hi": "पॉलिसी पर कोई नॉमिनी दर्ज नहीं है।",
+     "hi-Latn": "Policy par koi nominee registered nahi hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: was the policy in force on the date of death, and is it assigned to anyone?",
+      "hi": "{institution} से पूछें: क्या मृत्यु की तारीख़ पर पॉलिसी चालू थी, और क्या यह किसी को सौंपी गई है?",
+      "hi-Latn": "{institution} se poochhein: kya death ki date par policy chalu thi, aur kya yeh kisi ko assign hai?"
+     }
+    ],
+    "claimant": "legal_representative",
+    "handoff": "professional"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "claimant-id",
+     "type": "all_of",
+     "items": [
+      "claimant-photo-id"
+     ]
+    },
+    {
+     "id": "bank",
+     "type": "all_of",
+     "items": [
+      "claimant-bank-proof"
+     ]
+    },
+    {
+     "id": "policy",
+     "type": "alternative_sets",
+     "label": {
+      "en": "The policy bond, or an indemnity if it is lost",
+      "hi": "पॉलिसी बॉन्ड, या खो गया हो तो क्षतिपूर्ति",
+      "hi-Latn": "The policy bond, or an indemnity if it is lost"
+     },
+     "sets": [
+      [
+       "policy-document"
+      ],
+      [
+       "lost-policy-indemnity"
+      ]
+     ]
+    },
+    {
+     "id": "court",
+     "type": "alternative_sets",
+     "label": {
+      "en": "One court document (any one complete set)",
+      "hi": "एक अदालती दस्तावेज़ (कोई एक पूरा सेट)",
+      "hi-Latn": "One court document (any one complete set)"
+     },
+     "sets": [
+      [
+       "succession-certificate"
+      ],
+      [
+       "probate"
+      ],
+      [
+       "letters-of-administration"
+      ]
+     ]
+    }
+   ],
+   "forms": [
+    "suraksha:SJB-3783"
+   ],
+   "figures": [],
+   "citations": [
+    "c-suraksha-no-nominee"
+   ]
+  },
+  {
+   "institution": "shramik",
+   "category": "epf_pension",
+   "products": [
+    "provident_fund"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "shramik-pf-nominee",
+   "priority": 20,
+   "conditions": {
+    "op": "present",
+    "fact": "nomination"
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "{claimant} can file form SN-20 at {institution}, attested by the last employer.",
+     "hi": "{claimant} आख़िरी नियोक्ता के सत्यापन के साथ {institution} में फ़ॉर्म SN-20 भर सकते हैं।",
+     "hi-Latn": "{claimant} last employer ke attestation ke saath {institution} mein form SN-20 bhar sakte hain."
+    },
+    "reason": {
+     "en": "A nominee is registered for the provident fund.",
+     "hi": "भविष्य निधि के लिए नॉमिनी दर्ज है।",
+     "hi-Latn": "Provident fund ke liye nominee registered hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: does the employer need to attest the form, or can it be filed without that?",
+      "hi": "{institution} से पूछें: क्या फ़ॉर्म पर नियोक्ता का सत्यापन चाहिए, या उसके बिना भरा जा सकता है?",
+      "hi-Latn": "{institution} se poochhein: kya form par employer ka attestation chahiye, ya uske bina bhara ja sakta hai?"
+     }
+    ],
+    "claimant": "nominee"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "claimant-id",
+     "type": "all_of",
+     "items": [
+      "claimant-photo-id"
+     ]
+    },
+    {
+     "id": "bank",
+     "type": "all_of",
+     "items": [
+      "claimant-bank-proof"
+     ]
+    },
+    {
+     "id": "attest",
+     "type": "all_of",
+     "items": [
+      "employer-attestation"
+     ]
+    }
+   ],
+   "forms": [
+    "shramik:SN-20"
+   ],
+   "figures": [],
+   "citations": [
+    "c-shramik-pf"
+   ]
+  },
+  {
+   "institution": "shramik",
+   "category": "epf_pension",
+   "products": [
+    "provident_fund"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "shramik-pf-family",
+   "priority": 30,
+   "conditions": {
+    "op": "absent",
+    "fact": "nomination"
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "The family members can file form SN-20 together at {institution}, with a declaration listing them.",
+     "hi": "परिवार के सदस्य {institution} में अपनी सूची वाले घोषणा पत्र के साथ मिलकर फ़ॉर्म SN-20 भर सकते हैं।",
+     "hi-Latn": "Family members {institution} mein apni list wale declaration ke saath milkar form SN-20 bhar sakte hain."
+    },
+    "reason": {
+     "en": "No nominee is registered, so the family members claim together.",
+     "hi": "कोई नॉमिनी दर्ज नहीं, इसलिए परिवार के सदस्य मिलकर दावा करते हैं।",
+     "hi-Latn": "Koi nominee registered nahi, isliye family members milkar claim karte hain."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: does the employer need to attest the form, or can it be filed without that?",
+      "hi": "{institution} से पूछें: क्या फ़ॉर्म पर नियोक्ता का सत्यापन चाहिए, या उसके बिना भरा जा सकता है?",
+      "hi-Latn": "{institution} se poochhein: kya form par employer ka attestation chahiye, ya uske bina bhara ja sakta hai?"
+     }
+    ],
+    "claimant": "legal_heir"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "claimant-id",
+     "type": "all_of",
+     "items": [
+      "claimant-photo-id"
+     ]
+    },
+    {
+     "id": "family",
+     "type": "all_of",
+     "items": [
+      "family-members-declaration"
+     ]
+    },
+    {
+     "id": "attest",
+     "type": "all_of",
+     "items": [
+      "employer-attestation"
+     ]
+    }
+   ],
+   "forms": [
+    "shramik:SN-20"
+   ],
+   "figures": [],
+   "citations": [
+    "c-shramik-pf"
+   ]
+  },
+  {
+   "institution": "shramik",
+   "category": "epf_pension",
+   "products": [
+    "family_pension"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "shramik-pension-spouse",
+   "priority": 20,
+   "conditions": {
+    "op": "detail_eq",
+    "detail": "pension_claimant_category",
+    "value": "spouse"
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "The surviving spouse can file form SN-10D at {institution} with proof of marriage.",
+     "hi": "जीवित जीवनसाथी विवाह के प्रमाण के साथ {institution} में फ़ॉर्म SN-10D भर सकते हैं।",
+     "hi-Latn": "Surviving spouse shaadi ke proof ke saath {institution} mein form SN-10D bhar sakte hain."
+    },
+    "reason": {
+     "en": "You said the surviving spouse is claiming the family pension.",
+     "hi": "आपने बताया कि पारिवारिक पेंशन जीवित जीवनसाथी माँग रहे हैं।",
+     "hi-Latn": "Aapne bataya ki family pension surviving spouse claim kar rahe hain."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: does the employer need to attest the form, or can it be filed without that?",
+      "hi": "{institution} से पूछें: क्या फ़ॉर्म पर नियोक्ता का सत्यापन चाहिए, या उसके बिना भरा जा सकता है?",
+      "hi-Latn": "{institution} se poochhein: kya form par employer ka attestation chahiye, ya uske bina bhara ja sakta hai?"
+     }
+    ]
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "claimant-id",
+     "type": "all_of",
+     "items": [
+      "claimant-photo-id"
+     ]
+    },
+    {
+     "id": "marriage",
+     "type": "all_of",
+     "items": [
+      "marriage-proof"
+     ]
+    },
+    {
+     "id": "attest",
+     "type": "all_of",
+     "items": [
+      "employer-attestation"
+     ]
+    }
+   ],
+   "forms": [
+    "shramik:SN-10D"
+   ],
+   "figures": [],
+   "citations": [
+    "c-shramik-pension"
+   ]
+  },
+  {
+   "institution": "shramik",
+   "category": "epf_pension",
+   "products": [
+    "family_pension"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "shramik-pension-child",
+   "priority": 21,
+   "conditions": {
+    "op": "detail_eq",
+    "detail": "pension_claimant_category",
+    "value": "child"
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "The child, or their guardian if under 18, can file form SN-10D at {institution} with proof of age.",
+     "hi": "संतान, या 18 से कम हो तो अभिभावक, उम्र के प्रमाण के साथ {institution} में फ़ॉर्म SN-10D भर सकते हैं।",
+     "hi-Latn": "Bachcha, ya 18 se kam ho to guardian, umar ke proof ke saath {institution} mein form SN-10D bhar sakte hain."
+    },
+    "reason": {
+     "en": "You said a child is claiming the family pension.",
+     "hi": "आपने बताया कि पारिवारिक पेंशन एक संतान माँग रही है।",
+     "hi-Latn": "Aapne bataya ki family pension ek bachcha claim kar raha hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: does the employer need to attest the form, or can it be filed without that?",
+      "hi": "{institution} से पूछें: क्या फ़ॉर्म पर नियोक्ता का सत्यापन चाहिए, या उसके बिना भरा जा सकता है?",
+      "hi-Latn": "{institution} se poochhein: kya form par employer ka attestation chahiye, ya uske bina bhara ja sakta hai?"
+     }
+    ]
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "claimant-id",
+     "type": "all_of",
+     "items": [
+      "claimant-photo-id"
+     ]
+    },
+    {
+     "id": "child",
+     "type": "all_of",
+     "items": [
+      "child-birth-proof"
+     ]
+    },
+    {
+     "id": "attest",
+     "type": "all_of",
+     "items": [
+      "employer-attestation"
+     ]
+    }
+   ],
+   "forms": [
+    "shramik:SN-10D"
+   ],
+   "figures": [],
+   "citations": [
+    "c-shramik-pension"
+   ]
+  },
+  {
+   "institution": "shramik",
+   "category": "epf_pension",
+   "products": [
+    "linked_insurance"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "shramik-edli",
+   "priority": 20,
+   "conditions": {
+    "op": "any",
+    "of": [
+     {
+      "op": "present",
+      "fact": "nomination"
+     },
+     {
+      "op": "absent",
+      "fact": "nomination"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "The nominee, or the family members if there is none, can claim on form SN-5IF at {institution}.",
+     "hi": "नॉमिनी, या न हो तो परिवार के सदस्य, {institution} में फ़ॉर्म SN-5IF पर दावा कर सकते हैं।",
+     "hi-Latn": "Nominee, ya na ho to family members, {institution} mein form SN-5IF par claim kar sakte hain."
+    },
+    "reason": {
+     "en": "The linked insurance benefit is claimed separately from the provident fund.",
+     "hi": "संबद्ध बीमा लाभ भविष्य निधि से अलग माँगा जाता है।",
+     "hi-Latn": "Linked insurance benefit provident fund se alag claim hota hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: does the employer need to attest the form, or can it be filed without that?",
+      "hi": "{institution} से पूछें: क्या फ़ॉर्म पर नियोक्ता का सत्यापन चाहिए, या उसके बिना भरा जा सकता है?",
+      "hi-Latn": "{institution} se poochhein: kya form par employer ka attestation chahiye, ya uske bina bhara ja sakta hai?"
+     }
+    ]
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "claimant-id",
+     "type": "all_of",
+     "items": [
+      "claimant-photo-id"
+     ]
+    },
+    {
+     "id": "bank",
+     "type": "all_of",
+     "items": [
+      "claimant-bank-proof"
+     ]
+    },
+    {
+     "id": "attest",
+     "type": "all_of",
+     "items": [
+      "employer-attestation"
+     ]
+    }
+   ],
+   "forms": [
+    "shramik:SN-5IF"
+   ],
+   "figures": [],
+   "citations": [
+    "c-shramik-edli"
+   ]
+  },
+  {
+   "institution": "ganga-mf",
+   "category": "mutual_fund",
+   "products": [
+    "folio"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "ganga-mf-in-demat",
+   "priority": 5,
+   "conditions": {
+    "op": "detail_eq",
+    "detail": "holding_format",
+    "value": "demat"
+   },
+   "outcome": {
+    "status": "needs_information",
+    "next_action": {
+     "en": "These units are held in a demat account, so the depository participant handles the transmission. Add the demat account to your list.",
+     "hi": "ये यूनिट डीमैट खाते में हैं, इसलिए ट्रांसमिशन डिपॉज़िटरी प्रतिभागी करता है। डीमैट खाता अपनी सूची में जोड़ें।",
+     "hi-Latn": "Yeh units demat account mein hain, isliye transmission depository participant karta hai. Demat account apni list mein jodein."
+    },
+    "reason": {
+     "en": "A fund house cannot transmit units held in demat form.",
+     "hi": "फंड हाउस डीमैट रूप में रखी यूनिट ट्रांसमिट नहीं कर सकता।",
+     "hi-Latn": "Fund house demat form mein rakhi units transmit nahi kar sakta."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: should units be moved to the claimant's own folio or account, or redeemed?",
+      "hi": "{institution} से पूछें: यूनिट दावेदार के अपने फ़ोलियो या खाते में जाएँ, या भुना दी जाएँ?",
+      "hi-Latn": "{institution} se poochhein: units claimant ke apne folio ya account mein jaayein, ya redeem ho?"
+     }
+    ]
+   },
+   "document_groups": [],
+   "forms": [],
+   "figures": [],
+   "citations": [
+    "c-ganga-transmission"
+   ]
+  },
+  {
+   "institution": "ganga-mf",
+   "category": "mutual_fund",
+   "products": [
+    "folio"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "ganga-mf-survivor",
+   "priority": 10,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "eq",
+      "fact": "holding",
+      "value": "joint"
+     },
+     {
+      "op": "present",
+      "fact": "surviving_holders"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "{claimant} can send the transmission request to {institution} as the surviving holder.",
+     "hi": "{claimant} जीवित धारक के रूप में {institution} को ट्रांसमिशन अनुरोध भेज सकते हैं।",
+     "hi-Latn": "{claimant} surviving holder ki tarah {institution} ko transmission request bhej sakte hain."
+    },
+    "reason": {
+     "en": "The holding is joint and you confirmed who survives.",
+     "hi": "होल्डिंग जॉइंट है और आपने जीवित धारक की पुष्टि की है।",
+     "hi-Latn": "Holding joint hai aur aapne surviving holder confirm kiya hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: should units be moved to the claimant's own folio or account, or redeemed?",
+      "hi": "{institution} से पूछें: यूनिट दावेदार के अपने फ़ोलियो या खाते में जाएँ, या भुना दी जाएँ?",
+      "hi-Latn": "{institution} se poochhein: units claimant ke apne folio ya account mein jaayein, ya redeem ho?"
+     }
+    ],
+    "claimant": "surviving_holder"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "request",
+     "type": "all_of",
+     "items": [
+      "transmission-request"
+     ]
+    },
+    {
+     "id": "kyc",
+     "type": "all_of",
+     "items": [
+      "claimant-kyc"
+     ]
+    },
+    {
+     "id": "record",
+     "type": "optional",
+     "items": [
+      "account-statement"
+     ]
+    }
+   ],
+   "forms": [
+    "ganga-mf:GT-1"
+   ],
+   "figures": [],
+   "citations": [
+    "c-ganga-transmission"
+   ]
+  },
+  {
+   "institution": "ganga-mf",
+   "category": "mutual_fund",
+   "products": [
+    "folio"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "ganga-mf-nominee",
+   "priority": 20,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "present",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "{claimant} can send the transmission request to {institution} as the nominee.",
+     "hi": "{claimant} नॉमिनी के रूप में {institution} को ट्रांसमिशन अनुरोध भेज सकते हैं।",
+     "hi-Latn": "{claimant} nominee ki tarah {institution} ko transmission request bhej sakte hain."
+    },
+    "reason": {
+     "en": "A nominee is registered.",
+     "hi": "नॉमिनी दर्ज है।",
+     "hi-Latn": "Nominee registered hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: should units be moved to the claimant's own folio or account, or redeemed?",
+      "hi": "{institution} से पूछें: यूनिट दावेदार के अपने फ़ोलियो या खाते में जाएँ, या भुना दी जाएँ?",
+      "hi-Latn": "{institution} se poochhein: units claimant ke apne folio ya account mein jaayein, ya redeem ho?"
+     }
+    ],
+    "claimant": "nominee"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "request",
+     "type": "all_of",
+     "items": [
+      "transmission-request"
+     ]
+    },
+    {
+     "id": "kyc",
+     "type": "all_of",
+     "items": [
+      "claimant-kyc"
+     ]
+    },
+    {
+     "id": "record",
+     "type": "optional",
+     "items": [
+      "account-statement"
+     ]
+    }
+   ],
+   "forms": [
+    "ganga-mf:GT-1"
+   ],
+   "figures": [],
+   "citations": [
+    "c-ganga-transmission"
+   ]
+  },
+  {
+   "institution": "ganga-mf",
+   "category": "mutual_fund",
+   "products": [
+    "folio"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "ganga-mf-heirs-simplified",
+   "priority": 30,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "absent",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     },
+     {
+      "op": "aggregate_lte",
+      "aggregate": "agg-ganga",
+      "figure": "fig-ganga-threshold"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "The legal heirs can apply to {institution} with an indemnity and an affidavit.",
+     "hi": "कानूनी वारिस क्षतिपूर्ति और शपथपत्र के साथ {institution} में आवेदन कर सकते हैं।",
+     "hi-Latn": "Legal heirs indemnity aur affidavit ke saath {institution} mein apply kar sakte hain."
+    },
+    "reason": {
+     "en": "No nominee, and the total you gave is within the stated limit.",
+     "hi": "नॉमिनी नहीं, और आपकी बताई कुल राशि बताई सीमा के भीतर है।",
+     "hi-Latn": "Nominee nahi, aur aapka bataya total batayi limit ke andar hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: should units be moved to the claimant's own folio or account, or redeemed?",
+      "hi": "{institution} से पूछें: यूनिट दावेदार के अपने फ़ोलियो या खाते में जाएँ, या भुना दी जाएँ?",
+      "hi-Latn": "{institution} se poochhein: units claimant ke apne folio ya account mein jaayein, ya redeem ho?"
+     }
+    ],
+    "claimant": "legal_heir"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "request",
+     "type": "all_of",
+     "items": [
+      "transmission-request"
+     ]
+    },
+    {
+     "id": "kyc",
+     "type": "all_of",
+     "items": [
+      "claimant-kyc"
+     ]
+    },
+    {
+     "id": "heirs",
+     "type": "all_of",
+     "items": [
+      "indemnity-bond",
+      "affidavit-heirs"
+     ]
+    },
+    {
+     "id": "record",
+     "type": "optional",
+     "items": [
+      "account-statement"
+     ]
+    }
+   ],
+   "forms": [
+    "ganga-mf:GT-1"
+   ],
+   "figures": [
+    "fig-ganga-threshold"
+   ],
+   "citations": [
+    "c-ganga-heirs"
+   ]
+  },
+  {
+   "institution": "ganga-mf",
+   "category": "mutual_fund",
+   "products": [
+    "folio"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "ganga-mf-heirs-court",
+   "priority": 31,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "absent",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     },
+     {
+      "op": "aggregate_gt",
+      "aggregate": "agg-ganga",
+      "figure": "fig-ganga-threshold"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "{institution} asks for a court document such as a succession certificate. A qualified lawyer can explain which one fits.",
+     "hi": "{institution} उत्तराधिकार प्रमाण पत्र जैसा अदालती दस्तावेज़ माँगता है। कौन सा उपयुक्त है, यह कोई योग्य वकील बता सकता है।",
+     "hi-Latn": "{institution} succession certificate jaisa court document maangta hai. Kaunsa sahi hai, yeh koi qualified lawyer bata sakta hai."
+    },
+    "reason": {
+     "en": "No nominee, and the total you gave is above the stated limit.",
+     "hi": "नॉमिनी नहीं, और आपकी बताई कुल राशि बताई सीमा से ऊपर है।",
+     "hi-Latn": "Nominee nahi, aur aapka bataya total batayi limit se upar hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: should units be moved to the claimant's own folio or account, or redeemed?",
+      "hi": "{institution} से पूछें: यूनिट दावेदार के अपने फ़ोलियो या खाते में जाएँ, या भुना दी जाएँ?",
+      "hi-Latn": "{institution} se poochhein: units claimant ke apne folio ya account mein jaayein, ya redeem ho?"
+     }
+    ],
+    "claimant": "legal_representative",
+    "handoff": "professional"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "request",
+     "type": "all_of",
+     "items": [
+      "transmission-request"
+     ]
+    },
+    {
+     "id": "kyc",
+     "type": "all_of",
+     "items": [
+      "claimant-kyc"
+     ]
+    },
+    {
+     "id": "court",
+     "type": "alternative_sets",
+     "label": {
+      "en": "One court document (any one complete set)",
+      "hi": "एक अदालती दस्तावेज़ (कोई एक पूरा सेट)",
+      "hi-Latn": "One court document (any one complete set)"
+     },
+     "sets": [
+      [
+       "succession-certificate"
+      ],
+      [
+       "probate"
+      ],
+      [
+       "letters-of-administration"
+      ]
+     ]
+    },
+    {
+     "id": "record",
+     "type": "optional",
+     "items": [
+      "account-statement"
+     ]
+    }
+   ],
+   "forms": [
+    "ganga-mf:GT-1"
+   ],
+   "figures": [
+    "fig-ganga-threshold"
+   ],
+   "citations": [
+    "c-ganga-heirs"
+   ]
+  },
+  {
+   "institution": "narmada",
+   "category": "demat",
+   "products": [
+    "demat_account"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "narmada-survivor",
+   "priority": 10,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "eq",
+      "fact": "holding",
+      "value": "joint"
+     },
+     {
+      "op": "present",
+      "fact": "surviving_holders"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "{claimant} can send the transmission request to {institution} as the surviving holder.",
+     "hi": "{claimant} जीवित धारक के रूप में {institution} को ट्रांसमिशन अनुरोध भेज सकते हैं।",
+     "hi-Latn": "{claimant} surviving holder ki tarah {institution} ko transmission request bhej sakte hain."
+    },
+    "reason": {
+     "en": "The holding is joint and you confirmed who survives.",
+     "hi": "होल्डिंग जॉइंट है और आपने जीवित धारक की पुष्टि की है।",
+     "hi-Latn": "Holding joint hai aur aapne surviving holder confirm kiya hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: should units be moved to the claimant's own folio or account, or redeemed?",
+      "hi": "{institution} से पूछें: यूनिट दावेदार के अपने फ़ोलियो या खाते में जाएँ, या भुना दी जाएँ?",
+      "hi-Latn": "{institution} se poochhein: units claimant ke apne folio ya account mein jaayein, ya redeem ho?"
+     }
+    ],
+    "claimant": "surviving_holder"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "request",
+     "type": "all_of",
+     "items": [
+      "transmission-request"
+     ]
+    },
+    {
+     "id": "kyc",
+     "type": "all_of",
+     "items": [
+      "claimant-kyc"
+     ]
+    },
+    {
+     "id": "record",
+     "type": "all_of",
+     "items": [
+      "client-master"
+     ]
+    }
+   ],
+   "forms": [
+    "narmada:NT-2"
+   ],
+   "figures": [],
+   "citations": [
+    "c-narmada-transmission"
+   ]
+  },
+  {
+   "institution": "narmada",
+   "category": "demat",
+   "products": [
+    "demat_account"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "narmada-nominee",
+   "priority": 20,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "present",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "{claimant} can send the transmission request to {institution} as the nominee.",
+     "hi": "{claimant} नॉमिनी के रूप में {institution} को ट्रांसमिशन अनुरोध भेज सकते हैं।",
+     "hi-Latn": "{claimant} nominee ki tarah {institution} ko transmission request bhej sakte hain."
+    },
+    "reason": {
+     "en": "A nominee is registered.",
+     "hi": "नॉमिनी दर्ज है।",
+     "hi-Latn": "Nominee registered hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: should units be moved to the claimant's own folio or account, or redeemed?",
+      "hi": "{institution} से पूछें: यूनिट दावेदार के अपने फ़ोलियो या खाते में जाएँ, या भुना दी जाएँ?",
+      "hi-Latn": "{institution} se poochhein: units claimant ke apne folio ya account mein jaayein, ya redeem ho?"
+     }
+    ],
+    "claimant": "nominee"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "request",
+     "type": "all_of",
+     "items": [
+      "transmission-request"
+     ]
+    },
+    {
+     "id": "kyc",
+     "type": "all_of",
+     "items": [
+      "claimant-kyc"
+     ]
+    },
+    {
+     "id": "record",
+     "type": "all_of",
+     "items": [
+      "client-master"
+     ]
+    }
+   ],
+   "forms": [
+    "narmada:NT-2"
+   ],
+   "figures": [],
+   "citations": [
+    "c-narmada-transmission"
+   ]
+  },
+  {
+   "institution": "narmada",
+   "category": "demat",
+   "products": [
+    "demat_account"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "narmada-heirs-simplified",
+   "priority": 30,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "absent",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     },
+     {
+      "op": "aggregate_lte",
+      "aggregate": "agg-narmada",
+      "figure": "fig-narmada-threshold"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "The legal heirs can apply to {institution} with an indemnity and an affidavit.",
+     "hi": "कानूनी वारिस क्षतिपूर्ति और शपथपत्र के साथ {institution} में आवेदन कर सकते हैं।",
+     "hi-Latn": "Legal heirs indemnity aur affidavit ke saath {institution} mein apply kar sakte hain."
+    },
+    "reason": {
+     "en": "No nominee, and the total you gave is within the stated limit.",
+     "hi": "नॉमिनी नहीं, और आपकी बताई कुल राशि बताई सीमा के भीतर है।",
+     "hi-Latn": "Nominee nahi, aur aapka bataya total batayi limit ke andar hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: should units be moved to the claimant's own folio or account, or redeemed?",
+      "hi": "{institution} से पूछें: यूनिट दावेदार के अपने फ़ोलियो या खाते में जाएँ, या भुना दी जाएँ?",
+      "hi-Latn": "{institution} se poochhein: units claimant ke apne folio ya account mein jaayein, ya redeem ho?"
+     }
+    ],
+    "claimant": "legal_heir"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "request",
+     "type": "all_of",
+     "items": [
+      "transmission-request"
+     ]
+    },
+    {
+     "id": "kyc",
+     "type": "all_of",
+     "items": [
+      "claimant-kyc"
+     ]
+    },
+    {
+     "id": "heirs",
+     "type": "all_of",
+     "items": [
+      "indemnity-bond",
+      "affidavit-heirs"
+     ]
+    },
+    {
+     "id": "record",
+     "type": "all_of",
+     "items": [
+      "client-master"
+     ]
+    }
+   ],
+   "forms": [
+    "narmada:NT-2"
+   ],
+   "figures": [
+    "fig-narmada-threshold"
+   ],
+   "citations": [
+    "c-narmada-heirs"
+   ]
+  },
+  {
+   "institution": "narmada",
+   "category": "demat",
+   "products": [
+    "demat_account"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "narmada-heirs-court",
+   "priority": 31,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "absent",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     },
+     {
+      "op": "aggregate_gt",
+      "aggregate": "agg-narmada",
+      "figure": "fig-narmada-threshold"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "{institution} asks for a court document such as a succession certificate. A qualified lawyer can explain which one fits.",
+     "hi": "{institution} उत्तराधिकार प्रमाण पत्र जैसा अदालती दस्तावेज़ माँगता है। कौन सा उपयुक्त है, यह कोई योग्य वकील बता सकता है।",
+     "hi-Latn": "{institution} succession certificate jaisa court document maangta hai. Kaunsa sahi hai, yeh koi qualified lawyer bata sakta hai."
+    },
+    "reason": {
+     "en": "No nominee, and the total you gave is above the stated limit.",
+     "hi": "नॉमिनी नहीं, और आपकी बताई कुल राशि बताई सीमा से ऊपर है।",
+     "hi-Latn": "Nominee nahi, aur aapka bataya total batayi limit se upar hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: should units be moved to the claimant's own folio or account, or redeemed?",
+      "hi": "{institution} से पूछें: यूनिट दावेदार के अपने फ़ोलियो या खाते में जाएँ, या भुना दी जाएँ?",
+      "hi-Latn": "{institution} se poochhein: units claimant ke apne folio ya account mein jaayein, ya redeem ho?"
+     }
+    ],
+    "claimant": "legal_representative",
+    "handoff": "professional"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "request",
+     "type": "all_of",
+     "items": [
+      "transmission-request"
+     ]
+    },
+    {
+     "id": "kyc",
+     "type": "all_of",
+     "items": [
+      "claimant-kyc"
+     ]
+    },
+    {
+     "id": "court",
+     "type": "alternative_sets",
+     "label": {
+      "en": "One court document (any one complete set)",
+      "hi": "एक अदालती दस्तावेज़ (कोई एक पूरा सेट)",
+      "hi-Latn": "One court document (any one complete set)"
+     },
+     "sets": [
+      [
+       "succession-certificate"
+      ],
+      [
+       "probate"
+      ],
+      [
+       "letters-of-administration"
+      ]
+     ]
+    },
+    {
+     "id": "record",
+     "type": "all_of",
+     "items": [
+      "client-master"
+     ]
+    }
+   ],
+   "forms": [
+    "narmada:NT-2"
+   ],
+   "figures": [
+    "fig-narmada-threshold"
+   ],
+   "citations": [
+    "c-narmada-heirs"
+   ]
+  },
+  {
+   "institution": "sample-welfare",
+   "category": "government_benefit",
+   "products": [
+    "state_family_benefit"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "welfare-not-breadwinner",
+   "priority": 5,
+   "conditions": {
+    "op": "detail_eq",
+    "detail": "breadwinner_death",
+    "value": false
+   },
+   "outcome": {
+    "status": "needs_information",
+    "next_action": {
+     "en": "Ask {institution} whether any scheme applies. This sample scheme is for the death of a household's main earner.",
+     "hi": "{institution} से पूछें कि कोई योजना लागू होती है या नहीं। यह नमूना योजना परिवार के मुख्य कमाने वाले के देहांत के लिए है।",
+     "hi-Latn": "{institution} se poochhein ki koi scheme laagu hoti hai ya nahi. Yeh sample scheme family ke main earner ke dehaant ke liye hai."
+    },
+    "reason": {
+     "en": "You said the person who died was not the household's main earner.",
+     "hi": "आपने बताया कि जिनका देहांत हुआ वे परिवार के मुख्य कमाने वाले नहीं थे।",
+     "hi-Latn": "Aapne bataya ki jinka dehaant hua woh family ke main earner nahi the."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: what is the last date to apply, and does the applicant need to visit in person?",
+      "hi": "{institution} से पूछें: आवेदन की आख़िरी तारीख़ क्या है, और क्या आवेदक को खुद आना होगा?",
+      "hi-Latn": "{institution} se poochhein: apply karne ki last date kya hai, aur kya applicant ko khud aana hoga?"
+     }
+    ]
+   },
+   "document_groups": [],
+   "forms": [],
+   "figures": [],
+   "citations": [
+    "c-welfare-scheme"
+   ]
+  },
+  {
+   "institution": "sample-welfare",
+   "category": "government_benefit",
+   "products": [
+    "state_family_benefit"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "welfare-priority",
+   "priority": 20,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "detail_eq",
+      "detail": "breadwinner_death",
+      "value": true
+     },
+     {
+      "op": "detail_eq",
+      "detail": "household_card",
+      "value": "priority_household"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "The household can apply on form SW-1 at {institution} within the scheme's time limit.",
+     "hi": "परिवार योजना की समय-सीमा में {institution} में फ़ॉर्म SW-1 पर आवेदन कर सकता है।",
+     "hi-Latn": "Family scheme ki time limit mein {institution} mein form SW-1 par apply kar sakta hai."
+    },
+    "reason": {
+     "en": "The main earner died and the household has a priority card.",
+     "hi": "मुख्य कमाने वाले का देहांत हुआ और परिवार के पास प्राथमिकता कार्ड है।",
+     "hi-Latn": "Main earner ka dehaant hua aur family ke paas priority card hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: what is the last date to apply, and does the applicant need to visit in person?",
+      "hi": "{institution} से पूछें: आवेदन की आख़िरी तारीख़ क्या है, और क्या आवेदक को खुद आना होगा?",
+      "hi-Latn": "{institution} se poochhein: apply karne ki last date kya hai, aur kya applicant ko khud aana hoga?"
+     }
+    ]
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "claimant-id",
+     "type": "all_of",
+     "items": [
+      "claimant-photo-id"
+     ]
+    },
+    {
+     "id": "household",
+     "type": "all_of",
+     "items": [
+      "household-card",
+      "income-declaration",
+      "age-proof-deceased"
+     ]
+    },
+    {
+     "id": "bank",
+     "type": "all_of",
+     "items": [
+      "claimant-bank-proof"
+     ]
+    }
+   ],
+   "forms": [
+    "sample-welfare:SW-1"
+   ],
+   "figures": [],
+   "citations": [
+    "c-welfare-scheme"
+   ]
+  },
+  {
+   "institution": "sample-welfare",
+   "category": "government_benefit",
+   "products": [
+    "state_family_benefit"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "welfare-other-card",
+   "priority": 25,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "detail_eq",
+      "detail": "breadwinner_death",
+      "value": true
+     },
+     {
+      "op": "detail_in",
+      "detail": "household_card",
+      "values": [
+       "other_card",
+       "no_card"
+      ]
+     }
+    ]
+   },
+   "outcome": {
+    "status": "needs_information",
+    "next_action": {
+     "en": "Ask {institution} whether the household qualifies without a priority card, and what proof of income it accepts.",
+     "hi": "{institution} से पूछें कि प्राथमिकता कार्ड के बिना परिवार पात्र है या नहीं, और आय का कौन सा प्रमाण मान्य है।",
+     "hi-Latn": "{institution} se poochhein ki priority card ke bina family eligible hai ya nahi, aur income ka kaunsa proof maanya hai."
+    },
+    "reason": {
+     "en": "Eligibility depends on the household's income, which the office decides.",
+     "hi": "पात्रता परिवार की आय पर निर्भर है, जो कार्यालय तय करता है।",
+     "hi-Latn": "Eligibility family ki income par depend karti hai, jo office tay karta hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: what is the last date to apply, and does the applicant need to visit in person?",
+      "hi": "{institution} से पूछें: आवेदन की आख़िरी तारीख़ क्या है, और क्या आवेदक को खुद आना होगा?",
+      "hi-Latn": "{institution} se poochhein: apply karne ki last date kya hai, aur kya applicant ko khud aana hoga?"
+     }
+    ]
+   },
+   "document_groups": [],
+   "forms": [],
+   "figures": [],
+   "citations": [
+    "c-welfare-scheme"
+   ]
+  },
+  {
+   "institution": "dak-sample",
+   "category": "post_office",
+   "products": [
+    "posb",
+    "td",
+    "rd",
+    "mis",
+    "scss",
+    "nsc",
+    "kvp",
+    "ppf",
+    "ssa"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "dak-survivor",
+   "priority": 10,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "eq",
+      "fact": "holding",
+      "value": "joint"
+     },
+     {
+      "op": "present",
+      "fact": "surviving_holders"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "{claimant} can apply on form SD-11 at {institution} as the surviving holder.",
+     "hi": "{claimant} जीवित धारक के रूप में {institution} में फ़ॉर्म SD-11 पर आवेदन कर सकते हैं।",
+     "hi-Latn": "{claimant} surviving holder ki tarah {institution} mein form SD-11 par apply kar sakte hain."
+    },
+    "reason": {
+     "en": "The account is joint and you confirmed who survives.",
+     "hi": "खाता जॉइंट है और आपने जीवित धारक की पुष्टि की है।",
+     "hi-Latn": "Account joint hai aur aapne surviving holder confirm kiya hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: does the claim go to the office where the account is, or any office?",
+      "hi": "{institution} से पूछें: दावा उसी दफ़्तर में जाएगा जहाँ खाता है, या किसी भी दफ़्तर में?",
+      "hi-Latn": "{institution} se poochhein: claim usi office mein jaayega jahan account hai, ya kisi bhi office mein?"
+     }
+    ],
+    "claimant": "surviving_holder"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "claimant-id",
+     "type": "all_of",
+     "items": [
+      "claimant-photo-id"
+     ]
+    },
+    {
+     "id": "record",
+     "type": "all_of",
+     "items": [
+      "postal-passbook-or-certificate"
+     ]
+    }
+   ],
+   "forms": [
+    "dak-sample:SD-11"
+   ],
+   "figures": [],
+   "citations": [
+    "c-dak-claim"
+   ]
+  },
+  {
+   "institution": "dak-sample",
+   "category": "post_office",
+   "products": [
+    "posb",
+    "td",
+    "rd",
+    "mis",
+    "scss",
+    "nsc",
+    "kvp",
+    "ppf",
+    "ssa"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "dak-nominee",
+   "priority": 20,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "present",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "{claimant} can apply on form SD-11 at {institution} as the nominee.",
+     "hi": "{claimant} नॉमिनी के रूप में {institution} में फ़ॉर्म SD-11 पर आवेदन कर सकते हैं।",
+     "hi-Latn": "{claimant} nominee ki tarah {institution} mein form SD-11 par apply kar sakte hain."
+    },
+    "reason": {
+     "en": "A nominee is registered.",
+     "hi": "नॉमिनी दर्ज है।",
+     "hi-Latn": "Nominee registered hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: does the claim go to the office where the account is, or any office?",
+      "hi": "{institution} से पूछें: दावा उसी दफ़्तर में जाएगा जहाँ खाता है, या किसी भी दफ़्तर में?",
+      "hi-Latn": "{institution} se poochhein: claim usi office mein jaayega jahan account hai, ya kisi bhi office mein?"
+     }
+    ],
+    "claimant": "nominee"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "claimant-id",
+     "type": "all_of",
+     "items": [
+      "claimant-photo-id"
+     ]
+    },
+    {
+     "id": "record",
+     "type": "all_of",
+     "items": [
+      "postal-passbook-or-certificate"
+     ]
+    }
+   ],
+   "forms": [
+    "dak-sample:SD-11"
+   ],
+   "figures": [],
+   "citations": [
+    "c-dak-claim"
+   ]
+  },
+  {
+   "institution": "dak-sample",
+   "category": "post_office",
+   "products": [
+    "posb",
+    "td",
+    "rd",
+    "mis",
+    "scss",
+    "nsc",
+    "kvp",
+    "ppf",
+    "ssa"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "dak-heirs-simplified",
+   "priority": 30,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "absent",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     },
+     {
+      "op": "aggregate_lte",
+      "aggregate": "agg-dak",
+      "figure": "fig-dak-threshold"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "The legal heirs can apply on form SD-11 at {institution} with an indemnity and an affidavit.",
+     "hi": "कानूनी वारिस क्षतिपूर्ति और शपथपत्र के साथ {institution} में फ़ॉर्म SD-11 पर आवेदन कर सकते हैं।",
+     "hi-Latn": "Legal heirs indemnity aur affidavit ke saath {institution} mein form SD-11 par apply kar sakte hain."
+    },
+    "reason": {
+     "en": "No nominee, and the total you gave is within the stated limit.",
+     "hi": "नॉमिनी नहीं, और आपकी बताई कुल राशि बताई सीमा के भीतर है।",
+     "hi-Latn": "Nominee nahi, aur aapka bataya total batayi limit ke andar hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: does the claim go to the office where the account is, or any office?",
+      "hi": "{institution} से पूछें: दावा उसी दफ़्तर में जाएगा जहाँ खाता है, या किसी भी दफ़्तर में?",
+      "hi-Latn": "{institution} se poochhein: claim usi office mein jaayega jahan account hai, ya kisi bhi office mein?"
+     }
+    ],
+    "claimant": "legal_heir"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "claimant-id",
+     "type": "all_of",
+     "items": [
+      "claimant-photo-id"
+     ]
+    },
+    {
+     "id": "record",
+     "type": "all_of",
+     "items": [
+      "postal-passbook-or-certificate"
+     ]
+    },
+    {
+     "id": "heirs",
+     "type": "all_of",
+     "items": [
+      "indemnity-bond",
+      "affidavit-heirs"
+     ]
+    }
+   ],
+   "forms": [
+    "dak-sample:SD-11"
+   ],
+   "figures": [
+    "fig-dak-threshold"
+   ],
+   "citations": [
+    "c-dak-claim"
+   ]
+  },
+  {
+   "institution": "dak-sample",
+   "category": "post_office",
+   "products": [
+    "posb",
+    "td",
+    "rd",
+    "mis",
+    "scss",
+    "nsc",
+    "kvp",
+    "ppf",
+    "ssa"
+   ],
+   "applies_from": "2026-01-01",
+   "applies_to": null,
+   "review_state": "sample",
+   "id": "dak-heirs-court",
+   "priority": 31,
+   "conditions": {
+    "op": "all",
+    "of": [
+     {
+      "op": "absent",
+      "fact": "nomination"
+     },
+     {
+      "op": "not",
+      "of": {
+       "op": "eq",
+       "fact": "holding",
+       "value": "joint"
+      }
+     },
+     {
+      "op": "aggregate_gt",
+      "aggregate": "agg-dak",
+      "figure": "fig-dak-threshold"
+     }
+    ]
+   },
+   "outcome": {
+    "status": "supported_procedure",
+    "next_action": {
+     "en": "{institution} asks for a court document such as a succession certificate. A qualified lawyer can explain which one fits.",
+     "hi": "{institution} उत्तराधिकार प्रमाण पत्र जैसा अदालती दस्तावेज़ माँगता है। कौन सा उपयुक्त है, यह कोई योग्य वकील बता सकता है।",
+     "hi-Latn": "{institution} succession certificate jaisa court document maangta hai. Kaunsa sahi hai, yeh koi qualified lawyer bata sakta hai."
+    },
+    "reason": {
+     "en": "No nominee, and the total you gave is above the stated limit.",
+     "hi": "नॉमिनी नहीं, और आपकी बताई कुल राशि बताई सीमा से ऊपर है।",
+     "hi-Latn": "Nominee nahi, aur aapka bataya total batayi limit se upar hai."
+    },
+    "questions": [
+     {
+      "en": "Ask {institution}: does the claim go to the office where the account is, or any office?",
+      "hi": "{institution} से पूछें: दावा उसी दफ़्तर में जाएगा जहाँ खाता है, या किसी भी दफ़्तर में?",
+      "hi-Latn": "{institution} se poochhein: claim usi office mein jaayega jahan account hai, ya kisi bhi office mein?"
+     }
+    ],
+    "claimant": "legal_representative",
+    "handoff": "professional"
+   },
+   "document_groups": [
+    {
+     "id": "death",
+     "type": "all_of",
+     "items": [
+      "death-certificate"
+     ]
+    },
+    {
+     "id": "claimant-id",
+     "type": "all_of",
+     "items": [
+      "claimant-photo-id"
+     ]
+    },
+    {
+     "id": "record",
+     "type": "all_of",
+     "items": [
+      "postal-passbook-or-certificate"
+     ]
+    },
+    {
+     "id": "court",
+     "type": "alternative_sets",
+     "label": {
+      "en": "One court document (any one complete set)",
+      "hi": "एक अदालती दस्तावेज़ (कोई एक पूरा सेट)",
+      "hi-Latn": "One court document (any one complete set)"
+     },
+     "sets": [
+      [
+       "succession-certificate"
+      ],
+      [
+       "probate"
+      ],
+      [
+       "letters-of-administration"
+      ]
+     ]
+    }
+   ],
+   "forms": [
+    "dak-sample:SD-11"
+   ],
+   "figures": [
+    "fig-dak-threshold"
+   ],
+   "citations": [
+    "c-dak-claim"
    ]
   }
  ]

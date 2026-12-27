@@ -92,7 +92,7 @@ const strings = {
     'factstate.present': 'Yes',
     'factstate.conflicting': 'Answers disagree',
     'factstate.hidden': 'Hidden',
-    'sample.banner': 'SAMPLE · fictional banks and procedures · not real guidance',
+    'sample.banner': 'SAMPLE · fictional institutions and procedures · not real guidance',
     'disclaimer.short': 'Procedural guidance only. Not legal or investment advice. The institution decides every claim.',
   },
   hi: {
@@ -186,7 +186,7 @@ const strings = {
     'factstate.present': 'हाँ',
     'factstate.conflicting': 'जवाब मेल नहीं खाते',
     'factstate.hidden': 'छिपा हुआ',
-    'sample.banner': 'नमूना · काल्पनिक बैंक और प्रक्रियाएँ · वास्तविक मार्गदर्शन नहीं',
+    'sample.banner': 'नमूना · काल्पनिक संस्थाएँ और प्रक्रियाएँ · वास्तविक मार्गदर्शन नहीं',
     'disclaimer.short': 'केवल प्रक्रिया से जुड़ा मार्गदर्शन। कानूनी या निवेश सलाह नहीं। हर दावे का फ़ैसला संस्था करती है।',
   },
   'hi-Latn': {
@@ -280,7 +280,7 @@ const strings = {
     'factstate.present': 'Haan',
     'factstate.conflicting': 'Jawaab match nahi karte',
     'factstate.hidden': 'Chhupa hua',
-    'sample.banner': 'SAMPLE · fictional bank aur process · asli guidance nahi',
+    'sample.banner': 'SAMPLE · fictional institutions aur process · asli guidance nahi',
     'disclaimer.short': 'Sirf process ki guidance. Legal ya investment advice nahi. Har claim ka faisla institution karti hai.',
   },
   mr: {

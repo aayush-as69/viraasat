@@ -16,7 +16,18 @@ MODULE = CategoryModule(
         "Har demat account ki ek entry. Depository participant, depository, holding pattern aur transmission request record karein.",
     ),
     products={"demat_account": T("demat account", "डीमैट खाता", "demat account")},
-    facts=("holding", "joint_holders", "surviving_holders", "nomination", "primary_claimant", "will", "representation", "amount", "dispute", "court_restriction"),
+    facts=(
+        "holding",
+        "joint_holders",
+        "surviving_holders",
+        "nomination",
+        "primary_claimant",
+        "will",
+        "representation",
+        "amount",
+        "dispute",
+        "court_restriction",
+    ),
     details={
         "depository": detail(
             "enum",
@@ -41,7 +52,11 @@ MODULE = CategoryModule(
         "holding_statement_available": detail(
             "bool",
             T("A holding statement is with the family", "होल्डिंग विवरण परिवार के पास है", "Holding statement family ke paas hai"),
-            user=T("Do you have a recent holding statement or client master?", "क्या आपके पास हाल का होल्डिंग विवरण या क्लाइंट मास्टर है?", "Kya aapke paas recent holding statement ya client master hai?"),
+            user=T(
+                "Do you have a recent holding statement or client master?",
+                "क्या आपके पास हाल का होल्डिंग विवरण या क्लाइंट मास्टर है?",
+                "Kya aapke paas recent holding statement ya client master hai?",
+            ),
         ),
         "holds_fund_units": detail(
             "bool",

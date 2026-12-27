@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import re
 
+from ..engine.modules import MODULES
 from . import lexicon as L
 from .spans import DEVANAGARI, find_all, span
 
@@ -76,8 +77,26 @@ def _all_product_aliases():
     return [a for v in L.PRODUCTS.values() for a in v]
 
 
+def _post_aliases():
+    return [a for v in L.POST_PRODUCTS.values() for a in v]
+
+
+def _post_product_of(alias: str) -> str:
+    a = alias.lower()
+    return next(pid for pid, v in L.POST_PRODUCTS.items() if a in [x.lower() for x in v])
+
+
 def _names_something(t: str) -> bool:
-    return bool(find_all(t, _all_institution_aliases()) or find_all(t, _all_product_aliases()) or find_all(t, L.EMPLOYMENT) or find_all(t, L.INSURANCE))
+    return bool(
+        find_all(t, _all_institution_aliases())
+        or find_all(t, _all_product_aliases())
+        or find_all(t, L.EMPLOYMENT)
+        or find_all(t, L.INSURANCE)
+        or find_all(t, _post_aliases())
+        or find_all(t, L.FUND)
+        or find_all(t, L.DEMAT)
+        or find_all(t, L.BENEFIT)
+    )
 
 
 def _institution_of(alias: str) -> str:
@@ -198,8 +217,8 @@ def _find_asset(st: _State, institution: str | None, product: str | None):
     return None
 
 
-def _create_asset(st: _State, institution: str | None, product: str, evidence: list[dict]):
-    cat = L.PRODUCT_CATEGORY[product]
+def _create_asset(st: _State, institution: str | None, product: str, evidence: list[dict], category: str | None = None):
+    cat = category or L.PRODUCT_CATEGORY[product]
     inst = L.INSTITUTIONS.get(institution) if institution else None
     a = {
         "id": st.next_id("a"),
@@ -231,7 +250,9 @@ def _create_lead(st: _State, category: str, product: str, label: str, evidence: 
 
 def _title(a):
     inst = a["institution"]["name"] or {"en": "unknown institution"}["en"]
-    prod = PRODUCT_TEXT.get(a["product"], {"en": a["product"]})
+    prod = (
+        PRODUCT_TEXT.get(a["product"]) or MODULES[a["category"]].products.get(a["product"]) or {"en": a["product"], "hi": a["product"], "hi-Latn": a["product"]}
+    )
     return {k: f"{inst} · {v}" for k, v in prod.items()}
 
 
@@ -304,12 +325,77 @@ def extract(text: str) -> dict:
             lead = _create_lead(st, "life_insurance", "policy_unspecified", clause.strip(), [clause_span], institution=iid)
             lead["lead_status"] = "known" if iid else "unresolved"
             st.last_topic = None
-            continue
+            if not (iid and (nominee or negative_nominee)):
+                if iid:
+                    st.last_asset = lead
+                continue
+            lead.pop("label", None)
+            prods = []
 
         # Which asset(s) does this clause talk about?
         targets = []
-        bank_insts = [h for h in insts if L.INSTITUTIONS[_institution_of(h[2])]["kind"] in ("bank", "post")]
-        if bank_insts:
+        kinds = {h: L.INSTITUTIONS[_institution_of(h[2])]["kind"] for h in insts}
+        post_insts = [h for h in insts if kinds[h] == "post"]
+        post_prods = find_all(text, _post_aliases(), cs, ce)
+        post_prods = [h for h in post_prods if post_insts or _post_product_of(h[2]) in L.POST_ONLY]
+        fund = find_all(text, L.FUND, cs, ce) + [h for h in insts if kinds[h] == "fund"]
+        demat = find_all(text, L.DEMAT, cs, ce) + [h for h in insts if kinds[h] == "depository"]
+        bank_insts = [h for h in insts if kinds[h] == "bank"]
+        other = None
+        if post_insts or post_prods:
+            iid = _institution_of(post_insts[0][2]) if post_insts else None
+            if post_prods:
+                product = _post_product_of(post_prods[0][2])
+            else:
+                product = {"savings": "posb", "fixed_deposit": "td", "recurring_deposit": "rd"}.get(
+                    _product_of(prods[0][2]) if prods else "", "scheme_unspecified"
+                )
+            other = (iid, product, "post_office", [span(text, h[0], h[1]) for h in post_insts + post_prods + prods[:1]])
+        elif fund and not bank_insts:
+            iid = next((_institution_of(h[2]) for h in insts if kinds[h] == "fund"), None)
+            other = (iid, "folio", "mutual_fund", [span(text, h[0], h[1]) for h in fund])
+        elif demat and not bank_insts:
+            iid = next((_institution_of(h[2]) for h in insts if kinds[h] == "depository"), None)
+            other = (iid, "demat_account", "demat", [span(text, h[0], h[1]) for h in demat])
+        elif find_all(text, L.BENEFIT, cs, ce) and not insts and not prods:
+            hits = find_all(text, L.BENEFIT, cs, ce)
+            product = "nfbs" if find_all(text, L.NFBS, cs, ce) else "scheme_unspecified"
+            lead = _create_lead(st, "government_benefit", product, clause.strip(), [clause_span])
+            st.proposals.append(
+                {
+                    "id": st.next_id("pr"),
+                    "asset_id": lead["id"],
+                    "fact": "lead_status",
+                    "proposed": {"state": "present", "value": "unresolved"},
+                    "evidence": [span(text, h[0], h[1]) for h in hits],
+                    "kind": "lead",
+                    "interpretation": {
+                        "en": "A government scheme to ask about. This does not show that the family qualifies.",
+                        "hi": "पूछने लायक एक सरकारी योजना। इससे यह नहीं पता चलता कि परिवार पात्र है।",
+                        "hi-Latn": "Poochhne layak ek sarkari yojana. Isse yeh nahi pata chalta ki family eligible hai.",
+                    },
+                }
+            )
+            st.last_topic = None
+            continue
+        if (
+            insurance
+            and not other
+            and st.assets
+            and st.assets[-1]["category"] == "life_insurance"
+            and st.assets[-1]["lead_status"] == "known"
+            and not bank_insts
+        ):
+            targets.append(st.assets[-1])
+        elif other:
+            iid, product, cat, ev = other
+            existing = next((a for a in st.assets if a["category"] == cat and a["product"] == product and a["institution"]["id"] == (iid or "unknown")), None)
+            if existing:
+                existing["evidence"].extend(ev)
+                targets.append(existing)
+            else:
+                targets.append(_create_asset(st, iid, product, ev, category=cat))
+        elif bank_insts:
             for h in bank_insts:
                 iid = _institution_of(h[2])
                 pm = [p for p in prods if p[0] >= h[0] - 40]

@@ -23,8 +23,16 @@ MODULE = CategoryModule(
     details={
         "breadwinner_death": detail(
             "bool",
-            T("The person who died was the household's main earner", "जिनकी मृत्यु हुई वे परिवार के मुख्य कमाने वाले थे", "Jinki death hui woh ghar ke main kamane wale the"),
-            user=T("Was the person who died the household's main earner?", "क्या जिनकी मृत्यु हुई वे परिवार के मुख्य कमाने वाले थे?", "Kya jinki death hui woh ghar ke main kamane wale the?"),
+            T(
+                "The person who died was the household's main earner",
+                "जिनकी मृत्यु हुई वे परिवार के मुख्य कमाने वाले थे",
+                "Jinki death hui woh ghar ke main kamane wale the",
+            ),
+            user=T(
+                "Was the person who died the household's main earner?",
+                "क्या जिनकी मृत्यु हुई वे परिवार के मुख्य कमाने वाले थे?",
+                "Kya jinki death hui woh ghar ke main kamane wale the?",
+            ),
             institution=T(
                 "Ask {institution}: what does the scheme count as the household's main earner?",
                 "{institution} से पूछें: योजना में परिवार का मुख्य कमाने वाला किसे माना जाता है?",
@@ -39,7 +47,11 @@ MODULE = CategoryModule(
                 "other_card": T("Another kind of card", "किसी और तरह का कार्ड", "Kisi aur tarah ka card"),
                 "no_card": T("No card", "कोई कार्ड नहीं", "Koi card nahi"),
             },
-            user=T("What kind of household ration or welfare card does the family have, if any?", "परिवार के पास कौन सा राशन या कल्याण कार्ड है, अगर है?", "Family ke paas kaunsa ration ya welfare card hai, agar hai?"),
+            user=T(
+                "What kind of household ration or welfare card does the family have, if any?",
+                "परिवार के पास कौन सा राशन या कल्याण कार्ड है, अगर है?",
+                "Family ke paas kaunsa ration ya welfare card hai, agar hai?",
+            ),
             institution=T(
                 "Ask {institution}: which household records does the scheme ask for?",
                 "{institution} से पूछें: योजना परिवार के कौन से रिकॉर्ड माँगती है?",
@@ -60,7 +72,11 @@ MODULE = CategoryModule(
         "office_name": detail(
             "text",
             T("Office handling the application", "आवेदन देखने वाला दफ़्तर", "Application dekhne wala office"),
-            user=T("Which local office handles the application, if you know?", "अगर पता हो, तो कौन सा स्थानीय दफ़्तर आवेदन देखता है?", "Agar pata ho, to kaunsa local office application dekhta hai?"),
+            user=T(
+                "Which local office handles the application, if you know?",
+                "अगर पता हो, तो कौन सा स्थानीय दफ़्तर आवेदन देखता है?",
+                "Agar pata ho, to kaunsa local office application dekhta hai?",
+            ),
         ),
     },
     safe_facts=("details.breadwinner_death", "details.household_card", "details.application_status"),

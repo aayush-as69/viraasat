@@ -78,7 +78,9 @@ def build():
             "check_status": "checked",
             "review_state": "unreviewed",
             "passage_permission": "original_explanation",
-            "explanation": T("Viraasat's summary: the Directions define accounts with a survivorship clause as joint accounts styled 'either or survivor' or similar."),
+            "explanation": T(
+                "Viraasat's summary: the Directions define accounts with a survivorship clause as joint accounts styled 'either or survivor' or similar."
+            ),
             "check_note": "Only part of the page was readable. The deceased-claims annexes remain to be researched.",
         },
         {
@@ -126,28 +128,93 @@ def build():
     cite = ["c-icici-claims-page"]
     rules = []
     for cat, prods in (("bank_savings", ["savings", "current", "account_unspecified"]), ("deposit", ["fixed_deposit", "recurring_deposit"])):
-        common = {"institution": "icici", "category": cat, "products": prods, "applies_from": "2026-01-01", "applies_to": None, "review_state": "draft", "citations": cite}
+        common = {
+            "institution": "icici",
+            "category": cat,
+            "products": prods,
+            "applies_from": "2026-01-01",
+            "applies_to": None,
+            "review_state": "draft",
+            "citations": cite,
+        }
         rules += [
-            {**common, "id": f"icici-{cat}-nominee-or-survivor", "priority": 10,
-             "conditions": {"op": "any", "of": [{"op": "present", "fact": "nomination"},
-                                                 {"op": "all", "of": [{"op": "eq", "fact": "holding", "value": "joint"}, {"op": "in", "fact": "operating_mandate", "values": ["either_or_survivor", "former_or_survivor", "latter_or_survivor", "anyone_or_survivor"]}]}]},
-             "outcome": {"status": "supported_procedure", "claimant": "nominee", "next_action": T("Draft: nominee or survivor applies on Annexure 1 at {institution}."), "reason": T("Draft research summary, not reviewed.")},
-             "document_groups": [{"type": "all_of", "items": ["icici-annex-1", "death-certificate", "claimant-kyc", "icici-annex-10"]}]
-             + ([{"type": "conditional", "when": {"op": "present", "fact": "early_closure_requested"}, "items": ["icici-annex-16"]}] if cat == "deposit" else []),
-             "research_notes": "Order between nominee and survivorship routes for joint accounts needs review."},
-            {**common, "id": f"icici-{cat}-legal-representation", "priority": 20,
-             "conditions": {"op": "all", "of": [{"op": "absent", "fact": "nomination"}, {"op": "present", "fact": "representation"}]},
-             "outcome": {"status": "supported_procedure", "claimant": "legal_representative", "next_action": T("Draft: claim with the court document on Annexure 2 at {institution}."), "reason": T("Draft research summary, not reviewed.")},
-             "document_groups": [{"type": "all_of", "items": ["icici-annex-2", "death-certificate", "claimant-kyc", "icici-annex-10"]},
-                                 {"type": "alternative_sets", "sets": [["succession-certificate"], ["letters-of-administration"], ["court-order"]]}]},
-            {**common, "id": f"icici-{cat}-no-representation-up-to-threshold", "priority": 30,
-             "conditions": {"op": "all", "of": [{"op": "absent", "fact": "nomination"}, {"op": "absent", "fact": "representation"}, {"op": "amount_lte", "figure": "fig-icici-threshold"}]},
-             "outcome": {"status": "supported_procedure", "claimant": "legal_heir", "next_action": T("Draft: simplified claim on Annexure 2 with indemnity at {institution}."), "reason": T("Draft research summary, not reviewed.")},
-             "document_groups": [{"type": "all_of", "items": ["icici-annex-2", "death-certificate", "claimant-kyc", "icici-annex-3", "icici-annex-10"]},
-                                 {"type": "optional", "items": ["icici-annex-4"]},
-                                 {"type": "alternative_sets", "sets": [["legal-heir-certificate"], ["icici-annex-5"]]}],
-             "figures": ["fig-icici-threshold"],
-             "research_notes": "Whether the amount is per account or across accounts, and on which date, is not confirmed. Do not approve until resolved."},
+            {
+                **common,
+                "id": f"icici-{cat}-nominee-or-survivor",
+                "priority": 10,
+                "conditions": {
+                    "op": "any",
+                    "of": [
+                        {"op": "present", "fact": "nomination"},
+                        {
+                            "op": "all",
+                            "of": [
+                                {"op": "eq", "fact": "holding", "value": "joint"},
+                                {
+                                    "op": "in",
+                                    "fact": "operating_mandate",
+                                    "values": ["either_or_survivor", "former_or_survivor", "latter_or_survivor", "anyone_or_survivor"],
+                                },
+                            ],
+                        },
+                    ],
+                },
+                "outcome": {
+                    "status": "supported_procedure",
+                    "claimant": "nominee",
+                    "next_action": T("Draft: nominee or survivor applies on Annexure 1 at {institution}."),
+                    "reason": T("Draft research summary, not reviewed."),
+                },
+                "document_groups": [{"type": "all_of", "items": ["icici-annex-1", "death-certificate", "claimant-kyc", "icici-annex-10"]}]
+                + (
+                    [{"type": "conditional", "when": {"op": "present", "fact": "early_closure_requested"}, "items": ["icici-annex-16"]}]
+                    if cat == "deposit"
+                    else []
+                ),
+                "research_notes": "Order between nominee and survivorship routes for joint accounts needs review.",
+            },
+            {
+                **common,
+                "id": f"icici-{cat}-legal-representation",
+                "priority": 20,
+                "conditions": {"op": "all", "of": [{"op": "absent", "fact": "nomination"}, {"op": "present", "fact": "representation"}]},
+                "outcome": {
+                    "status": "supported_procedure",
+                    "claimant": "legal_representative",
+                    "next_action": T("Draft: claim with the court document on Annexure 2 at {institution}."),
+                    "reason": T("Draft research summary, not reviewed."),
+                },
+                "document_groups": [
+                    {"type": "all_of", "items": ["icici-annex-2", "death-certificate", "claimant-kyc", "icici-annex-10"]},
+                    {"type": "alternative_sets", "sets": [["succession-certificate"], ["letters-of-administration"], ["court-order"]]},
+                ],
+            },
+            {
+                **common,
+                "id": f"icici-{cat}-no-representation-up-to-threshold",
+                "priority": 30,
+                "conditions": {
+                    "op": "all",
+                    "of": [
+                        {"op": "absent", "fact": "nomination"},
+                        {"op": "absent", "fact": "representation"},
+                        {"op": "amount_lte", "figure": "fig-icici-threshold"},
+                    ],
+                },
+                "outcome": {
+                    "status": "supported_procedure",
+                    "claimant": "legal_heir",
+                    "next_action": T("Draft: simplified claim on Annexure 2 with indemnity at {institution}."),
+                    "reason": T("Draft research summary, not reviewed."),
+                },
+                "document_groups": [
+                    {"type": "all_of", "items": ["icici-annex-2", "death-certificate", "claimant-kyc", "icici-annex-3", "icici-annex-10"]},
+                    {"type": "optional", "items": ["icici-annex-4"]},
+                    {"type": "alternative_sets", "sets": [["legal-heir-certificate"], ["icici-annex-5"]]},
+                ],
+                "figures": ["fig-icici-threshold"],
+                "research_notes": "Whether the amount is per account or across accounts, and on which date, is not confirmed. Do not approve until resolved.",
+            },
         ]
     return {
         "schema": "viraasat.policy-release/1",
@@ -163,12 +230,22 @@ def build():
         "institutions": [
             {"id": "sbi", "name": T("State Bank of India", "भारतीय स्टेट बैंक"), "research_status": "source_inaccessible", "citations": ["c-sbi-claim-forms"]},
             {"id": "hdfc", "name": T("HDFC Bank", "एचडीएफसी बैंक"), "research_status": "source_inaccessible", "citations": ["c-hdfc-process"]},
-            {"id": "icici", "name": T("ICICI Bank", "आईसीआईसीआई बैंक"), "research_status": "draft_awaiting_review", "citations": ["c-icici-claims-page", "c-icici-policy-pdf"]},
+            {
+                "id": "icici",
+                "name": T("ICICI Bank", "आईसीआईसीआई बैंक"),
+                "research_status": "draft_awaiting_review",
+                "citations": ["c-icici-claims-page", "c-icici-policy-pdf"],
+            },
         ],
         "citations": citations,
         "figures": {
-            "fig-icici-threshold": {"paise": 2_00_00_000_00, "kind": "institution_threshold", "institution": "icici",
-                                    "label": T("ICICI Bank amount separating the two no-representation document sets (draft, basis unconfirmed)"), "citations": cite},
+            "fig-icici-threshold": {
+                "paise": 2_00_00_000_00,
+                "kind": "institution_threshold",
+                "institution": "icici",
+                "label": T("ICICI Bank amount separating the two no-representation document sets (draft, basis unconfirmed)"),
+                "citations": cite,
+            },
         },
         "aggregates": {},
         "documents": docs,

@@ -48,7 +48,7 @@ for (const lang of ['en', 'hi']) {
     const text = pdfText(res.body);
     const flat = text.replace(/\s+/g, ' ');
     if (lang === 'en') {
-      expect(flat).toContain('SAMPLE · fictional banks and procedures · not real guidance');
+      expect(flat).toContain('SAMPLE · fictional institutions and procedures · not real guidance');
       expect(flat).toContain('Redacted copy');
       expect(flat).toContain('Kaveri Gramin Bank (fictional)');
       expect(flat).toContain(`Printed: ${TODAY}`);

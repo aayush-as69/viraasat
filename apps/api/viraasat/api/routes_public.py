@@ -279,6 +279,39 @@ def get_evidence(release_id: str, citation_id: str, version: str | None = None, 
     raise ApiError(404, "not_found", "No such citation.")
 
 
+@router.get("/categories", tags=["policies"])
+def list_categories():
+    """What each category records and asks. Wording and form layout only: procedures come from policy releases."""
+    from ..engine.modules import MODULES
+
+    out = []
+    for cid, mod in MODULES.items():
+        out.append(
+            {
+                "id": cid,
+                "name": mod.name,
+                "description": mod.description,
+                "products": [{"id": k, "name": v} for k, v in mod.products.items()],
+                "default_product": list(mod.products)[-1],
+                "facts": list(mod.facts),
+                "joint_only_facts": list(mod.joint_only_facts),
+                "details": {
+                    k: {kk: vv for kk, vv in spec.items() if kk in ("type", "label", "question", "values", "help")} for k, spec in mod.all_details().items()
+                },
+                "automated": mod.automated,
+                "tracking_products": list(mod.tracking_products),
+                "tracking_note": mod.tracking_note,
+                "product_required": list(mod.product_required),
+                "product_question": mod.product_question,
+                "link_targets": list(mod.link_targets),
+                "counts_as_money": mod.counts_as_money,
+                "official_service": mod.official_service,
+                "next_step": mod.next_step,
+            }
+        )
+    return {"categories": out}
+
+
 @router.get("/sources", tags=["policies"])
 def list_sources(db: DbSession = Depends(get_db)):
     from ..services.sources import registry_with_checks
@@ -330,8 +363,13 @@ def claim_transitions():
     """The one table of claim stages and valid moves, used by guest tracking and saved workspaces alike."""
     from ..services.claims import AUTHORITY_REVIEW, INSTITUTION_STAGES, READINESS, TRANSITIONS
 
-    return {"stages": list(TRANSITIONS), "transitions": {k: sorted(v) for k, v in TRANSITIONS.items()}, "readiness": list(READINESS),
-            "authority_review": list(AUTHORITY_REVIEW), "institution_stages": sorted(INSTITUTION_STAGES)}
+    return {
+        "stages": list(TRANSITIONS),
+        "transitions": {k: sorted(v) for k, v in TRANSITIONS.items()},
+        "readiness": list(READINESS),
+        "authority_review": list(AUTHORITY_REVIEW),
+        "institution_stages": sorted(INSTITUTION_STAGES),
+    }
 
 
 @router.get("/time", tags=["meta"])

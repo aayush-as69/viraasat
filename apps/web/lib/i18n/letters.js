@@ -216,7 +216,7 @@ const strings = {
     "letters.page.step.confirm": "जाँचें",
     "letters.page.step.result": "क्या माँगा गया",
     "letters.res.title": "{issuer} का पत्र",
-    "letters.res.sample": "काल्पनिक बैंकों की नमूना प्रक्रिया। असली मार्गदर्शन नहीं।",
+    "letters.res.sample": "काल्पनिक संस्थाओं की नमूना प्रक्रिया। असली मार्गदर्शन नहीं।",
     "letters.res.flags_h": "इस पत्र से सावधान रहें",
     "letters.res.line": "पंक्ति {n}",
     "letters.res.requests_h": "पत्र क्या माँगता है ({n})",

@@ -10,8 +10,8 @@ from __future__ import annotations
 import datetime as dt
 
 from . import predicates, questions
-from .modules import MODULES, counts_as_money, is_tracking_only
 from .facts import canonical_json, fingerprint, normalize
+from .modules import MODULES, is_tracking_only
 from .policy import item_doc, usability
 
 ENGINE_VERSION = "1.0.0"
@@ -360,8 +360,10 @@ def _scope_coverage(release: dict, asset: dict, usable: bool, listed: dict | Non
 
 def _tracking_result(result, facts, release, asset, inst_name):
     module = MODULES[asset["category"]]
-    code = "manual_tracker" if not module.automated and not module.tracking_products else (
-        "employment_lead" if asset["product"] == "employment_lead" else "search_note"
+    code = (
+        "manual_tracker"
+        if not module.automated and not module.tracking_products
+        else ("employment_lead" if asset["product"] == "employment_lead" else "search_note")
     )
     result.update(
         status="coverage_unavailable",
@@ -425,9 +427,9 @@ def evaluate_asset(facts: dict, release: dict, asset: dict, as_of: dt.date) -> d
         pq = questions.product_question(asset["category"], inst_name)
         if pq:
             result["questions_for_family"] = [pq] + result["questions_for_family"]
-        result["questions_for_institution"] = [
-            {"fact": "product", "text": questions.product_question_for_institution(inst_name, asset["category"])}
-        ] + result["questions_for_institution"]
+        result["questions_for_institution"] = [{"fact": "product", "text": questions.product_question_for_institution(inst_name, asset["category"])}] + result[
+            "questions_for_institution"
+        ]
         return result
 
     # 4. The release must be usable and must cover this scope.
@@ -702,6 +704,17 @@ def evaluate(confirmed_facts: dict, policy_release: dict, as_of_date: dt.date | 
             leads.append(_lead_view(facts, policy_release, asset))
             continue
         results.append(evaluate_asset(facts, policy_release, asset, as_of))
+    # Search notes linked to a holding: the holding lists its notes, and each note
+    # names the holding it points to. Only the holding is ever counted as money.
+    by_id = {r["asset_id"]: r for r in results}
+    for a in facts["assets"]:
+        link = a.get("linked_asset_id")
+        if not link or a["id"] not in by_id:
+            continue
+        note, target = by_id[a["id"]], by_id.get(link)
+        note["linked_records"].append({"asset_id": link, "relation": "points_to", "category": target["category"] if target else None})
+        if target is not None:
+            target["linked_records"].append({"asset_id": a["id"], "relation": "search_note", "category": a["category"]})
     counts = {}
     for r in results:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
@@ -720,9 +733,9 @@ def evaluate(confirmed_facts: dict, policy_release: dict, as_of_date: dt.date | 
             "sample": policy_release["mode"] == "sample",
             "watermark": (
                 {
-                    "en": "SAMPLE · fictional banks and procedures · not real guidance",
-                    "hi": "नमूना · काल्पनिक बैंक और प्रक्रियाएँ · वास्तविक मार्गदर्शन नहीं",
-                    "hi-Latn": "SAMPLE · kaalpanik bank aur process · asli guidance nahi",
+                    "en": "SAMPLE · fictional institutions and procedures · not real guidance",
+                    "hi": "नमूना · काल्पनिक संस्थाएँ और प्रक्रियाएँ · वास्तविक मार्गदर्शन नहीं",
+                    "hi-Latn": "SAMPLE · kaalpanik sansthayein aur process · asli guidance nahi",
                 }
                 if policy_release["mode"] == "sample"
                 else None

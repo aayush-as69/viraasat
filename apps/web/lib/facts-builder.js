@@ -151,13 +151,16 @@ export function isValidDate(s) {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
 }
 
+// A parent, spouse or grandparent of the person using the app is an adult; no one else is assumed to be.
+const ADULT_RELATIONS = new Set(['father', 'mother', 'spouse', 'grandparent']);
+
 /** People known to the guided flow, with the person using the app first. */
 export function guidedPeople(answers) {
   const people = [{ id: 'p_user', relation_to_user: 'self', is_app_user: true, is_deceased: false }];
   for (const p of answers.people || []) {
     const out = { id: p.id, relation_to_user: p.relation || 'other', is_app_user: false, is_deceased: p.id === answers.deceasedId };
     if (p.minor === 'yes') out.is_minor = true;
-    if (p.minor === 'no') out.is_minor = false;
+    else if (p.minor === 'no' || ADULT_RELATIONS.has(p.relation)) out.is_minor = false;
     people.push(out);
   }
   return people;
@@ -232,6 +235,12 @@ export function buildGuidedFacts(answers) {
       f.amount = fact;
     }
     assets.push(f);
+  }
+  // "No one involved is under 18" for an account settles it for the people named on that account.
+  for (const a of answers.assets || []) {
+    if (a.minor !== 'no') continue;
+    const named = [...(Array.isArray(a.nominees) ? a.nominees : []), ...(Array.isArray(a.jointHolders) ? a.jointHolders : []), a.claimant];
+    for (const p of people) if (named.includes(p.id) && p.is_minor === undefined && !p.is_app_user) p.is_minor = false;
   }
   return { jurisdiction: 'IN', intake_source: 'guided', people, assets };
 }

@@ -28,7 +28,9 @@ def T(en: str, hi: str, hl: str | None = None) -> dict:
     return {"en": en, "hi": hi, "hi-Latn": hl or en}
 
 
-def detail(kind: str, label: dict, *, user: dict, institution: dict | None = None, values: dict | None = None, readable: bool | None = None, help: dict | None = None) -> dict:
+def detail(
+    kind: str, label: dict, *, user: dict, institution: dict | None = None, values: dict | None = None, readable: bool | None = None, help: dict | None = None
+) -> dict:
     """Describe one category detail. ``values`` maps an allowed value to its label."""
     if kind not in DETAIL_TYPES:
         raise ValueError(kind)

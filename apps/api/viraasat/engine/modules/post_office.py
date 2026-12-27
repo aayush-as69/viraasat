@@ -26,17 +26,37 @@ MODULE = CategoryModule(
         "ssa": T("sukanya samriddhi account", "सुकन्या समृद्धि खाता", "sukanya samriddhi account"),
         "scheme_unspecified": T("post office scheme (not known yet)", "डाकघर योजना (अभी पता नहीं)", "post office scheme (abhi pata nahi)"),
     },
-    facts=("holding", "joint_holders", "surviving_holders", "nomination", "primary_claimant", "will", "representation", "maturity_date", "amount", "dispute", "court_restriction"),
+    facts=(
+        "holding",
+        "joint_holders",
+        "surviving_holders",
+        "nomination",
+        "primary_claimant",
+        "will",
+        "representation",
+        "maturity_date",
+        "amount",
+        "dispute",
+        "court_restriction",
+    ),
     details={
         "office_name": detail(
             "text",
             T("Post office where it is held", "जिस डाकघर में है", "Jis post office mein hai"),
-            user=T("Which post office holds it? The passbook or certificate usually says.", "यह किस डाकघर में है? पासबुक या प्रमाणपत्र पर अक्सर लिखा होता है।", "Yeh kis post office mein hai? Passbook ya certificate par aksar likha hota hai."),
+            user=T(
+                "Which post office holds it? The passbook or certificate usually says.",
+                "यह किस डाकघर में है? पासबुक या प्रमाणपत्र पर अक्सर लिखा होता है।",
+                "Yeh kis post office mein hai? Passbook ya certificate par aksar likha hota hai.",
+            ),
         ),
         "form_version": detail(
             "text",
             T("Version or date printed on the claim form", "दावा फ़ॉर्म पर छपा संस्करण या तारीख़", "Claim form par chhapa version ya date"),
-            user=T("If you have the claim form, what version or date is printed on it?", "अगर दावा फ़ॉर्म आपके पास है, तो उस पर कौन सा संस्करण या तारीख़ छपी है?", "Agar claim form aapke paas hai, to us par kaunsa version ya date chhapi hai?"),
+            user=T(
+                "If you have the claim form, what version or date is printed on it?",
+                "अगर दावा फ़ॉर्म आपके पास है, तो उस पर कौन सा संस्करण या तारीख़ छपी है?",
+                "Agar claim form aapke paas hai, to us par kaunsa version ya date chhapi hai?",
+            ),
         ),
         "certificate_or_passbook": detail(
             "bool",

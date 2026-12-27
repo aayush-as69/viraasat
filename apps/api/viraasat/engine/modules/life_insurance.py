@@ -61,7 +61,9 @@ MODULE = CategoryModule(
             "enum",
             T("How long the policy had run", "पॉलिसी कितने समय से चल रही थी", "Policy kitne samay se chal rahi thi"),
             values={
-                "under_3_years": T("Less than 3 years since it started or was revived", "शुरू होने या दोबारा चालू होने से 3 साल से कम", "Shuru hone ya revive hone se 3 saal se kam"),
+                "under_3_years": T(
+                    "Less than 3 years since it started or was revived", "शुरू होने या दोबारा चालू होने से 3 साल से कम", "Shuru hone ya revive hone se 3 saal se kam"
+                ),
                 "3_years_or_more": T("3 years or more", "3 साल या ज़्यादा", "3 saal ya zyada"),
             },
             user=T(
@@ -92,7 +94,11 @@ MODULE = CategoryModule(
         "policy_document_available": detail(
             "bool",
             T("Original policy document is with the family", "मूल पॉलिसी दस्तावेज़ परिवार के पास है", "Original policy document family ke paas hai"),
-            user=T("Do you have the original policy document (the bond)?", "क्या आपके पास मूल पॉलिसी दस्तावेज़ (बॉन्ड) है?", "Kya aapke paas original policy document (bond) hai?"),
+            user=T(
+                "Do you have the original policy document (the bond)?",
+                "क्या आपके पास मूल पॉलिसी दस्तावेज़ (बॉन्ड) है?",
+                "Kya aapke paas original policy document (bond) hai?",
+            ),
             institution=T(
                 "Ask {institution}: what do you need if the original policy document is lost?",
                 "{institution} से पूछें: मूल पॉलिसी दस्तावेज़ खो गया हो तो क्या चाहिए?",

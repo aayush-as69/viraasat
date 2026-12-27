@@ -26,7 +26,11 @@ MODULE = CategoryModule(
         "employer_name": detail(
             "text",
             T("Employer or office", "नियोक्ता या दफ़्तर", "Employer ya office"),
-            user=T("Which employer or office should the family ask?", "परिवार को किस नियोक्ता या दफ़्तर से पूछना चाहिए?", "Family ko kis employer ya office se poochna chahiye?"),
+            user=T(
+                "Which employer or office should the family ask?",
+                "परिवार को किस नियोक्ता या दफ़्तर से पूछना चाहिए?",
+                "Family ko kis employer ya office se poochna chahiye?",
+            ),
         ),
         "employment_status_at_death": detail(
             "enum",
@@ -36,7 +40,11 @@ MODULE = CategoryModule(
                 "retired": T("Retired from there", "वहाँ से सेवानिवृत्त", "Wahan se retire ho chuke the"),
                 "left_job": T("Had left that job", "वह नौकरी छोड़ चुके थे", "Woh naukri chhod chuke the"),
             },
-            user=T("Were they still working for that employer when they died?", "क्या मृत्यु के समय वे उसी नियोक्ता के यहाँ काम कर रहे थे?", "Kya death ke samay woh usi employer ke yahan kaam kar rahe the?"),
+            user=T(
+                "Were they still working for that employer when they died?",
+                "क्या मृत्यु के समय वे उसी नियोक्ता के यहाँ काम कर रहे थे?",
+                "Kya death ke samay woh usi employer ke yahan kaam kar rahe the?",
+            ),
             institution=T(
                 "Ask {institution}: does it matter for this claim whether they were still in service?",
                 "{institution} से पूछें: क्या इस दावे के लिए यह मायने रखता है कि वे नौकरी में थे या नहीं?",
@@ -51,7 +59,11 @@ MODULE = CategoryModule(
                 "asked": T("Asked, waiting for a reply", "पूछा, जवाब का इंतज़ार", "Poochha, jawaab ka intezaar"),
                 "replied": T("The employer replied", "नियोक्ता ने जवाब दिया", "Employer ne jawaab diya"),
             },
-            user=T("Has anyone asked the employer about PF, pension or insurance yet?", "क्या किसी ने नियोक्ता से PF, पेंशन या बीमा के बारे में पूछा है?", "Kya kisi ne employer se PF, pension ya insurance ke baare mein poochha hai?"),
+            user=T(
+                "Has anyone asked the employer about PF, pension or insurance yet?",
+                "क्या किसी ने नियोक्ता से PF, पेंशन या बीमा के बारे में पूछा है?",
+                "Kya kisi ne employer se PF, pension ya insurance ke baare mein poochha hai?",
+            ),
         ),
         "member_id_known": detail(
             "bool",
